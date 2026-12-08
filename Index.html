@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDD Pengusir Setan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style id="css">/*
+VOICE: two skins: BINUS Maya portal (blue sidebar, white pages, orange actions) and the night case file.
+IDEA: the GDD as a cross-section: town hall above (Chapter 1), bunker below (Chapter 2).
+PICTURE: a drawn section of the balai kota with Teddy's red rope lighting the bunker and a blue spirit crystal.
+COLOUR and TYPE: skin variables on body; light: BINUS blue sidebar, navy active, orange buttons; dark: stone black, rope red. Both: Special Elite titles, Source Sans 3 body.
+LAYOUT: left sidebar (search, edit, contents), then title band, full-width picture, long sections in a 860px reading column; editor splits beside the preview.
+*/
+:root{color-scheme:light}
+body{--bg:#f3f5f8;--panel:#fff;--line:#dde2e8;--ink:#2f353b;--mute:#69727c;--red:#2b86d9;--red2:#d9771a;--blue:#2b86d9;--btn:#f7941d;--strong:#1f2429;--th:#eef3f9;--head:"Special Elite","Courier New",serif;
+ --side:linear-gradient(180deg,#3d95e3,#2c86d8);--side-ink:#fff;--side-mute:#eef6fe;--side-hov:rgba(255,255,255,.14);--side-on:#1d4f80;--side-line:rgba(255,255,255,.25);--brand:#1f4f7e;--in-bg:#fff;--in-ink:#2f353b}
+body.dark{color-scheme:dark;--bg:#0f1012;--panel:#17191c;--line:#2a2d32;--ink:#e7e3dc;--mute:#a19c93;--red:#c8312d;--red2:#e89a96;--blue:#7cc4ee;--btn:#c8312d;--strong:#fff;--th:#17191c;--head:"Special Elite","Courier New",serif;
+ --side:#0b0c0e;--side-ink:#e7e3dc;--side-mute:#a19c93;--side-hov:#17191c;--side-on:#c8312d;--side-line:#2a2d32;--brand:transparent;--in-bg:#17191c;--in-ink:#e7e3dc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,.kicker,.num{font-family:var(--head);font-weight:400}
+.hero{padding-bottom:20px}
+.hero-t{max-width:1240px;margin:0 auto}
+.kicker{margin:0 0 6px;color:var(--red2);font-size:17px}
+h1{font-size:clamp(40px,7vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.tag{font-size:20px;max-width:60ch;margin:0 0 20px;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 32px;margin:0}
+.meta div{display:flex;flex-direction:column}
+.meta dt{color:var(--mute);font-size:14px}.meta dd{margin:0;font-weight:600}
+.pic{margin:0;height:clamp(240px,38vw,440px);border-block:1px solid var(--line);background:#07080b}
+.pic svg{display:block;width:100%;height:100%}
+.pic.own{height:auto;background:#000}
+.pic.own img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain}
+.cov-ed{display:flex;gap:8px;flex-wrap:wrap;padding:12px clamp(16px,4vw,48px)}
+.cov-ed button{width:auto;padding:8px 14px}
+.shell{display:grid;grid-template-columns:clamp(210px,26vw,280px) minmax(0,1fr)}
+.side{border-right:1px solid var(--line);background:var(--side);color:var(--side-ink)}
+.side-in{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:12px}
+.brand{font-family:var(--head);font-size:22px;margin:0;padding:0 4px;color:var(--side-ink)}.brand small{display:block;font:14px "Source Sans 3",system-ui,sans-serif;opacity:.85}
+.toc{border-top:1px solid var(--side-line);padding-top:6px}
+.toc summary{cursor:pointer;color:var(--side-mute);font-size:14px;padding:8px 4px;line-height:28px;display:list-item}
+.links{display:flex;flex-direction:column;gap:2px}
+.row1{display:flex;align-items:stretch;gap:2px}
+.lbl{margin:14px 0 2px;padding:6px 10px 4px;font-size:13px;font-weight:700;color:var(--side-ink);opacity:.75;border-bottom:1px solid var(--side-line);cursor:default;user-select:none}
+.lbl:first-child{margin-top:4px}
+.ed-l{display:flex;gap:4px;align-items:center;opacity:1;padding:6px 0}
+.ed-l input{min-height:36px;padding:6px 8px;font-size:14px;font-weight:700}
+.mini{min-height:36px;width:32px;padding:0;flex:none;background:transparent;color:var(--side-ink);border-color:var(--side-line);font-size:12px}
+.cgrp{grid-column:1/-1;margin:18px 0 0;font-size:20px;color:var(--mute)}
+.cgrp:first-child{margin-top:0}
+.links a{display:flex;gap:10px;color:var(--side-mute);text-decoration:none;padding:10px;border-radius:6px;font-size:15px;line-height:1.3}
+.links a.top{flex:1}
+.links a span{color:var(--side-ink);opacity:.75;min-width:1.4em;font-variant-numeric:tabular-nums}
+.links a:hover,.links a:focus-visible{color:var(--side-ink);background:var(--side-hov)}
+.links a.on{color:#fff;background:var(--side-on)}.links a.on span{color:#fff;opacity:1}
+body.dark .links a span{color:var(--red);opacity:1}body.dark .links a.on span{color:#fff}
+.tools{display:flex;flex-direction:column;gap:8px}
+input,textarea{font:16px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;width:100%}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;resize:vertical}
+#q{min-height:44px;background:var(--in-bg);color:var(--in-ink);border-color:var(--side-line)}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button{font:600 15px "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+button.red{background:var(--btn);border-color:var(--btn);color:#fff}
+.side .ghost{background:transparent;color:var(--side-ink);border-color:var(--side-line)}.side .ghost:hover{background:var(--side-hov)}
+.editbar{color:var(--ink)}.editbar .ghost{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
+button.ghost:hover{border-color:var(--mute)}
+button.danger{color:var(--red2)}
+button:disabled{opacity:.45;cursor:default}
+.editbar{display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.editbar button{width:100%}
+#st{color:var(--red2);font-size:14px}
+.help{flex-basis:100%;font-size:14px;color:var(--mute)}.help summary{cursor:pointer;padding:6px 0}.help p{margin:4px 0}
+.sec{border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.num{color:var(--red);font-size:34px;line-height:1}
+.sec h2{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0;text-wrap:balance}
+.body{max-width:860px}
+.body h2{font-size:22px;margin:32px 0 10px;color:var(--ink)}
+.body h3{font-size:19px;margin:24px 0 8px}
+.body h2{display:block;margin:36px 0 14px;padding:10px 14px;background:var(--th);border-left:5px solid var(--btn);border-radius:6px;font-size:22px;color:var(--strong)}
+.body h2::before{content:"";display:inline-block;width:10px;height:10px;margin:0 12px 0 2px;vertical-align:middle;background:var(--btn);transform:rotate(45deg)}
+.body h2:first-child{margin-top:0}
+.body p,.body li{max-width:70ch}
+.body em{color:var(--mute)}
+.body strong{color:var(--strong)}
+.body a{color:var(--blue)}
+.body blockquote{margin:18px 0;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.body blockquote p{margin:0}
+.body blockquote strong:first-child{color:var(--red2);display:block;font-family:var(--head);margin-bottom:2px}
+.body video{display:block;max-width:100%;max-height:70vh;margin:12px 0;border-radius:6px;background:#000}
+.body img[alt^="Konsep"]{display:block;width:100%;max-width:100%;height:130px;object-fit:contain;margin:0;padding:6px;background:#15171a;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.body p:has(> img[alt^="Konsep"]){display:inline-block;vertical-align:top;width:calc(25% - 13px);max-width:none;margin:0 10px 10px 0}
+@media(max-width:700px){.body p:has(> img[alt^="Konsep"]){width:calc(50% - 10px)}}
+.body img{max-width:100%;height:auto;border-radius:6px;display:block;margin:12px 0 4px}
+.body td img{margin:0;max-width:220px}
+.body img[alt^="Wajah"]{width:88px;height:88px;object-fit:cover;border-radius:50%;max-width:none}
+.main .body img{cursor:zoom-in}
+.split .body img{cursor:pointer}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,12,15,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;cursor:zoom-out}
+.lb-box{width:min(1400px,100%);height:calc(100vh - 160px);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lb-layer{position:relative;flex:none;transform-origin:0 0;cursor:crosshair}
+.lb-layer img{display:block;width:100%;height:100%;max-width:none;user-select:none}
+.lb-layer canvas{position:absolute;inset:0;width:100%;height:100%}
+.lb-bar{display:flex;gap:8px;align-items:center;cursor:default}
+.lb-bar .sw{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#111;font:700 14px "Source Sans 3",system-ui,sans-serif}
+.addcat{display:block;width:100%;margin:10px 0 4px;padding:8px;border:1px dashed rgba(255,255,255,.7);border-radius:6px;background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.lbl .mini.plus{font-size:18px;font-weight:700}
+.ed-m{display:flex;gap:4px;align-items:center;padding:4px 0 8px}
+.ed-m input{min-height:36px;padding:6px 8px;font-size:14px;font-weight:700;flex:1;min-width:0}
+.addmenu{margin-top:16px;font-weight:700}
+.toc + .toc{margin-top:8px}
+.ed-g{display:flex;align-items:center;gap:4px}
+.ed-g a{flex:1;min-width:0}
+.xdel{opacity:.55}.ed-g:hover .xdel,.xdel:focus{opacity:1}
+.xdel.sure{width:auto;padding:0 8px;opacity:1;background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}
+.trash-nav{margin-top:14px;padding-top:8px;border-top:1px solid var(--side-line)}
+.trash{padding:clamp(20px,4vw,48px)}
+.tr-h{margin:0 0 8px}
+.tr-note{color:var(--muted);margin:0 0 18px}
+.tr-item{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 10px}
+.tr-item summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 14px;cursor:pointer}
+.tr-meta{color:var(--muted);font-size:14px}
+.tr-back{margin-left:auto;width:auto;padding:6px 14px}
+.prev{padding:4px 16px 16px;border-top:1px solid var(--line);overflow:auto}
+.prev img,.prev video{max-width:100%;height:auto;display:block;margin:8px 0}
+.prev table{border-collapse:collapse}.prev td,.prev th{border:1px solid var(--line);padding:6px 8px}
+.prev img[alt^="Wajah"]{width:64px;height:64px;object-fit:cover;border-radius:50%}
+.addcat:hover{background:rgba(255,255,255,.12)}
+body.dark .addcat{border-color:var(--line);color:var(--ink)}
+.lb-bar .sw.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.lb-bar{flex-wrap:wrap;justify-content:center}
+.lb-bar .lb-tool{min-height:40px;background:transparent;color:#e7e3dc;border-color:rgba(255,255,255,.35)}
+.lb-bar .lb-tool.on{background:#e7e3dc;color:#111;border-color:#e7e3dc}
+.lb-size{color:#e7e3dc;font-size:14px;min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+.lb-layer{cursor:none}
+.lb-ring{position:fixed;display:none;pointer-events:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.6);z-index:51}
+.lb-ring.er{border-style:dashed}
+.lb.grab,.lb.grab .lb-layer{cursor:grabbing}
+.lb p{margin:0;color:#e7e3dc;font-size:15px;text-align:center;max-width:70ch}
+.lb small{color:#a19c93;font-size:13px}
+.tw{margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.body table{border-collapse:collapse;width:100%;font-size:16px}
+.body th,.body td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.body th{background:var(--th);font-weight:700;color:var(--strong)}
+.body tr:last-child td{border-bottom:0}
+.body td:last-child:not(:first-child){font-variant-numeric:tabular-nums}
+.body code{background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.split .body{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding:4px 16px;border:1px dashed var(--line);border-radius:8px}
+.ed{display:flex;flex-direction:column;gap:10px}
+.ed .t-in{font-size:18px;font-weight:600}
+.ed .row{display:flex;gap:8px;flex-wrap:wrap}
+.ed{position:sticky;top:8px;z-index:6;margin:12px 0 18px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.tbar{display:flex;flex-direction:column;gap:6px}
+.t-in{font-size:18px;font-weight:600;margin-top:4px}
+.wys{max-width:none;min-height:300px;outline:2px dashed var(--line);outline-offset:10px;border-radius:4px;padding:6px 2px;cursor:text}
+.wys:focus{outline-color:var(--red)}
+.wys img,.wys video,.wys audio{cursor:pointer}
+.wys .sel{outline:3px solid var(--btn);outline-offset:2px}
+.mph{display:flex;align-items:center;justify-content:center;min-height:140px;max-width:560px;margin:10px 0;border:2px dashed var(--line);border-radius:10px;color:var(--muted);font-size:14px;background:rgba(127,127,127,.06);user-select:none}
+.mph[data-ph="aud"]{min-height:56px}
+.mph::before{content:attr(data-lbl) " belum diisi"}
+.wys .mph{cursor:pointer;border-color:var(--btn)}
+.wys .mph::before{content:"+ Klik di sini untuk memilih " attr(data-lbl)}
+.wys .mph:hover{background:rgba(127,127,127,.14)}
+.ed-row{margin-top:28px}
+.tbb.danger{color:var(--red2)}
+.body img.sz-s{width:25%!important;min-width:120px;height:auto!important}
+.body img.sz-m{width:50%!important;min-width:200px;height:auto!important}
+.body img.sz-l{width:100%!important;height:auto!important}
+.body p:has(> img.sz-s),.body p:has(> img.sz-m),.body p:has(> img.sz-l){display:block!important;width:auto!important;max-width:none!important;margin:10px 0!important}
+.body font[size="2"]{font-size:13px}.body font[size="5"]{font-size:22px}.body font[size="6"]{font-size:30px}
+.tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;background:var(--th);border:1px solid var(--line);border-radius:8px}
+.tbb{min-height:36px;padding:0 10px;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.tbb:hover{border-color:var(--red)}
+.tbs{min-height:36px;padding:0 6px;font:14px "Source Sans 3",system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;width:auto}
+.tbl{font-size:13px;color:var(--mute);margin-left:4px}
+.body p:has(> img[alt^="Kecil:"]),.body p:has(> img[alt^="Sedang:"]),.body p:has(> img[alt^="Besar:"]){max-width:none}
+.body img[alt^="Kecil:"]{width:25%;min-width:120px}
+.body img[alt^="Sedang:"]{width:50%;min-width:200px}
+.body img[alt^="Besar:"]{width:100%}
+.body video.sz-s{width:25%;min-width:160px}.body video.sz-m{width:50%;min-width:240px}.body video.sz-l{width:100%}
+.body audio{display:block;margin:10px 0;width:100%;max-width:480px}
+.body audio.sz-s{max-width:240px}.body audio.sz-l{max-width:none}
+.pct{width:64px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+#rsz{position:fixed;z-index:50;width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--btn);border:2px solid #fff;border-radius:4px;cursor:nwse-resize;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#swapb{position:fixed;z-index:49;min-height:34px;padding:0 12px;font:700 13px "Source Sans 3",system-ui,sans-serif;background:var(--btn);color:#fff;border:2px solid #fff;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+#rsz span{position:absolute;left:20px;top:-4px;padding:2px 6px;border-radius:4px;background:#000c;color:#fff;font-size:12px;white-space:nowrap;pointer-events:none}
+.hero-t.ed label{display:flex;flex-direction:column;gap:4px;color:var(--mute);font-size:14px;max-width:760px}
+.fig{position:relative;min-height:300px;margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cl{fill:var(--mute);font:13px "Source Sans 3",system-ui,sans-serif}
+body:not(.dark) .fig{background:#1b1e23}body:not(.dark) .fig .cl{fill:#b7bcc3}
+.add{text-align:center;margin-top:24px}
+.cv-h{font-size:clamp(28px,4vw,38px);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
+.card:hover,.card:focus-visible{border-color:var(--red);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card .num{font-size:26px}.card b{font-size:18px;line-height:1.25}
+.card small{color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero,.main .sec{background:var(--bg)}body:not(.dark) .hero{background:#fff;border-bottom:1px solid var(--line)}
+.main .sec{border-top:0}
+.empty{text-align:center;color:var(--mute);padding:40px}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+@media(max-width:600px){.shell{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}.side-in{position:static;height:auto}}
+@media(max-width:1200px){.split{grid-template-columns:minmax(0,1fr)}.split .body{position:static;max-height:none}}
+@media(max-width:600px){body{font-size:16px}.tag{font-size:18px}.body table{font-size:14px}.body td img{max-width:140px}.body img[alt^="Wajah"]{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="application/json" id="state">{"title":"Pengusir Setan","kicker":"Game Design Document","tagline":"Game horor tentang dua pemburu hantu yang datang untuk membersihkan sebuah balai kota tua, lalu menemukan rahasia berumur ratusan tahun di bawahnya.","meta":[["Jenis game","Horor, aksi, dan memecahkan misteri"],["Link Figma","https://www.figma.com/design/zg21i5TOhVrIZS9fhREzfU/Game-Project?node-id=4426-2401&t=ge7nLFsOfvpI38EK-0"],["Versi dokumen","November 2026"]],"sections":[{"id":"g1","div":true,"title":"Konsep & Cerita"},{"id":"s1","title":"About","md":"## Gambaran umum\n| Judul | Pengusir Setan |\n| :---- | :---- |\n| **Jenis game** | Horor + aksi + memecahkan misteri |\n| **Tokoh utama** | Mulyono, satu-satunya tokoh yang dimainkan. Teddy adalah partner yang dikendalikan komputer. |\n| **Cara main** | Satu pemain, kamera orang pertama (first person): pemain melihat dunia lewat mata Mulyono. |\n| **Untuk siapa** | Pemain dan penonton konten gaming Indonesia, seperti penonton Windah Basudara. |\n| **Tempat** | Balai kota tua di Desa Navara, Kabupaten Sagara Wana, dan bunker rahasia di bawahnya |\n| **Waktu** | Tahun 2005, dibuka dengan kilas balik tahun 1978 |\n| **Panjang game** | 1 game utuh, dibagi 2 chapter: Chapter 1 di balai kota, Chapter 2 di bunker |\n| **Engine** | Unity atau Unreal (segera diputuskan) |\n| **Musuh** | 20 hantu, 3 guardian (penjaga), dan 1 boss berbentuk patung |\n\n## Kenapa game ini seru?\n* **Dua sahabat yang bertolak belakang.** Mulyono suka langsung bertindak. Teddy suka mengamati dulu. Awalnya mereka senior dan junior, lama-lama menjadi partner yang saling percaya.\n* **Cahaya adalah nyawamu.** Di bunker, satu-satunya cahaya berasal dari tali ajaib Teddy. Kalau cahayanya padam, kamu kalah. Waktumu cuma 10 sampai 15 menit.\n* **Misteri berlapis.** Kelihatannya cuma bangunan berhantu biasa. Ternyata balai kota itu adalah pintu ke penjara roh dari ratusan tahun lalu.\n* **Tindakanmu mengubah keadaan.** Setiap hantu yang kamu kalahkan membuat penjagaan berubah dan segel di bawah tanah makin lemah.\n\n> **Cocok untuk siapa?** Kalau kamu suka suasana horor ala DreadOut, sistem dodge ala Elden Ring, dan game tembak-tembakan yang santai (bukan kompetitif seperti CS atau Valorant), kamu akan suka Pengusir Setan.\n"},{"id":"s3","title":"Sinopsis","md":"Tahun 2005. Mulyono dan Teddy bekerja untuk sebuah organisasi pengusir setan terkenal. Mulyono adalah \"eksekutor\", orang yang maju dan bertarung. Teddy adalah \"peng-setup\", orang yang memasang alat dan mengumpulkan informasi.\n\nMereka dikirim ke sebuah balai kota tua di Desa Navara. Bangunan itu sudah kosong selama 27 tahun. Setiap ada yang tinggal di sana, hantu muncul dan mengusir mereka.\n\nWarga dari selatan desa ingin pindah ke utara, tapi mereka terus diganggu. Selama 27 tahun sudah banyak usaha untuk merobohkan balai kota itu, dan semuanya gagal: pintu membuka dan menutup sendiri, ada suara aneh, mesin penghancur rusak, dan alat berat mogok.\n\n**Siapa yang meminta tolong?** Walikota Navara bernama Ilham. Waktu kecil, Ilham pernah dikejar hantu di balai kota itu. Supaya warga bisa pindah ke utara dengan aman, ia memanggil Mulyono dan Teddy untuk membersihkan balai kota itu lebih dulu.\n\nTapi begitu masuk, mereka sadar kasus ini bukan sekadar bangunan berhantu.\n"},{"id":"s4","title":"Story Balai kota","md":"## Latar belakang 20 spirit anak\nTempat itu dulunya masih desa terpencil. Di desa itu ada perkebunan dan tambang. Hukum di desa itu kaku dan mengandalkan arahan dari kepala desa. Kepala desa membuat aturan yang sangat timpang terhadap kelompok minoritas di desa: mereka hanya diambil keuntungannya dan dijadikan budak.\n\nSekarang desa itu sudah dipimpin kepala desa generasi ke-4.\n\nPemikiran anak-anak muda yang semakin terbuka mulai mempertanyakan aturan lama, melihat ketidakadilan, dan menyadari bahwa perlakuan terhadap kaum tertentu memang salah. Namun, orang-orang yang punya kekuasaan terus menekan mereka. Kelompok minoritas sengaja dipertahankan di kelas budak, dipaksa bekerja di perkebunan dan tambang, dan tinggal di bawah tanah supaya gerakannya terbatas. Jalan keluar-masuk bunkernya hanya satu arah.\n\n## Pengawasan\nSetiap pekerja dan pergerakan di desa diawasi oleh para petinggi desa. Selain pengawasan manusia, kepala desa juga membuat perjanjian dengan roh dari empat bukit di sekitar desa. Keempat roh itu menjaga wilayah desa dan membantu mengawasi pergerakan kelompok minoritas. Setiap pelanggaran aturan kepala desa akan diketahui oleh para petinggi dan oleh roh bukit tersebut.\n\n## Pemberontakan\nTekanan itu terus berlangsung sampai generasi ke-4. Semakin banyak orang dewasa dan pemuda yang kritis mulai memberontak terhadap kepala desa dan para pengikutnya.\n\nNamun, jumlah mereka hanya sekitar 300 orang, dibandingkan 900 orang yang masih berada di pihak kepala desa atau takut melawan. Pemberontakan itu akhirnya kalah, dengan korban sekitar 100 orang dari pihak budak, termasuk anak-anak.\n\nSetelah pemberontakan gagal, kaum yang tersisa diperlakukan semakin keras dan mengalami berbagai penyiksaan. Anak-anak yang tumbuh besar melihat keluarga mereka disiksa di depan mata, sementara sebagian dari mereka dipaksa menjadi budak.\n\n## Perjanjian dengan iblis\nDalam keadaan putus asa, mereka mencari cara untuk melawan dengan ilmu yang lebih kuat daripada kekuasaan kepala desa. Dari situlah mereka membuat perjanjian dengan entitas kuat yang bisa membantu mereka, tapi dengan syarat yang disepakati.\n\nKepala desa tidak mudah diserang. Sebagai petinggi, ia dilindungi oleh petinggi-petinggi desa lain, dan ia juga punya perjanjian dengan roh penjaga 4 bukit. Hal ini membuatnya jauh lebih sulit dilawan secara langsung.\n\n## Peperangan\nSaat peperangan, iblis lebih kuat dan melawan Roh 4 Bukit secara langsung. Pertarungan dimenangkan oleh iblis. Roh 4 Bukit kalah, dan kepala desa mati bersama para pengikutnya.\n\nSetelah peperangan selesai, anak-anak itu menyiksa para pengikut kepala desa sebagai bentuk balas dendam.\n\nPerjanjian itu punya satu syarat: roh-roh anak kecil tersebut harus tetap ada dan tetap \"hidup\". Selama roh-roh anak itu masih ada, penyiksaan terhadap para pengikut kepala desa terus berlangsung.\n\n## Nasib penduduk desa\nPeperangan berakhir dengan korban seisi desa (600 orang dari pihak kepala desa) dan hanya menyisakan 20 anak yang hidup dari 200 orang di pihak budak. Yang \"menang\" menjadi arang, yang \"kalah\" menjadi abu, dan yang \"hidup\" terpaksa melihat kejamnya peperangan dari balik tempat berlindung.\n\nPenduduk yang tersisa hanya anak-anak dari kaum budak. Setelah peperangan, mereka hidup tenang di desa itu. Mereka membangun balai kota sebagai tempat berkumpul dan menyimpan hasil panen, padahal sebenarnya untuk menyembunyikan bunker kalau suatu hari ada pendatang. Mereka tidak membuka desa untuk siapa pun. Menjelang wafat satu per satu, mereka memilih untuk tetap menjaga rumah itu dan menyiksa mereka yang terkurung di dalam wadah, karena rumah itu adalah pintu bunker.\n\n## Nasib kepala desa dan pengikutnya\nSetelah perang, iblis pergi meninggalkan wadah dan memberikan wadah yang tersisa sebagai penjara bagi para pengikut dan kepala desa (3 guardian dan boss).\n\nSyaratnya:\n\n* Jika patungnya rusak dan kristalnya dicabut, roh mereka bisa keluar.\n\n* Jika ingin membunuh mereka, masukkan mereka ke kristal lalu hancurkan.\n\n## Isi perjanjian iblis dan 20 spirit\n* Roh kepala desa (4 orang) yang mati dan pengikut setia kepala desa di setiap generasi (1.000 orang) diserahkan ke spirit.\n\n* Iblis mengambil jatahnya, yaitu 4 roh gunung dan seisi desa di pihak kepala desa (2.400 orang), kecuali yang diserahkan ke spirit.\n\n## Garis waktu\nBunker di bawah balai kota sudah berumur sekitar 500 tahun (1500 sampai 2005). Peta di kolom kanan menunjukkan perubahan desa dari masa ke masa.\n\n| Tahun | Apa yang terjadi | Peta desa (dari Figma) |\n| :---- | :---- | :---- |\n| **1500** | Kekuasaan kepala desa berakhir. Peta kiri versi sederhana, kanan versi detail. | ![Peta desa](/_blob/abc7a7d12b41389daaa80bc984f8f9c8) |\n| **1600** | Pemukiman baru tumbuh di desa sebelah. | ![Peta desa](/_blob/d5fbafd33046a2e1452314203242eb24) |\n| **1700** | Gunung meletus. Warga pindah ke tempat yang dilindungi perbukitan. | ![Peta desa](/_blob/3d07c300c2056d8e6d74b9377b707aa3) |\n| **1750** | Warga mencoba tinggal di daerah utara, tapi selalu mengalami kejadian aneh. | ![Peta desa](/_blob/128ac1604df99ef0b7fd5f427e54c3e6) |\n| **1900** | Warga di utara mendengar suara teriakan, api, pecutan, dan tangisan dari tempat yang tidak terlihat. | ![Peta desa](/_blob/1022f85a07ce8da61308b932990f404f) |\n| **1978** | Keluarga terakhir pergi dari balai kota itu. Ilham kecil dikejar hantu (prolog game). | ![Peta desa](/_blob/bc788a8cef140533f456963b1e3fff7b) |\n| **1978 - 2005** | Berbagai usaha merobohkan balai kota selalu gagal. | - |\n| **2005** | Mulyono dan Teddy datang. Game dimulai. | ![Peta desa](/_blob/1fcc0247bd78ff6d94a9e585a3617bce) |\n\n*Rinjana adalah nama gunung di dekat desa yang disebut di dalam cerita.*\n"},{"id":"s10","title":"Story Game","html":"\u003cp>\u003cimg style=\"width: 25% !important; min-width: 0px !important; max-width: none !important; height: auto !important;\" src=\"/_blob/544dee85f5c7a0dc5de2d2c9dfcf9bf6\" alt=\"Alur game yang disederhanakan dari flowchart di Figma.\">\u003c/p>\n\u003cp>\u003cem>Alur game yang disederhanakan dari flowchart di Figma.\u003c/em>\u003c/p>\n\u003ch2>Cerita Teddy yang tidak terlihat\u003c/h2>\n\u003cp>Setelah lemari jatuh memisahkan mereka, Teddy lari dari hantu yang mengejarnya dan akhirnya terjebak di bunker. Ia mengalahkan 5 hantu, memasang tali merah di dinding bunker, membaca jurnal-jurnal tua, lalu mengalahkan dua guardian. Ia terluka parah dan bersembunyi. Semua ini baru diceritakan Teddy saat Mulyono menemukannya.\u003c/p>\n\u003ch2>Akhir cerita\u003c/h2>\n\u003cp>Roh kepala desa tidak dimusnahkan. Kristalnya disimpan utuh, jadi roh itu tetap hidup tapi terkurung selamanya. Kompas Teddy tidak lagi menunjukkan hantu. Balai kota itu masih berdiri, tapi kini benar-benar sunyi.\u003c/p>\n"},{"id":"s11","title":"Daftar Scene","md":"[[kurva-tegang]]\n\n*Kurva ketegangan: 1 = santai, 5 = paling mencekam. Grafik ini dihitung otomatis dari kolom \"Tegang\" di tabel scene di bawah.*\n\n## Prolog\n| Scene | Yang terjadi | Tujuan pemain | Tegang |\n| :---- | :---- | :---- | :---- |\n| P1. Hujan di balai kota (1978) | Ilham dan Justin (8 tahun) berteduh, naik tangga yang keropos, lalu hantu mendorong Justin sampai jatuh. | Main sebagai Ilham: gendong Justin dan lari ke pintu keluar sambil dikejar hantu. | 3 |\n| P2. Di mobil (2005) | Mulyono menyetir, Teddy membaca berkas kasus. Mereka mengobrol santai. | Cutscene. | 1 |\n\n## Chapter 1: Balai kota\n| Scene | Yang terjadi | Tujuan pemain | Tegang |\n| :---- | :---- | :---- | :---- |\n| 1. Tiba di balai kota | Teddy menunjukkan kompas: ada gangguan dari balai kota. Teddy memasang alat. | Menjelajah (sekaligus tutorial jalan, senter, interaksi, buku). Selesai saat alat terpasang. | 2 |\n| 2. Penampakan pertama | Hantu muncul dan menyuruh mereka pergi. Mulyono menolak, hantu menyerang. | Tutorial tembak, golok, dodge, dan tendang. | 3 |\n| 3. Bertarung bersama Teddy | Mulyono dan Teddy melawan hantu bersama. Mereka menemukan petunjuk bahwa hantunya ada 20 dan bangunan ini punya sejarah tua. | Kalahkan 5 hantu. Safe zone pertama ada di akhir scene ini. | 3 |\n| 4. Terpisah | Lemari jatuh di antara mereka. Lewat celah, masing-masing melihat hantu di belakang yang lain. Mereka berteriak untuk lari dan mengurus hantunya sendiri. | Lari dari hantu. | 5 |\n| 5. Petak umpet | Mulyono sendirian. Ia menemukan lembaran tentang desa tua. | Kalahkan 10 hantu diam-diam dengan golok. Menembak = dikeroyok. | 4 |\n| 6. Pintu bawah tanah | Ada tekanan dari balik papan di dapur. Bangunan bergetar. | Temukan pintu ke bawah tanah. | 3 |\n\n## Chapter 2: Bunker\n| Scene | Yang terjadi | Tujuan pemain | Tegang |\n| :---- | :---- | :---- | :---- |\n| 7. Turun ke bunker | Tali merah Teddy terlihat di dinding. Guardian berpatroli dan mengejar Mulyono, lalu Teddy menendang guardian sampai terjatuh. | Jelajahi bunker, selesaikan puzzle akar gantung, lari ke tempat Teddy. | 4 |\n| 8. Bertemu Teddy | Teddy terluka sambil menahan tali, lalu bercerita apa yang ia alami. Energi tali tinggal 10 menit. | Dengarkan cerita Teddy. Safe zone kedua ada di sini. | 2 |\n| 9. Lawan guardian | Guardian terakhir menghadang. | Kalahkan guardian sebelum cahaya tali padam, lalu ambil kristalnya. | 5 |\n| 10. Persiapan altar | Teddy memakai kristal untuk menyalakan tali selama 15 menit. | Cari rantai budak, stempel batu, dan cambuk, lalu taruh di altar. | 4 |\n| 11. Lawan boss patung | Kristal menyerap semua roh dan boss patung bangkit dengan ledakan besar. | Kalahkan boss sambil menjaga Teddy. | 5 |\n| 12. Ending | Kristal disimpan utuh. Kompas Teddy tidak lagi menunjukkan hantu. Balai kota menjadi sunyi. | Cutscene. | 1 |\n"},{"id":"g2","div":true,"title":"Tokoh, Prop, & Env"},{"id":"s6","title":"Character","md":"## Daftar tokoh\n| Wajah | Nama | Peran |\n| :---- | :---- | :---- |\n| ![Wajah Mulyono](/_blob/f79cb4a01341c8d0eec2a5a0f2713056) | **Mulyono** | Eksekutor. Tokoh yang kamu mainkan. |\n| ![Wajah Teddy](/_blob/a99ed5f356820fe114afaf5724024272) | **Teddy** | Peng-setup dan pendukung (NPC). |\n| ![Wajah Ilham](/_blob/52918b47530baa358aeb14e40dc01304) | **Ilham** | Anak 8 tahun di prolog. Saat dewasa menjadi Walikota Navara. |\n| ![Wajah Justin](/_blob/495c14e7f8de546bb01c5d8d485a1426) | **Justin** | Anak 8 tahun di prolog, sahabat Ilham. |\n| ![Wajah Hantu 1](/_blob/a864b4d47b0b91346c8509b8c257e7ec) | **Hantu 1** | Musuh di balai kota. Konsep hantu pertama. |\n| ![Wajah Hantu 2](/_blob/cde0bd35f21bc038039dfc6f36e9cc50) | **Hantu 2** | Musuh di balai kota. Konsep hantu kedua. |\n| ![Wajah Guardian 1](/_blob/93ae1aa214f4fccf97d76ea5e24b187e) | **Guardian 1** | [SUDAH MATI]. Dikalahkan Teddy di luar layar. |\n| ![Wajah Guardian 2](/_blob/01a1298d3a04530c597268ff3969eabc) | **Guardian 2** |[SUDAH MATI]. Dikalahkan Teddy di luar layar. |\n| ![Wajah Guardian 3](/_blob/cf15b737a9ffe268e0d896bdee238a92) | **Guardian 3** | Musuh di bunker. Guardian terakhir yang dilawan pemain. |\n| ![Wajah Boss patung](/_blob/4b175808075f18d4f93d0d86fbed525e) | **Boss patung** | Musuh terakhir. Patung penjara roh kepala desa. |\n\n*Penjelasan lengkap setiap tokoh ada di bawah. Di mode Edit, klik dua kali gambar wajah (atau pilih gambar lalu tekan Ganti gambar) untuk menggantinya.*\n\nBentuk wajah, rambut, dan pakaian diambil dari catatan di Figma. Warna, usia, dan detail kecil masih usulan dan bisa diubah.\n\n## Gaya visual keseluruhan\n* Realistis dan kusam, bukan kartun. Warna tidak mencolok supaya suasana horor terasa.\n\n* Kontras utama: dunia yang gelap dan abu-abu, dengan aksen merah dari tali Teddy dan biru dingin dari kristal roh.\n\n* Latar waktu tahun 2005 di desa Indonesia, jadi pakaian dan barang terasa sederhana dan sedikit usang.\n\n## Mulyono\n*Eksekutor, tokoh yang dimainkan. Usia sekitar 40 tahun (usulan).*\n\n| Peran | Eksekutor. Tokoh yang kamu mainkan. |\n| :---- | :---- |\n| **Umur** | Sekitar 40 tahun (usulan). |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Anggota organisasi pengusir setan terkenal. |\n| **Kelemahan** | Kurang sabar, sering langsung bertindak tanpa mengamati dulu. |\n| **Sifat** | Berpikir cepat dan langsung bertindak. Berani, jago bertarung, kadang kurang sabar. |\n| **Kesan pertama** | Tenang, keras, berpengalaman. Orang yang sudah terlalu sering melihat hal aneh untuk mudah kaget. |\n| **Wajah** | Bentuk trapesium yang lonjong, rahang tegas, garis mata tajam, sedikit kerutan lelah. |\n| **Rambut** | Hitam, sisi pendek, bagian atas lebih panjang dan runcing ke atas seperti atap rumah. |\n| **Pakaian** | Jaket lapangan hijau zaitun yang sudah usang, kaos gelap, celana panjang arang, sepatu bot kulit. Kesannya detektif atau agen lapangan. |\n| **Barang bawaan** | Golok di pinggang, Beretta M9, Desert Eagle, senter, buku catatan kasus. |\n\n**Konsep visual**\n\n![Konsep Mulyono 1](/_blob/c7b688383d494b03df491882ab9fab64)\n\n![Konsep Kepala Mulyono 1](/_blob/60494dd9e8248879be7e44357bfdf6da)\n\n![Konsep Pakaian Mulyono 1](/_blob/6b8649bef0f88b9bf9246d54a1a1bce1)\n\n\n## Teddy\n*Peng-setup dan pendukung (NPC). Usia sekitar 30 tahun (usulan).*\n\n| Peran | Peng-setup dan pendukung. Mencari informasi dan menentukan arah. |\n| :---- | :---- |\n| **Umur** | Sekitar 30 tahun (usulan). |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Anggota organisasi pengusir setan, partner Mulyono. |\n| **Kelemahan** | Butuh waktu untuk memutuskan. Di bunker terluka parah dan tidak bisa bertarung. |\n| **Sifat** | Suka mengamati dan bernegosiasi dulu. Hati-hati, butuh waktu untuk memutuskan. |\n| **Kesan pertama** | Cermat dan tenang. Lebih banyak mengamati daripada bicara. |\n| **Wajah** | Bulat agak kotak, ekspresi waspada dan teliti. |\n| **Rambut** | Pendek, sedikit disisir ke samping, rapi. |\n| **Pakaian** | Jaket kulit coklat, kemeja atau kaos gelap, celana panjang abu gelap. Lebih rapi dari Mulyono. |\n| **Barang bawaan** | Kompas kuningan, gulungan tali merah, golok, Beretta M9, buku catatan. |\n\n**Konsep visual**\n\n![Konsep Teddy 1](/_blob/88157b11ee823c6f033c2ddeae2e165a)\n\n![Konsep Kepala Teddy 1](/_blob/6faa4ab8e1e3f7f1301e62d28c9a8568)\n\n![Konsep Pakaian Teddy 1](/_blob/17459f70b782d5ed544c3f4e4d8e2452)\n\n![Konsep Teddy 2 Non active dan Active](/_blob/8b0940436e12bd14a1a4929a13c4c982)\n\n![Konsep Teddy 4 Turnaround](/_blob/ecf44eee81e5c95be18395ee98af6449)\n\n\n## Hubungan Mulyono dan Teddy\n* Awalnya senior dan junior, lalu berkembang menjadi dua partner yang setara.\n\n* Mulyono tidak menganggap Teddy sebagai orang yang harus dilindungi. Teddy tidak menganggap Mulyono sebagai orang yang harus diikuti.\n\n* Di bunker, peran mereka tertukar: Mulyono ingin mengamati dulu karena guardian sangat kuat, sementara Teddy mendesak supaya cepat bertindak sebelum cahaya tali habis.\n\n## Peran Teddy di dalam game\nTeddy tidak bisa dimainkan. Ia adalah NPC (tokoh yang dikendalikan komputer).\n\n* **Di awal cerita:** Teddy menunjukkan kompasnya dan memberi tahu bahwa ada gangguan dan tanda-tanda sesuatu dari balai kota.\n\n* **Di luar layar:** Teddy memasang tali merah di dinding bunker. Ini hanya bagian cerita, tanpa animasi atau gameplay.\n\n* **Saat terpisah:** lemari jatuh di antara mereka. Lewat celahnya, Mulyono dan Teddy saling melihat, lalu masing-masing melihat hantu di belakang yang lain. Mereka saling berteriak untuk lari dan mengurus hantunya masing-masing.\n\n* **Di bunker:** Teddy terluka parah, jadi ia hanya bisa diam di tempat sambil memegang tali dan kristal dengan kedua tangan supaya tali tetap menyala. Ia tidak bisa ikut bertarung.\n\n* **Menyelamatkan Mulyono:** saat Mulyono dikejar guardian di bunker, Teddy menendang guardian sampai terjatuh. Setelah itu ia kembali menahan tali.\n\n* **Saat melawan boss:** Mulyono harus menjaga Teddy. Teddy punya 3 nyawa dan nyawanya pulih seperti Mulyono. Kalau boss mengenai Teddy 3 kali, tali padam (lihat bagian Para Musuh).\n\n## Ilham\n*Anak 8 tahun di prolog (1978). Saat dewasa menjadi Walikota Navara.*\n\n| Peran | Anak 8 tahun di prolog. Saat dewasa menjadi Walikota Navara. |\n| :---- | :---- |\n| **Umur** | 8 tahun di prolog (1978), sekitar 35 tahun saat menjadi walikota (2005). |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Anak Desa Navara. |\n| **Kelemahan** | Penakut. |\n| **Sifat** | Penakut tapi setia kawan. Menyelamatkan Justin. |\n| **Kesan pertama** | Penakut, tapi berani demi sahabatnya. |\n| **Wajah** | Tidak pernah ditampilkan. Kamera selalu dari belakang, dari samping, atau tertutup bayangan. |\n| **Rambut** | Potongan mangkuk. |\n| **Pakaian** | Kaos krem pudar dan celana pendek biru, basah karena hujan. |\n\n**Konsep visual**\n\n![Konsep Ilham 1](/_blob/fdf01efc6338a68c77d0788dce5a4220)\n\n![Konsep Kepala Ilham 1](/_blob/6f35f8a324d43cec945ea0543a671967)\n\n![Konsep Pakaian Ilham 1](/_blob/9fc276c2090ff21f1c3418cdc6e0f923)\n\n\n## Justin\n*Anak 8 tahun di prolog, sahabat Ilham.*\n\n| Peran | Anak 8 tahun di prolog, sahabat Ilham. |\n| :---- | :---- |\n| **Umur** | 8 tahun di prolog (1978). |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Anak Desa Navara, sahabat Ilham. |\n| **Kelemahan** | Belum diisi. |\n| **Sifat** | Berani dan suka menjelajah. |\n| **Kesan pertama** | Berani, penasaran, suka menjelajah. |\n| **Wajah** | Tidak pernah ditampilkan. |\n| **Rambut** | Agak keriting. |\n| **Pakaian** | Kaos merah bata dan celana pendek kusam. |\n\n**Konsep visual**\n\n![Konsep Justin 1](/_blob/2973369223f0adbb1f15cd771d8a3b12)\n\n![Konsep Kepala Justin 1](/_blob/4d3dd83f626ca75bb787faa8af9b2859)\n\n![Konsep Pakaian Justin 1](/_blob/eb86878feeb21d27e857ae782d9ac3cd)\n\n\n## Hantu 1\n*Roh budak dari sekitar 500 tahun lalu. Konsep hantu pertama.*\n\n| Kesan pertama | Menyedihkan sekaligus menakutkan. Roh yang membawa dendam. |\n| :---- | :---- |\n| **Umur** | Roh dari sekitar 500 tahun lalu. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Roh salah satu budak penjaga penjara roh di bawah balai kota. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 100 |\n| **Kelemahan** | Bisa dikalahkan diam-diam dengan golok. Suara tembakan malah memanggil hantu lain. |\n| **Tubuh** | Kurus, pucat, sedikit transparan di ujung-ujung tubuh. Ada bekas luka dan abu. |\n| **Pakaian** | Kain budak yang lusuh dan robek, tanpa alas kaki. |\n| **Wajah** | Mata gelap tanpa pupil. Ekspresi kosong, lalu marah saat menyerang. |\n\n**Konsep visual**\n\n![Konsep Hantu 1 1](/_blob/65d6f3708904307248229b5507ba14d2)\n\n**Telanjang**\n\n![Konsep Telanjang Hantu 1 1](/_blob/92eb8ca874bad569d6561698fa317d09)\n\n**Aksesoris**\n\n![Konsep Aksesoris Hantu 1 1](/_blob/eb05c99c075086c04c74e5b8923b7fba)\n\n\n## Hantu 2\n*Roh budak dari sekitar 500 tahun lalu. Konsep hantu kedua.*\n\n| Kesan pertama | Menyedihkan sekaligus menakutkan. Roh yang membawa dendam. |\n| :---- | :---- |\n| **Umur** | Roh dari sekitar 500 tahun lalu. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Roh salah satu budak penjaga penjara roh di bawah balai kota. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 100 |\n| **Kelemahan** | Bisa dikalahkan diam-diam dengan golok. Suara tembakan malah memanggil hantu lain. |\n| **Tubuh** | Kurus, pucat, sedikit transparan di ujung-ujung tubuh. Ada bekas luka dan abu. |\n| **Pakaian** | Kain budak yang lusuh dan robek, tanpa alas kaki. |\n| **Wajah** | Mata gelap tanpa pupil. Ekspresi kosong, lalu marah saat menyerang. |\n\n**Konsep visual**\n\n![Konsep Hantu 2 1](/_blob/aad2dbdaa507c8538f2f4af626ea187d)\n\n![Konsep Hantu 2 2](/_blob/d9048100e936a5c80cd65d367779307d)\n\n**Telanjang**\n\n![Konsep Telanjang Hantu 2 1](/_blob/882e7186c35aab8bccd7313809c7e1f3)\n\n![Konsep Telanjang Hantu 2 2](/_blob/b1b7bd93d4ecbc132395a17cbb39c945)\n\n**Aksesoris**\n\n![Konsep Aksesoris Hantu 2 1](/_blob/b347aa450920679d1ab4c320d079a88c)\n\n\n## Guardian 1\n*[SUDAH MATI]. Dikalahkan Teddy di luar layar; pemain menemukannya sudah hancur.*\n\n| Senjata | Double spear blade. |\n| :---- | :---- |\n| **Umur** | Patung dari sekitar 500 tahun lalu, dibuat oleh iblis. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Penjara roh pengikut kepala desa. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 1.320 |\n| **Kelemahan** | Cahaya tali Teddy membuatnya lebih lemah dan lambat. Kristal roh di dada. |\n\n**Konsep visual**\n\n![Konsep Guardian 1 1](/_blob/68fa3172c7c50d9c81615f059f86618e)\n\n![Konsep Guardian 1 2](/_blob/0f4f14c296b91a22d91d9eee31607b9a)\n\n**Telanjang**\n\n![Konsep Telanjang Guardian 1 1](/_blob/f211e084204c8f9d702eb6c09c6c2d85)\n\n**Aksesoris**\n\n![Konsep Aksesoris Guardian 1 1](/_blob/c8d1f14380858c2cbed7df77aa388a4f)\n\n\n## Guardian 2\n*[SUDAH MATI]. Dikalahkan Teddy di luar layar; pemain menemukannya sudah hancur.*\n\n| Senjata | Gada. |\n| :---- | :---- |\n| **Umur** | Patung dari sekitar 500 tahun lalu, dibuat oleh iblis. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Penjara roh pengikut kepala desa. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 1.320 |\n| **Kelemahan** | Cahaya tali Teddy membuatnya lebih lemah dan lambat. Kristal roh di dada. |\n\n**Konsep visual**\n\n![Konsep Guardian 2 1](/_blob/acdb10948f9433a8bd807110996c972b)\n\n![Konsep Guardian 2 2](/_blob/1e5fe99c044eec6d6e8e6876d69cf073)\n\n![Konsep Guardian 2 3](/_blob/7f25d186b95767bb18e3e3b3b66dbb09)\n\n![Konsep Guardian 2 4](/_blob/e993770799e00d3c378258c40e192988)\n\n**Telanjang**\n\n![Konsep Telanjang Guardian 2 1](/_blob/2c42f1c1b828e40d01246157a403a9b8)\n\n**Pose**\n\n![Konsep Pose Guardian 2 1](/_blob/2a7605c0a7e273e7d9257e8a007f2007)\n\n![Konsep Pose Guardian 2 2](/_blob/24a73d3b74483b1cefdbd44557c4b6a2)\n\n![Konsep Pose Guardian 2 3](/_blob/035ba0861c5c8c4b3393dcaff5fbecf2)\n\n**Aksesoris**\n\n![Konsep Aksesoris Guardian 2 1](/_blob/0ec9ce3a23cfaa5c850eff629ae2cce3)\n\n![Konsep Aksesoris Guardian 2 2](/_blob/7a7d50f9bbfc40ad26ccc4f0a0460371)\n\n\n## Guardian 3\n*Patung penjara roh. Guardian terakhir yang dilawan pemain.*\n\n| Kesan pertama | Penjaga batu yang hidup. Diam, berat, lalu tiba-tiba sangat cepat. |\n| :---- | :---- |\n| **Umur** | Patung dari sekitar 500 tahun lalu, dibuat oleh iblis. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Penjara roh pengikut kepala desa. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 1.320 |\n| **Kelemahan** | Cahaya tali Teddy membuatnya lebih lemah dan lambat. Kristal roh di dada. |\n| **Tubuh** | Badan manusia yang ramping dari batu tua berlumut, 2 tangan dan 2 kaki, dengan retakan di seluruh tubuh. |\n| **Senjata** | Double kapak. |\n\n**Konsep visual**\n\n![Konsep Guardian 3 1](/_blob/886f9dc50d56c2eb512fe922d4c0024c)\n\n**Telanjang**\n\n![Konsep Telanjang Guardian 3 1](/_blob/9f76dd33d91354777b2dd8275b53825a)\n\n**Pose**\n\n![Konsep Pose Guardian 3 1](/_blob/d36d26ab296331a42e2ef4588f6bb780)\n\n![Konsep Pose Guardian 3 2](/_blob/0896f2d03490796b199a3c3d92a658d8)\n\n![Konsep Pose Guardian 3 3](/_blob/691e29b7bfdfeec5b7a31bdd4a2f46b8)\n\n**Aksesoris**\n\n![Konsep Aksesoris Guardian 3 1](/_blob/f83f1224eab08ea3f285314c65c45a6f)\n\n\n## Boss patung\n*Patung penjara roh kepala desa.*\n\n| Kesan pertama | Mengerikan dan tidak wajar. Bentuk manusia yang salah. |\n| :---- | :---- |\n| **Umur** | Patung dari sekitar 500 tahun lalu, dibuat oleh iblis. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Penjara roh kepala desa. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 2.320 |\n| **Kelemahan** | Cahaya tali Teddy membuatnya lebih lemah dan lambat. Kristal roh di dada. |\n| **Tubuh** | Badan manusia yang tidak normal dari batu gelap, 6 tangan dan 2 kaki, lebih besar dari guardian. |\n| **Senjata** | Heavy kusarigama dan dynasty dadao. |\n| **Tangan** | 4 tangan untuk menyerang, 2 tangan untuk merapal mantra dan mengumpulkan orb. |\n\n**Konsep visual**\n\n![Konsep Boss patung 1](/_blob/4dba387e316f4a098728676a38e45483)\n\n![Konsep Boss patung 2](/_blob/b136317ff2004bf89cc196980b022bbc)\n\n**Telanjang**\n\n![Konsep Telanjang Boss patung 1](/_blob/9f3f33bc54485171891de4322043dde6)\n\n**Aksesoris**\n\n![Konsep Aksesoris Boss patung 1](/_blob/10ad989c68c7fb9652f2ee9d84e59b5e)\n\n\n"},{"id":"s7","title":"Musuh","md":"| Musuh | Jumlah | Di mana | Seperti apa | Bahayanya |\n| :---- | :---- | :---- | :---- | :---- |\n| Hantu | 20 | Balai kota | Roh para budak dari masa lalu. | Bisa \"mengunci\" orang di dalam balai kota sampai semua hantu dikalahkan. Hanya bisa muncul saat seseorang sedang lemah. |\n| Guardian | 3 | Bunker | Patung berbadan manusia yang ramping, 2 tangan dan 2 kaki. Senjatanya berbeda-beda: Guardian 1 double spear blade, Guardian 2 gada, Guardian 3 double kapak. Ada kristal berisi roh di tubuhnya. | Sangat kuat dan terus berpatroli. Hanya bisa dilemahkan oleh cahaya tali Teddy. |\n| Boss patung | 1 | Bunker | Patung berbadan manusia yang tidak normal, dengan 6 tangan dan 2 kaki, bersenjata heavy kusarigama dan dynasty dadao. Ada kristal berisi roh di tubuhnya. | Punya semua serangan guardian, ditambah satu jurus khusus: ledakan orb. |\n\n*Gerakan, serangan dasar, dan kombo setiap musuh ada di bagian Mekanik Musuh (kelompok Gameplay).*\n\n## Siapa melawan siapa?\n* Hantu: 5 hantu pertama dilawan Mulyono dan Teddy bersama-sama. Lalu lemari jatuh dan memisahkan mereka. Teddy mengalahkan 5 hantu di luar layar, dan Mulyono harus menghadapi 10 hantu sendirian.\n\n* Teddy mengalahkan guardian pertama dan kedua di luar layar. Pemain akan menemukan dua patung itu dalam keadaan hancur.\n\n* Mulyono (pemain) melawan guardian ketiga, lalu boss patung di akhir game.\n\n* Setiap guardian yang kalah meledak dengan keras sampai terdengar ke balai kota di atas.\n\n"},{"id":"s9","title":"Properti","md":"![Papan perlengkapan Mulyono dan Teddy dari Figma (REVISI V02).](/_blob/4265082629b5ab2c62c2332473483d4d)\n\n*Papan perlengkapan Mulyono dan Teddy dari Figma (REVISI V02).*\n\n| Barang | Mulyono | Teddy | Gunanya |\n| :---- | :---- | :---- | :---- |\n| Golok | Ya | Ya | Senjata jarak dekat. |\n| Beretta M9 | Ya | Ya | 12 peluru per magazine, cukup satu tangan. Peluru tidak terbatas. |\n| Desert Eagle | Ya | Tidak | 7 peluru, harus dua tangan. Hentakannya kuat, jadi harus ditahan dulu sebelum menembak lagi. |\n| Kompas | Tidak | Ya | Mendeteksi ada hantu di sekitar atau tidak. |\n| Tali | Tidak | Ya | Lampu sekaligus pelemah guardian dan boss. |\n| Senter | Ya | Ya | Penerangan. |\n| Buku | Ya | Ya | Membaca kasus dan catatan. |\n\n## Golok\nSenjata jarak dekat milik Mulyono dan Teddy. Senjata utama saat petak umpet dan melawan guardian serta boss, karena tidak bersuara.\n\n![Konsep Golok 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Golok 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Golok 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Beretta M9\nPistol satu tangan milik Mulyono dan Teddy. 12 peluru per magazine, peluru tidak terbatas, tapi suaranya memancing hantu.\n\n![Konsep Beretta M9 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Beretta M9 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Beretta M9 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Desert Eagle\nPistol berat milik Mulyono. 7 peluru, harus dipegang dua tangan. Hentakannya kuat, jadi harus ditahan dulu sebelum menembak lagi.\n\n![Konsep Desert Eagle 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Desert Eagle 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Desert Eagle 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Kompas\nKompas kuningan milik Teddy. Mendeteksi ada hantu di sekitar atau tidak.\n\n![Konsep Kompas 1](/_blob/9ed9f5b214d9ed8d164e825c0f829cd0)\n\n![Konsep Kompas 2](/_blob/e11726eb2e5a7bb53f379fe2f907b8d9)\n\n![Konsep Kompas 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Tali\nTali merah milik Teddy. Menjadi lampu di bunker sekaligus melemahkan guardian dan boss. Energinya terbatas.\n\n![Konsep Tali 1](/_blob/c3c34ff373e8937e5847378ea118e93e)\n\n![Konsep Tali 2](/_blob/1a75dd201a014ceec92ff2eb5357fa85)\n\n![Konsep Tali 3 Non active](/_blob/73b2b2ad82b6c3c1a63eee673a1d6d3c)\n\n![Konsep Tali 4 Active](/_blob/312db8b2ae0d80909d2cf09ff9df935b)\n\n![Konsep Tali 5](/_blob/0703ec57c1ff47c19b4d0a671531fe05)\n\n## Senter\nDibawa Mulyono dan Teddy untuk penerangan.\n\n![Konsep Senter 1](/_blob/858238d55133cd4f835ab7a794373f02)\n\n![Konsep Senter 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Senter 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Buku\nBuku catatan milik Mulyono dan Teddy untuk membaca kasus dan catatan yang ditemukan.\n\n![Konsep Buku 1](/_blob/274fdcc61cf9d6d2596a4a64103ed0f1)\n\n![Konsep Buku 2](/_blob/1ed534d888db96e6e8cd95aa67f67af9)\n\n![Konsep Buku 3](/_blob/9a9b13859db55c9743ba3ff00359b2f2)\n\n"},{"id":"s12","title":"Enviroment","md":"| Tempat | Gaya | Suasana |\n| :---- | :---- | :---- |\n| Jalanan aspal | Jalan aspal di antara pepohonan. | Malam, sunyi, gelap. Cahaya hanya dari lampu mobil dan lampu jalan. |\n| Balai kota | Bangunan Eropa tahun 1400-an. | Di prolog: bersih dan hangat. Di kasus utama: malam, gelap, asing, dan mencekam. |\n| Bunker | Lorong dan ruangan dari semen dan batu. | Remang-remang. Satu-satunya cahaya berasal dari tali Teddy. |\n\n## Jalanan aspal\n*Blender file (Link 3D klik di sini)*\n\n![Referensi Jalanan aspal](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 4](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 5](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 6](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 7](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 8](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 9](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 10](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 11](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 12](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Balai kota\n*Blender file (Link 3D klik di sini)*\n\n![Referensi gaya balai kota. Ditandai di Figma: \"naroh doang, ga fix pakai ini\".](/_blob/19071f504c37fec17613cc999de14062)\n\n![Konsep Balai kota 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 4](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 5](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 6](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 7](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 8](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 9](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 10](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 11](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 12](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Bunker\n*Blender file (Link 3D klik di sini)*\n\n![Referensi gaya bunker semen dan batu (juga belum final).](/_blob/b6e44262075d1559bc72db5ee4a79637)\n\n![Konsep Bunker 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 4](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 5](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 6](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 7](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 8](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 9](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 10](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 11](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 12](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n"},{"id":"g5","div":true,"title":"Gameplay"},{"id":"s8","title":"Mekanik Player","html":"\u003ch2>Tombol dan gerakan\u003c/h2>\n\u003cp>Tombol untuk PC di bawah ini masih usulan dan bisa diubah.\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Gerakan\u003c/th>\n\u003cth align=\"left\">Tombol (usulan)\u003c/th>\n\u003cth align=\"left\">Apa yang terjadi\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Jalan\u003c/td>\n\u003ctd align=\"left\">W A S D\u003c/td>\n\u003ctd align=\"left\">Bergerak ke depan, kiri, belakang, kanan.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Lari\u003c/td>\n\u003ctd align=\"left\">Shift (tahan)\u003c/td>\n\u003ctd align=\"left\">Bergerak lebih cepat, tapi lebih berisik.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Jongkok\u003c/td>\n\u003ctd align=\"left\">Ctrl\u003c/td>\n\u003ctd align=\"left\">Bergerak pelan dan diam-diam. Penting saat petak umpet.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Interaksi\u003c/td>\n\u003ctd align=\"left\">E\u003c/td>\n\u003ctd align=\"left\">Membuka pintu dan mengambil barang.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Senter\u003c/td>\n\u003ctd align=\"left\">F\u003c/td>\n\u003ctd align=\"left\">Menyalakan atau mematikan senter.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Tembak\u003c/td>\n\u003ctd align=\"left\">Klik kiri\u003c/td>\n\u003ctd align=\"left\">Menembak. Peluru tidak terbatas, tapi suaranya memancing hantu.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Reload\u003c/td>\n\u003ctd align=\"left\">R\u003c/td>\n\u003ctd align=\"left\">Mengisi ulang magazine.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Buka buku\u003c/td>\n\u003ctd align=\"left\">Tab\u003c/td>\n\u003ctd align=\"left\">Membaca kasus dan catatan yang sudah ditemukan.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Dodge\u003c/td>\n\u003ctd align=\"left\">Spasi\u003c/td>\n\u003ctd align=\"left\">Melompat menghindar seperti di Elden Ring. Detailnya ada di bawah.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Ganti senjata\u003c/td>\n\u003ctd align=\"left\">1 / 2 / 3\u003c/td>\n\u003ctd align=\"left\">Golok, Beretta M9, Desert Eagle.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Tendang\u003c/td>\n\u003ctd align=\"left\">V\u003c/td>\n\u003ctd align=\"left\">Musuh terpental mundur selama 0,5 detik.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cp>\u003cem>Game ini tidak punya tangkis (parry). Semua serangan musuh, termasuk pukulan dan lemparan, harus dihindari dengan dodge.\u003c/em>\u003c/p>\n\u003ch2>Dodge ala Elden Ring\u003c/h2>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Bagian dodge\u003c/th>\n\u003cth align=\"left\">Durasi\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Kebal serangan\u003c/td>\n\u003ctd align=\"left\">0,45 detik (setara 13-14 frame Elden Ring pada 30 FPS)\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Pemulihan\u003c/td>\n\u003ctd align=\"left\">0,27 detik\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Total satu dodge\u003c/td>\n\u003ctd align=\"left\">Sekitar 0,8 detik, lalu bisa langsung dodge lagi\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cp>\u003cem>Dodge tidak memakai stamina.\u003c/em>\u003c/p>\n\u003ch2>Nyawa (HP) ala Call of Duty campaign\u003c/h2>\n\u003cp>Mulyono punya \u003cstrong>3 HP\u003c/strong>. Kena serangan 3 kali = mati.\u003c/p>\n\u003cp>Tidak ada bar nyawa di layar. Pemain tahu sisa nyawanya dari \u003cstrong>layar yang makin merah\u003c/strong>, seperti di mode cerita Call of Duty.\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">HP\u003c/th>\n\u003cth align=\"left\">Sudah kena\u003c/th>\n\u003cth align=\"left\">Tampilan layar\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">3\u003c/td>\n\u003ctd align=\"left\">0 kali\u003c/td>\n\u003ctd align=\"left\">Normal, tidak ada warna merah.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">2\u003c/td>\n\u003ctd align=\"left\">1 kali\u003c/td>\n\u003ctd align=\"left\">Pinggir layar mulai merah tipis.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">1\u003c/td>\n\u003ctd align=\"left\">2 kali\u003c/td>\n\u003ctd align=\"left\">Layar sangat merah, hampir menutupi pandangan.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">0\u003c/td>\n\u003ctd align=\"left\">3 kali\u003c/td>\n\u003ctd align=\"left\">Mati (kalah).\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cul>\n\u003cli>\u003cstrong>Pulih sendiri:\u003c/strong> kalau tidak terkena serangan selama 5 detik, nyawa pulih pelan-pelan dan warna merah di layar ikut memudar.\u003c/li>\n\u003c/ul>\n\u003ch2>Adegan mati\u003c/h2>\n\u003cp>Saat HP habis, adegan mati dibuat seperti God of War, tapi tetap dari mata Mulyono (orang pertama).\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Tahap\u003c/th>\n\u003cth align=\"left\">Apa yang terlihat di layar\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">1. Terhuyung\u003c/td>\n\u003ctd align=\"left\">Pukulan terakhir mengenai Mulyono. Pandangan terguncang dan terhuyung, layar penuh merah.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">2. Jatuh\u003c/td>\n\u003ctd align=\"left\">Mulyono roboh. Kamera ikut jatuh ke lantai, miring, lalu diam menatap lantai atau langit-langit.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">3. Diam sebentar\u003c/td>\n\u003ctd align=\"left\">Pandangan kabur dan tidak bergerak selama beberapa saat. Suara makin pelan.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">4. Gelap\u003c/td>\n\u003ctd align=\"left\">Layar pelan-pelan menjadi gelap sampai hitam total.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">5. Layar mati\u003c/td>\n\u003ctd align=\"left\">Muncul tulisan \u003cstrong>\"Kamu mati\"\u003c/strong> dan pilihan \u003cstrong>\"Ulangi dari checkpoint\"\u003c/strong>.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cp>\u003cstrong>Referensi:\u003c/strong> adegan mati Kratos di God of War 2, 3, dan 4 (kamera orang ketiga). Di game kita, urutannya sama tapi dilihat dari mata Mulyono.\u003c/p>\n\u003cp>\u003cvideo controls=\"\" preload=\"metadata\" src=\"/_blob/3e83c6fb0aec817913b07682563226d8\">\u003c/video>\u003c/p>\n\u003ch2>Tampilan layar\u003c/h2>\n\u003cp>Layar dibuat sebersih mungkin supaya suasana horornya terasa:\u003c/p>\n\u003cul>\n\u003cli>\u003cp>Titik bidik kecil di tengah layar.\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>Jumlah peluru dan urutan senjata.\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>Tidak ada bar nyawa dan tidak ada timer di layar.\u003c/p>\n\u003c/li>\n\u003c/ul>\n\u003ch2>Cahaya tali: jam pasir di bunker\u003c/h2>\n\u003cp>Tali Teddy menyala seperti lampu. Cahayanya juga membuat guardian dan boss lebih lemah, lebih lambat, dan lebih mudah dikalahkan. Tapi energinya terbatas:\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Sumber energi\u003c/th>\n\u003cth align=\"left\">Cahaya bertahan\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Energi Teddy sendiri\u003c/td>\n\u003ctd align=\"left\">10 menit\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Kristal dari guardian\u003c/td>\n\u003ctd align=\"left\">10 menit\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Kristal + kekuatan Teddy (saat klimaks)\u003c/td>\n\u003ctd align=\"left\">15 menit\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cp>\u003cem>Tidak ada timer di layar. Pemain hanya bisa melihat cahaya tali yang makin redup.\u003c/em>\u003c/p>\n\u003cblockquote>\n\u003cp>\u003cstrong>Awas!\u003c/strong> Kalau cahaya tali padam saat bertarung, ruangan jadi gelap total. 3 detik kemudian, guardian (atau boss, saat melawan boss) tiba-tiba muncul di depan mata (jumpscare) dan pemain kalah.\u003c/p>\n\u003c/blockquote>\n\u003ch2>Memecahkan misteri\u003c/h2>\n\u003cul>\n\u003cli>\u003cp>\u003cstrong>Buku catatan:\u003c/strong> baca berkas kasus dan catatan yang kamu temukan. Buku langsung terbuka tanpa animasi mengambil kertas.\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>\u003cstrong>Akar gantung:\u003c/strong> serang akar yang menggantung. Pilar di dekatnya runtuh dan membuka jalan ke area atau tahap berikutnya.\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>\u003cstrong>Altar:\u003c/strong> di akhir game, cari 3 benda, taruh di altar, lalu bakar (lihat bawah).\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>\u003cstrong>Petak umpet:\u003c/strong> saat melawan 10 hantu sendirian, suara tembakan memanggil semua hantu yang tersisa untuk mengeroyok Mulyono. Hantu berpatroli di area tertentu dan langsung mengejar kalau melihat Mulyono, jadi Mulyono harus bersembunyi dan menyerang diam-diam dengan golok.\u003c/p>\n\u003c/li>\n\u003c/ul>\n\u003ch2>Tiga benda untuk altar\u003c/h2>\n\u003cp>Ketiga benda ini menceritakan penindasan di Desa Navara. Saat dibakar di altar, kristal menyerap semua roh dan boss patung bangkit.\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Benda\u003c/th>\n\u003cth align=\"left\">Artinya\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Rantai budak\u003c/td>\n\u003ctd align=\"left\">Penindasan terhadap kaum budak.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Stempel batu\u003c/td>\n\u003ctd align=\"left\">Kekuasaan kepala desa.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Cambuk kepala desa\u003c/td>\n\u003ctd align=\"left\">Kekejaman siksaan. Inilah asal suara pecutan yang didengar warga pada tahun 1900.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003ch2>Safe zone\u003c/h2>\n\u003cp>Safe zone adalah lingkaran tali yang dipasang Teddy.\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">\u003c/th>\n\u003cth align=\"left\">Isi\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Lokasi\u003c/td>\n\u003ctd align=\"left\">1. Akhir scene 3, di balai kota.  2. Tempat Teddy di bunker (scene 8).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Fitur\u003c/td>\n\u003ctd align=\"left\">Game tersimpan, nyawa pulih penuh, dan hantu tidak bisa masuk.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Hadiah utama\u003c/td>\n\u003ctd align=\"left\">Belum ditentukan. Arahnya: senjata atau alat baru yang membantu melawan guardian dan boss.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Hadiah tambahan\u003c/td>\n\u003ctd align=\"left\">Peta gambar tangan Teddy untuk area berikutnya.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n"},{"id":"s17","title":"Mekanik Musuh","md":"Bagian ini menjelaskan cara setiap musuh bergerak dan menyerang. Pemain kalah setelah terkena 3 serangan.\n\n## Nyawa musuh dan kekuatan senjata\nDamage setiap senjata selalu sama, apa pun musuhnya. Senjata api tidak mendapat bonus melawan patung, jadi golok dan dodge menjadi cara utama melawan guardian dan boss.\n\n| Senjata | Damage | Hantu (nyawa 100) | Guardian (nyawa 1.320) | Boss (nyawa 2.320) |\n| :---- | :---- | :---- | :---- | :---- |\n| Golok | 33,4 | 3 kali | 40 kali | 70 kali |\n| Beretta M9 | 14,3 | 7 kali | 93 kali | 163 kali |\n| Desert Eagle | 25 | 4 kali | 53 kali | 93 kali |\n\n*Angka di kolom musuh adalah jumlah pukulan atau tembakan sampai musuh kalah.*\n\n## Hantu 1\n*Musuh di balai kota. Nyawa 100.*\n\n**Gerakan**\n\n| Gerakan | Penjelasan |\n| :---- | :---- |\n| Patroli | Berjalan pelan di area tertentu. |\n| Mengejar | Begitu melihat Mulyono, langsung mengejar sangat cepat. |\n| Muncul | Muncul tiba-tiba dengan gerakan patah-patah. |\n| Mendengar | Suara tembakan memanggil semua hantu yang tersisa (saat petak umpet). |\n\n**Serangan dasar**\n\n| Serangan | Penjelasan |\n| :---- | :---- |\n| Belum diisi | Belum diisi |\n\n**Kombo**\n\n| Kombo | Urutan serangan | Penjelasan |\n| :---- | :---- | :---- |\n| Belum diisi | Belum diisi | Belum diisi |\n\n## Hantu 2\n*Musuh di balai kota. Nyawa 100.*\n\n**Gerakan**\n\n| Gerakan | Penjelasan |\n| :---- | :---- |\n| Patroli | Berjalan pelan di area tertentu. |\n| Mengejar | Begitu melihat Mulyono, langsung mengejar sangat cepat. |\n| Muncul | Muncul tiba-tiba dengan gerakan patah-patah. |\n| Mendengar | Suara tembakan memanggil semua hantu yang tersisa (saat petak umpet). |\n\n**Serangan dasar**\n\n| Serangan | Penjelasan |\n| :---- | :---- |\n| Belum diisi | Belum diisi |\n\n**Kombo**\n\n| Kombo | Urutan serangan | Penjelasan |\n| :---- | :---- | :---- |\n| Belum diisi | Belum diisi | Belum diisi |\n\n## Guardian 3\n*Musuh di bunker. Nyawa 1.320. Lebih lemah dan lambat saat terkena cahaya tali Teddy.*\n\n**Gerakan**\n\n| Gerakan | Penjelasan |\n| :---- | :---- |\n| Patroli | Lambat dan berat, terus berpatroli. |\n| Lompat ke belakang | Melompat ke belakang pemain lalu menyerang dari sana. |\n| Terjang | Melesat ke arah pemain untuk memukul. |\n\n**Serangan dasar**\n\n| Serangan | Penjelasan |\n| :---- | :---- |\n| Pukulan biasa | Satu tebasan double kapak langsung ke pemain. |\n\n**Kombo**\n\n| Kombo | Urutan serangan | Penjelasan |\n| :---- | :---- | :---- |\n| Kombo 1 | 5 serangan beruntun | Rangkaian serangan cepat. Detail tiap serangan belum diisi. |\n\n## Boss\n*Boss patung, musuh terakhir di bunker. Nyawa 2.320. Lebih lemah dan lambat saat terkena cahaya tali Teddy.*\n\n**Gerakan**\n\n| Gerakan | Penjelasan |\n| :---- | :---- |\n| Berjalan | Lambat saat berjalan. |\n| Lompat ke belakang | Melompat ke belakang pemain lalu menyerang dari sana. |\n| Terjang | Melesat ke arah pemain untuk memukul. |\n| Lompat ke tempat acak | Saat tali padam, boss melompat ke tempat acak lalu muncul di depan pemain (jumpscare). |\n\n**Serangan dasar**\n\n| Serangan | Penjelasan |\n| :---- | :---- |\n| Pukulan biasa | Satu serangan langsung ke pemain dengan heavy kusarigama atau dynasty dadao, memakai 4 tangan penyerang. |\n\n**Kombo**\n\nBoss punya 5 variasi kombo, masing-masing sekitar 3 serangan. Sangat cepat saat kombo.\n\n| Kombo | Urutan serangan | Penjelasan |\n| :---- | :---- | :---- |\n| Kombo 1 | Belum diisi | Belum diisi |\n| Kombo 2 | Belum diisi | Belum diisi |\n| Kombo 3 | Belum diisi | Belum diisi |\n| Kombo 4 | Belum diisi | Belum diisi |\n| Kombo 5 | Belum diisi | Belum diisi |\n\n**Fase**\n\n| Fase | Kapan | Apa yang berubah |\n| :---- | :---- | :---- |\n| Fase 1 | Nyawa 100% sampai 50% | Hanya serangan biasa dan kombo. |\n| Fase 2 | Nyawa di bawah 50% | Boss mulai memakai jurus khusus: ledakan orb. |\n\n**Jurus khusus: ledakan orb**\n\n| Tahap | Durasi | Apa yang terjadi |\n| :---- | :---- | :---- |\n| 1. Mengumpulkan orb | 1 detik | Boss menahan kedua tangannya seperti sedang menekan sesuatu, lalu mengumpulkan satu bola energi (orb). |\n| 2. Tanda bahaya | 0,5 detik | Orb bersinar terang, tanda siap meledak. Inilah saat pemain harus dodge. |\n| 3. Ledakan | Seketika | Orb meledak dengan kilatan cahaya (flash). Ledakan ini tidak mengurangi nyawa. |\n\n| Hasil | Efek ke pemain |\n| :---- | :---- |\n| Gagal dodge | Layar putih penuh selama 2 detik lalu memudar, seperti kena flashbang di Counter-Strike. Selama buta, boss langsung menyusul dengan serangan lanjutan. |\n| Berhasil dodge | Hanya kilatan sangat singkat (0,2 detik), seperti flash di Valorant. |\n\n**Menjaga Teddy**\n\n* Selama melawan boss, Teddy duduk menahan tali dengan kedua tangan.\n\n* Teddy punya 3 nyawa. Nyawanya pulih pelan-pelan 5 detik setelah tidak terkena serangan, sama seperti Mulyono.\n\n* Kalau boss mengenai Teddy 3 kali, tali padam dan ruangan gelap. Boss melompat ke tempat acak, lalu 3 detik kemudian muncul tiba-tiba di depan pemain (jumpscare) dan pemain kalah.\n"},{"id":"s18","title":"Mekanik Mission","md":"## Tembak akar menggantung\n![Tembak akar menggantung](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n"},{"id":"g4","div":true,"title":"Produksi"},{"id":"s13","title":"PR (Pekerjaan rumah)","md":"## Fitur baru dari daftar PR\n* **Animasi ketutup:** fitur animasi yang masih akan dijelaskan lebih lanjut.\n\n* **Easter egg:** rahasia kecil yang disembunyikan di bagian akhir game.\n\n## Keputusan yang ditunggu\n* Hadiah utama di safe zone (senjata atau alat baru untuk melawan guardian dan boss).\n\n* Engine: Unity atau Unreal.\n\n* Lama waktu bermain.\n\n* Denah balai kota dan bunker (dibuat di Blender).\n\n* Daftar suara dan musik.\n\n* Daftar aset dan pembagian tugas tim.\n\n## Gambar yang perlu dibuat\n* Konsep Mulyono, Teddy, Ilham, dan Justin.\n\n* Konsep guardian dan boss patung.\n\n* Gaya final balai kota dan bunker.\n\n> **Sudah dicoret:** Sistem amunisi yang disimpan di jari, mekanik tahan napas saat menembak, dupa, crossbow, korek api, dan lilin tidak dipakai lagi di game.\n"}],"updated":"2026-12-03","rev":29,"trash":[]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script id="app">{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = JSON.parse($('#state').textContent);
+let saved = JSON.stringify(S);
+let skin = 'binus'; try { skin = localStorage.getItem('gdd-skin') || 'binus'; } catch (e) {}
+document.body.className = skin === 'dark' ? 'dark' : '';
+let tocOpen = {all: !matchMedia('(max-width: 600px)').matches};
+let editing = false, dirty = false, art = null, assets = null, q = '', draft = null;
+const DKEY = 'gdd-pengusir-draft';
+const root = $('#root');
+
+function resolveMedia(src) {
+  return String(src || '').replace(/src="media:([a-z0-9]+)"/g, (m, id) => (S.media && S.media[id]) ? 'data-media="' + id + '" src="' + S.media[id] + '"' : 'data-media="' + id + '" src=""');
+}
+function wrapT(h) { return h.replace(/<table>/g, '<div class="scroll tw"><table>').replace(/<\/table>/g, '</table></div>'); }
+function content(s) {
+  if (s.html == null) return md(s.md);
+  const h = resolveMedia(s.html);
+  return wrapT((window.DOMPurify ? DOMPurify.sanitize(h) : h).replace(/<div class="mph"/g, '<div class="mph" contenteditable="false"'));
+}
+function plain(s) { return s.html != null ? s.html.replace(/<[^>]+>/g, ' ') : (s.md || ''); }
+function md(src) {
+  let h;
+  src = resolveMedia(src);
+  if (window.marked && window.DOMPurify) h = DOMPurify.sanitize(marked.parse(src, {gfm: true}));
+  else h = '<p style="white-space:pre-wrap">' + esc(src) + '</p>';
+  return h.replace(/<table>/g, '<div class="scroll tw"><table>').replace(/<\/table>/g, '</table></div>');
+}
+
+const HERO_SVG = `<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Penampang balai kota tua dan bunker di bawahnya">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080b"/><stop offset="1" stop-color="#1b1f26"/></linearGradient>
+<linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17140f"/><stop offset="1" stop-color="#0b0a08"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2d33"/><stop offset=".55" stop-color="#34373e"/><stop offset="1" stop-color="#202227"/></linearGradient>
+<radialGradient id="cry"><stop offset="0" stop-color="#d9f1ff"/><stop offset=".35" stop-color="#7cc4ee" stop-opacity=".9"/><stop offset="1" stop-color="#7cc4ee" stop-opacity="0"/></radialGradient>
+<radialGradient id="moon"><stop offset="0" stop-color="#e8e4da" stop-opacity=".9"/><stop offset="1" stop-color="#e8e4da" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="tree" viewBox="0 0 60 120"><path d="M30 0 L52 60 L40 60 L58 100 L34 100 L34 120 L26 120 L26 100 L2 100 L20 60 L8 60 Z" fill="#0c0e11"/></symbol>
+<symbol id="win" viewBox="0 0 20 34"><path d="M0 34 V10 Q10 0 20 10 V34 Z" fill="#0d0f13"/></symbol>
+</defs>
+<rect width="1200" height="250" fill="url(#sky)"/>
+<circle cx="980" cy="70" r="60" fill="url(#moon)"/><circle cx="980" cy="70" r="18" fill="#d8d3c8" opacity=".7"/>
+<use href="#tree" x="40" y="120" width="70" height="140"/><use href="#tree" x="120" y="150" width="50" height="100"/>
+<use href="#tree" x="1030" y="130" width="64" height="124"/><use href="#tree" x="1100" y="160" width="46" height="92"/><use href="#tree" x="250" y="170" width="40" height="80"/>
+<g>
+<path d="M380 250 V140 L470 92 L560 140 V250 Z" fill="url(#wall)"/>
+<path d="M640 250 V140 L730 92 L820 140 V250 Z" fill="url(#wall)"/>
+<rect x="540" y="120" width="120" height="130" fill="#2f3238"/>
+<path d="M560 120 V60 L600 18 L640 60 V120 Z" fill="#26292f"/><path d="M600 18 V2" stroke="#26292f" stroke-width="3"/>
+<circle cx="600" cy="74" r="13" fill="#15171b" stroke="#4a4d54" stroke-width="2"/>
+<path d="M380 140 L470 92 L560 140" fill="none" stroke="#4b4f57" stroke-width="2"/><path d="M640 140 L730 92 L820 140" fill="none" stroke="#4b4f57" stroke-width="2"/>
+<use href="#win" x="410" y="170" width="22" height="38"/><use href="#win" x="460" y="170" width="22" height="38"/><use href="#win" x="510" y="170" width="22" height="38"/>
+<use href="#win" x="670" y="170" width="22" height="38"/><use href="#win" x="720" y="170" width="22" height="38"/>
+<path d="M770 208 V180 Q781 168 792 180 V208 Z" fill="#7cc4ee" opacity=".22"/><circle cx="781" cy="190" r="4" fill="#cfe9f8" opacity=".55"/>
+<path d="M580 250 V200 Q600 182 620 200 V250 Z" fill="#0d0f13"/>
+</g>
+<rect y="250" width="1200" height="210" fill="url(#earth)"/>
+<path d="M0 250 H1200" stroke="#3a352c" stroke-width="3"/>
+<rect x="592" y="252" width="16" height="46" fill="#0a0907"/>
+<rect x="300" y="298" width="600" height="40" fill="#050505" stroke="#26221b" stroke-width="2"/>
+<rect x="300" y="338" width="270" height="70" fill="#050505" stroke="#26221b" stroke-width="2"/>
+<rect x="630" y="338" width="270" height="78" fill="#050505" stroke="#26221b" stroke-width="2"/>
+<polyline points="600,298 600,306 310,306 310,400 560,400 560,330 890,330 890,408 640,408" fill="none" stroke="#c8312d" stroke-width="3" filter="url(#glow)" opacity=".95"/>
+<circle cx="380" cy="384" r="30" fill="#c8312d" opacity=".12"/><path d="M370 400 V376 Q380 366 390 376 V400 Z" fill="#141414"/>
+<g transform="translate(780 362)"><path d="M-12 46 L-9 10 L-16 -4 L0 -16 L16 -4 L9 10 L12 46 Z" fill="#3b3f45"/><path d="M-16 -4 L-34 18 M16 -4 L34 18 M-14 2 L-36 4 M14 2 L36 4 M-12 8 L-30 30 M12 8 L30 30" stroke="#3b3f45" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-2" r="22" fill="url(#cry)"/></g>
+<g font-family="Special Elite, serif" font-size="17" fill="#cfc9be">
+<text x="320" y="70">Chapter 1 · Balai kota</text>
+<text x="320" y="326" fill="#e89a96">Chapter 2 · Bunker</text>
+</g>
+</svg>`;
+
+function heroHTML() {
+  if (editing) return `<header class="hero band"><div class="hero-t ed">
+    <label>Label kecil<input id="h-kicker" value="${esc(S.kicker)}"></label>
+    <label>Judul<input id="h-title" value="${esc(S.title)}"></label>
+    <label>Ringkasan<textarea id="h-tag" rows="2">${esc(S.tagline)}</textarea></label>
+    <label>Info singkat (satu baris per item, format Label: isi)<textarea id="h-meta" rows="3">${esc(S.meta.map(m => m[0] + ': ' + m[1]).join('\n'))}</textarea></label>
+  </div></header>`;
+  return `<header class="hero band"><div class="hero-t">
+    <p class="kicker">${esc(S.kicker)}</p><h1>${esc(S.title)}</h1><p class="tag">${esc(S.tagline)}</p>
+    <dl class="meta">${S.meta.map(m => `<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}<div><dt>Terakhir disimpan</dt><dd>${esc(S.updated || '-')}</dd></div></dl>
+  </div></header>`;
+}
+function barHTML() {
+  return `<aside class="side"><div class="side-in">
+    <p class="brand">${esc(S.title)}<small>${esc(S.kicker)}</small></p>
+    <input id="q" type="search" placeholder="Cari di GDD" value="${esc(q)}" aria-label="Cari">
+    <div class="tools">
+      <button id="edit" class="red">${editing ? 'Selesai edit' : 'Edit'}</button>
+      <button id="skin" class="ghost" aria-pressed="${skin === 'dark'}">${skin === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}</button>
+    </div>
+    ${editing ? `<div class="editbar"><span id="st">${dirty ? 'Ada perubahan yang belum disimpan' : 'Belum ada perubahan'}</span>
+      <button id="save" class="red" ${dirty ? '' : 'disabled'}>Simpan</button>
+      <button id="undo" class="ghost" ${dirty ? '' : 'disabled'}>Batalkan perubahan</button>
+      <button id="add2" class="ghost">+ Tambah tab menu</button>
+      <button id="addlb" class="ghost">+ Tambah kategori</button>
+    </div>` : ''}
+    ${menusHTML()}
+  </div></aside>`;
+}
+function menusHTML() {
+  const A = S.sections, blocks = [{i: -1, id: 'm0', title: S.menuTitle || 'Menu', items: []}];
+  A.forEach((s, i) => { if (s.menu) blocks.push({i, id: s.id, title: s.title, items: []}); else blocks[blocks.length - 1].items.push(i); });
+  const mk = blocks.filter(b => b.i >= 0);
+  return blocks.map((b, k) => {
+    const end = k + 1 < blocks.length ? blocks[k + 1].i : A.length;
+    const open = tocOpen[b.id] !== undefined ? tocOpen[b.id] : tocOpen.all;
+    const pos = mk.indexOf(b);
+    const ed = editing ? `<div class="ed-m"><input class="mn-in" data-i="${b.i}" value="${esc(b.title)}" aria-label="Nama menu">${b.i >= 0 ? `<button class="mini" data-act="mup" data-i="${b.i}" ${pos > 0 ? '' : 'disabled'} aria-label="Naikkan menu">▲</button><button class="mini" data-act="mdown" data-i="${b.i}" ${pos < mk.length - 1 ? '' : 'disabled'} aria-label="Turunkan menu">▼</button><button class="mini" data-act="mdel" data-i="${b.i}" title="Hapus menu (isinya pindah ke menu di atasnya)" aria-label="Hapus menu">✕</button>` : ''}</div>` : '';
+    const items = b.items.map(i => { const s = A[i]; if (s.div) return lblHTML(s, i);
+      return `<div class="grp${editing ? ' ed-g' : ''}" data-g="${i}"><a href="#${esc(s.id)}" data-l="${i}" class="top ${i === cur ? 'on' : ''}"><span>${num(i)}</span>${esc(s.title)}</a>${editing ? `<button class="mini xdel" data-act="del" data-i="${i}" title="Hapus tab ini" aria-label="Hapus tab ${esc(s.title)}">✕</button>` : ''}</div>`; }).join('');
+    return `<details class="toc" data-m="${esc(b.id)}" ${open ? 'open' : ''}><summary>${esc(b.title)}</summary>${ed}<nav class="links" aria-label="${esc(b.title)}">
+      ${k === 0 ? `<a href="#beranda" class="top ${cur < 0 && !inTrash() ? 'on' : ''}"><span>⌂</span>Beranda</a>` : ''}
+      ${items}
+      ${editing ? `<button class="addcat" data-act="addcat" data-at="${end}">+ Kategori baru</button>` : ''}
+    </nav></details>`;
+  }).join('') + (editing ? '<button class="addcat addmenu" data-act="addmenu">+ Menu baru</button>' : '') +
+    `<nav class="links trash-nav" aria-label="Sampah"><a href="#trash" class="top ${inTrash() ? 'on' : ''}"><span>⌫</span>Sampah (${(S.trash || []).length})</a></nav>`;
+}
+function focusTitle() { setTimeout(() => { const f = document.querySelector('.t-in'); if (f) { f.focus(); f.select(); } }, 60); }
+function lblHTML(s, i) {
+  if (!editing) return `<p class="lbl" data-g="${i}">${esc(s.title)}</p>`;
+  return `<div class="lbl ed-l" data-g="${i}"><input class="lb-in" data-i="${i}" value="${esc(s.title)}" aria-label="Nama kelompok">
+    <button class="mini" data-act="up" data-i="${i}" ${i ? '' : 'disabled'} aria-label="Naikkan">▲</button><button class="mini" data-act="down" data-i="${i}" ${i < S.sections.length - 1 ? '' : 'disabled'} aria-label="Turunkan">▼</button><button class="mini" data-act="dellb" data-i="${i}" aria-label="Hapus kelompok">✕</button><button class="mini plus" data-act="addtab" data-i="${i}" title="Tambah tab di kategori ini" aria-label="Tambah tab di kategori ini">+</button></div>`;
+}
+function secHTML(s, i) {
+  const ed = editing ? `<input class="t-in" data-i="${i}" value="${esc(s.title)}" aria-label="Judul bagian"><div class="ed">
+    <div class="tbar" data-i="${i}">
+      <div class="tb" role="toolbar" aria-label="Format teks">
+        <button type="button" class="tbb" data-c="bold" title="Tebal (Ctrl+B)"><b>B</b></button>
+        <button type="button" class="tbb" data-c="italic" title="Miring (Ctrl+I)"><i>I</i></button>
+        <button type="button" class="tbb" data-c="underline" title="Garis bawah (Ctrl+U)"><u>U</u></button>
+        <select class="tbs" data-c="fontName" aria-label="Jenis huruf"><option value="">Jenis huruf</option><option value="Special Elite">Mesin ketik</option><option value="Source Sans 3">Sans</option><option value="Georgia">Serif</option><option value="Courier New">Monospace</option><option value="Comic Sans MS">Tulisan tangan</option></select>
+        <select class="tbs" data-c="fontSize" aria-label="Ukuran huruf"><option value="">Ukuran huruf</option><option value="2">Kecil</option><option value="3">Normal</option><option value="5">Besar</option><option value="6">Sangat besar</option></select>
+        <button type="button" class="tbb" data-c="justifyLeft" title="Rata kiri">⯇ Kiri</button>
+        <button type="button" class="tbb" data-c="justifyCenter" title="Rata tengah">≡ Tengah</button>
+        <button type="button" class="tbb" data-c="justifyRight" title="Rata kanan">Kanan ⯈</button>
+        <button type="button" class="tbb" data-c="h2" title="Jadikan subjudul">Subjudul</button>
+        <button type="button" class="tbb" data-c="p" title="Jadikan teks biasa">Teks biasa</button>
+        <button type="button" class="tbb" data-c="insertUnorderedList" title="Daftar poin">• Daftar</button>
+        <button type="button" class="tbb" data-c="insertOrderedList" title="Daftar bernomor">1. Daftar</button>
+        <button type="button" class="tbb" data-c="undo" title="Urungkan (Ctrl+Z)">↶</button>
+        <button type="button" class="tbb" data-c="redo" title="Ulangi (Ctrl+Y)">↷</button>
+      </div>
+      <div class="tb" role="toolbar" aria-label="Tabel">
+        <span class="tbl">Tabel:</span>
+        <button type="button" class="tbb" data-t="new">+ Tabel baru</button>
+        <button type="button" class="tbb" data-t="row">+ Baris</button>
+        <button type="button" class="tbb" data-t="col">+ Kolom</button>
+        <button type="button" class="tbb" data-t="delrow">− Baris</button>
+        <button type="button" class="tbb" data-t="delcol">− Kolom</button>
+        <button type="button" class="tbb danger" data-t="deltab">Hapus tabel</button>
+      </div>
+      <div class="tb" role="toolbar" aria-label="Media">
+        <span class="tbl">Media:</span>
+        ${assets ? `<button type="button" class="tbb" data-m="img">+ Gambar</button><button type="button" class="tbb" data-m="vid">+ Video</button>` : ''}<button type="button" class="tbb" data-m="swap" title="Pilih gambar dulu, lalu klik ini (atau klik dua kali gambarnya)">🔄 Ganti foto</button>
+        <button type="button" class="tbb" data-m="aud">+ Audio</button>
+        <span class="tbl">Ukuran media terpilih:</span>
+        <input type="number" class="pct" min="5" max="100" step="5" placeholder="–" aria-label="Lebar dalam persen"><span class="tbl">%</span>
+        <button type="button" class="tbb danger" data-m="del">Hapus media</button>
+      </div>
+    </div></div>` : '';
+  const row = editing ? `<div class="row ed-row">
+      <button class="ghost" data-act="up" data-i="${i}" ${i ? '' : 'disabled'}>Naik</button>
+      <button class="ghost" data-act="down" data-i="${i}" ${i < S.sections.length - 1 ? '' : 'disabled'}>Turun</button>
+    </div>` : '';
+  return `<section class="sec band" id="${esc(s.id)}"><div class="wrap">
+    <header class="sec-h"><span class="num">${num(i)}</span><h2>${esc(s.title)}</h2></header>
+    ${ed}<div class="body${editing ? ' wys' : ''}" data-b="${i}"${editing ? ' contenteditable="true" spellcheck="false"' : ''}>${content(s)}</div>${row}
+  </div></section>`;
+}
+function inTrash() { return location.hash === '#trash'; }
+function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function catOf(i) { for (let k = i; k >= 0; k--) if (S.sections[k].div && !S.sections[k].menu) return S.sections[k].title; return ''; }
+function toTrash(item) { S.trash = S.trash || []; S.trash.unshift(Object.assign(item, {deletedAt: stamp()})); }
+function trashHTML() {
+  const T = S.trash || [];
+  const rows = T.map((t, k) => {
+    const what = t.kind === 'media' ? 'Media dari tab "' + esc(t.fromTab || '-') + '"' : 'Tab' + (t.from ? ' dari kategori "' + esc(t.from) + '"' : '');
+    const title = t.kind === 'media' ? 'Gambar / video / audio' : esc(t.title);
+    const body = t.kind === 'media' ? (window.DOMPurify ? DOMPurify.sanitize(resolveMedia(t.html)) : '') : content(t);
+    return `<details class="tr-item"><summary><b>${title}</b><span class="tr-meta">${what} · dihapus ${esc(t.deletedAt || '-')}</span><button class="ghost tr-back" data-act="restore" data-k="${k}">Pulihkan</button></summary><div class="prev">${body}</div></details>`;
+  }).join('');
+  return `<main class="trash"><h1 class="tr-h">Sampah</h1><p class="tr-note">Semua tab dan media yang dihapus disimpan di sini dan tidak bisa dihapus dari Sampah. Klik judulnya untuk melihat isinya.${editing ? ' Tekan Pulihkan untuk mengembalikannya ke tempat asal, lalu Simpan.' : ' Tekan Pulihkan untuk mengembalikannya ke tempat asal, lalu Simpan.'}</p>${rows || '<p class="tr-note">Sampah masih kosong.</p>'}</main>`;
+}
+function curIdx() { const h = location.hash.slice(1).split('-')[0]; return S.sections.findIndex(s => !s.div && s.id === h); }
+function num(i) { let n = 0; for (let k = 0; k <= i; k++) if (!S.sections[k].div) n++; return n; }
+function count() { return S.sections.filter(s => !s.div).length; }
+function subs(m) { return m.split('\n').filter(l => /^##\s/.test(l)).map(l => l.replace(/^##\s+/, '').replace(/\*/g, '').trim()); }
+const openSet = new Set();
+function nav(id) { if (location.hash === '#' + id) render(true); else location.hash = id; }
+function gist(m) { const g = (m.match(/^>\s*\*\*[^*]+\*\*\s*(.+)$/m) || [])[1] || (m.split('\n').find(l => /^[A-Za-z0-9]/.test(l.trim())) || ''); return g.replace(/[*_`#>|]/g, '').trim(); }
+function coverHTML() {
+  const art = S.cover ? `<img src="${esc(S.cover)}" alt="Gambar sampul">` : HERO_SVG;
+  const ctl = editing ? `<div class="cov-ed"><button id="cov-up" class="red">${S.cover ? 'Ganti gambar sampul' : 'Pakai gambar sendiri'}</button>${S.cover ? '<button id="cov-def" class="ghost">Kembali ke gambar bawaan</button><button id="cov-del" class="ghost">Hapus gambar sampul</button>' : ''}</div>` : '';
+  return heroHTML() + (S.cover === 'none' ? '' : `<figure class="pic${S.cover ? ' own' : ''}">${S.cover === 'none' ? '' : art}</figure>`) + ctl;
+}
+function render(top) {
+  const y = scrollY; selMedia = null; if (rsz) rsz.hidden = true; if (swapb) swapb.hidden = true;
+  cur = curIdx(); lastCur = cur;
+  root.innerHTML = `<div class="shell">` + barHTML() + `<div class="main">` +
+    (inTrash() ? trashHTML() : cur < 0 ? coverHTML() : `<main>${secHTML(S.sections[cur], cur)}</main>`) +
+    `<footer class="band foot">GDD ${esc(S.title)} · ${count()} bagian · disimpan ${esc(S.updated || '-')}</footer></div></div>`;
+  if (!editing) document.querySelectorAll('.body').forEach(fixBody);
+  else { try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {} selMedia = null; }
+  if (cur >= 0 && !editing) document.querySelectorAll('.body h2').forEach((h, k) => h.id = S.sections[cur].id + '-' + (k + 1));
+  filter();
+  const sub = location.hash.includes('-') && document.getElementById(location.hash.slice(1));
+  if (sub && top) sub.scrollIntoView(); else scrollTo(0, top ? 0 : y);
+}
+let cur = -1;
+let lastCur = -2;
+addEventListener('hashchange', () => { const c = curIdx(); if (c === lastCur && c >= 0 && location.hash.includes('-')) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.scrollIntoView(); return; } } render(true); });
+function fixBody(b) {
+  const i = +b.dataset.b;
+  b.querySelectorAll('p').forEach(p => {
+    if (p.textContent.trim() === '[[kurva-tegang]]') {
+      const f = document.createElement('div'); f.className = 'fig curve';
+      f.innerHTML = '<svg aria-label="Kurva ketegangan per scene"></svg>';
+      p.replaceWith(f); chart(f.firstChild, tensionDom(b));
+    }
+  });
+}
+function tensionDom(b) {
+  const pts = []; let grp = '';
+  for (const el of b.querySelectorAll('h2, h3, table')) {
+    if (el.tagName !== 'TABLE') { grp = el.textContent.trim(); continue; }
+    const hd = el.rows[0] ? [...el.rows[0].cells] : [];
+    if (!hd.length || !/^tegang$/i.test(hd[hd.length - 1].textContent.trim())) continue;
+    [...el.rows].slice(1).forEach(tr => {
+      const c = [...tr.children]; if (c.length < 2) return;
+      const v = parseFloat(c[c.length - 1].textContent); if (isNaN(v)) return;
+      pts.push({l: c[0].textContent.trim().split('.')[0].trim(), v, g: grp});
+    });
+  }
+  return pts;
+}
+function tension(src) {
+  const pts = []; let grp = '', on = false;
+  for (const ln of src.split('\n')) {
+    const h = ln.match(/^#{2,4}\s+(.*)/); if (h) { grp = h[1].replace(/\*/g, '').trim(); on = false; continue; }
+    if (!ln.trim().startsWith('|')) { on = false; continue; }
+    const c = ln.trim().replace(/^\||\|$/g, '').split('|').map(x => x.trim());
+    if (/^tegang$/i.test(c[c.length - 1])) { on = true; continue; }
+    if (!on || /^:?-+/.test(c[0])) continue;
+    const v = parseFloat(c[c.length - 1]); if (isNaN(v)) continue;
+    pts.push({l: c[0].replace(/\*/g, '').split('.')[0].trim(), v, g: grp});
+  }
+  return pts;
+}
+const curves = [];
+function chart(svg, src) {
+  const pts = Array.isArray(src) ? src : tension(src);
+  const draw = () => {
+    if (!svg.isConnected) return;
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W || !pts.length) { svg.innerHTML = ''; return; }
+    const L = 40, R = 14, T = 34, B = 34, n = pts.length;
+    const x = k => L + (n === 1 ? (W - L - R) / 2 : k * (W - L - R) / (n - 1)), y = v => T + (5 - v) * (H - T - B) / 4;
+    let o = '', k0 = 0;
+    const groups = []; pts.forEach((p, k) => { if (!groups.length || groups[groups.length - 1].g !== p.g) groups.push({g: p.g, a: k, b: k}); else groups[groups.length - 1].b = k; });
+    groups.forEach((g, j) => {
+      const half = n > 1 ? (W - L - R) / (n - 1) / 2 : 20;
+      const a = Math.max(L - 10, x(g.a) - half), b = Math.min(W - 4, x(g.b) + half);
+      o += `<rect x="${a}" y="${T - 26}" width="${b - a}" height="${H - T - B + 32}" fill="${j % 2 ? '#ffffff08' : '#c8312d10'}"/>`;
+      if (W > 420 || j === 0) o += `<text x="${a + 6}" y="${T - 10}" class="cl">${esc(g.g)}</text>`;
+    });
+    for (let v = 1; v <= 5; v++) o += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff14"/><text x="${L - 12}" y="${y(v) + 5}" text-anchor="end" class="cl">${v}</text>`;
+    o += `<polyline fill="none" stroke="#c8312d" stroke-width="3" stroke-linejoin="round" filter="url(#cg)" points="${pts.map((p, k) => x(k) + ',' + y(p.v)).join(' ')}"/>`;
+    const step = W < 520 ? 2 : 1;
+    pts.forEach((p, k) => {
+      o += `<circle cx="${x(k)}" cy="${y(p.v)}" r="${p.v >= 5 ? 6 : 4}" fill="${p.v >= 5 ? '#7cc4ee' : '#e7e3dc'}"/>`;
+      if (k % step === 0 || p.v >= 5) o += `<text x="${x(k)}" y="${H - 10}" text-anchor="middle" class="cl">${esc(p.l)}</text>`;
+    });
+    svg.innerHTML = `<defs><filter id="cg"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` + o;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg); curves.push(ro); draw();
+}
+function filter() {
+  const t = q.trim().toLowerCase(); let shown = 0;
+  S.sections.forEach((s, i) => {
+    const hit = s.div ? !t : (!t || (s.title + ' ' + plain(s)).toLowerCase().includes(t)); if (hit && !s.div) shown++;
+    const l = document.querySelector(`.grp[data-g="${i}"]`), c = document.querySelector(`.card[data-c="${i}"]`);
+    if (l) l.hidden = !hit; if (c) c.hidden = !hit;
+  });
+  const none = $('#none'); if (none) none.hidden = shown > 0;
+}
+function status(m) { const st = $('#st'); if (st) st.textContent = m; }
+function touch() {
+  dirty = JSON.stringify(S) !== saved;
+  status(dirty ? 'Ada perubahan yang belum disimpan' : 'Belum ada perubahan');
+  const sv = $('#save'), un = $('#undo'); if (sv) sv.disabled = !dirty; if (un) un.disabled = !dirty;
+  try { if (dirty) localStorage.setItem(DKEY, JSON.stringify({rev: S.rev || 0, s: S})); } catch (e) {}
+}
+function buildDoc(st) {
+  const css = $('#css').textContent, app = $('#app').textContent;
+  const data = JSON.stringify(st).replace(/</g, '\\u003c');
+  return '<!DOCTYPE html>\n<html lang="id">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>GDD Pengusir Setan</title>\n' +
+    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+    '<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">\n' +
+    '<style id="css">' + css + '</style>\n</head>\n<body>\n<div id="root"></div>\n' +
+    '<script type="application/json" id="state">' + data + '<\/script>\n' +
+    '<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"><\/script>\n' +
+    '<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"><\/script>\n' +
+    '<script id="app">' + app + '<\/script>\n</body>\n</html>\n';
+}
+async function save() {
+  if (!dirty) return;
+  if (!art) { status('Penyimpanan tidak tersedia di tampilan ini. Buka halaman ini di claude.ai sebagai pemilik.'); return; }
+  if (S.media) { const all = S.sections.map(x => (x.md || '') + (x.html || '')).join('\n'); for (const k of Object.keys(S.media)) if (!all.includes('media:' + k)) delete S.media[k]; }
+  const prev = JSON.stringify(S);
+  S.rev = (S.rev || 0) + 1; S.updated = new Date().toISOString().slice(0, 10);
+  status('Menyimpan…'); const sv = $('#save'); if (sv) sv.disabled = true;
+  try {
+    await art.publish(buildDoc(S));
+    try { localStorage.removeItem(DKEY); } catch (e) {}
+    saved = JSON.stringify(S); dirty = false; status('Tersimpan. Memuat versi baru…');
+  } catch (e) {
+    S = JSON.parse(prev); if (sv) sv.disabled = false;
+    const m = String((e && (e.code || e.message)) || e);
+    if (/not_granted|not_writer/.test(m)) status('Kamu hanya punya akses lihat, jadi perubahan tidak bisa disimpan.');
+    else if (/conflict/.test(m)) status('Ada versi yang lebih baru. Halaman akan dimuat ulang ke versi itu.');
+    else status('Gagal menyimpan: ' + m);
+  }
+}
+let tm = null;
+root.addEventListener('input', e => {
+  const t = e.target;
+  if (t.classList && t.classList.contains('pct')) {
+    if (!selMedia || !document.contains(selMedia) || !t.value) return;
+    const b = selMedia.closest('.wys'); setPct(selMedia, +t.value); placeRsz(); if (b) scheduleCapture(+b.dataset.b); return;
+  }
+  if (t.id === 'q') { q = t.value; filter(); return; }
+  if (t.id === 'h-kicker') S.kicker = t.value;
+  else if (t.id === 'h-title') S.title = t.value;
+  else if (t.id === 'h-tag') S.tagline = t.value;
+  else if (t.id === 'h-meta') S.meta = t.value.split('\n').filter(l => l.trim()).map(l => { const k = l.indexOf(':'); return k < 0 ? [l.trim(), ''] : [l.slice(0, k).trim(), l.slice(k + 1).trim()]; });
+  else if (t.classList.contains('lb-in')) S.sections[+t.dataset.i].title = t.value;
+  else if (t.classList.contains('mn-in')) { const i = +t.dataset.i; if (i < 0) S.menuTitle = t.value; else S.sections[i].title = t.value; const sm = t.closest('.toc').querySelector('summary'); if (sm) sm.textContent = t.value; }
+  else if (t.classList.contains('t-in')) { const i = +t.dataset.i; S.sections[i].title = t.value; t.closest('.sec').querySelector('h2').textContent = t.value; const a = document.querySelector(`.links a[data-l="${i}"]`); if (a) a.lastChild.textContent = t.value; }
+  else if (t.classList && t.classList.contains('wys')) { scheduleCapture(+t.dataset.b); return; }
+  else return;
+  touch();
+});
+let selMedia = null, lastRange = null, capT = null;
+function edBody(i) { return document.querySelector(`.body.wys[data-b="${i}"]`); }
+function capture(i) {
+  const b = edBody(i); if (!b) return;
+  const c = b.cloneNode(true);
+  c.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+  c.querySelectorAll('[class=""]').forEach(x => x.removeAttribute('class'));
+  c.querySelectorAll('[data-media]').forEach(x => x.removeAttribute('src'));
+  c.querySelectorAll('div.tw').forEach(w => w.replaceWith(...w.childNodes));
+  c.querySelectorAll('h2[id]').forEach(x => x.removeAttribute('id'));
+  let html = window.DOMPurify ? DOMPurify.sanitize(c.innerHTML) : c.innerHTML;
+  html = html.replace(/data-media="([a-z0-9]+)"/g, 'data-media="$1" src="media:$1"');
+  const s = S.sections[i]; s.html = html; delete s.md;
+  touch();
+}
+function scheduleCapture(i) { clearTimeout(capT); capT = setTimeout(() => capture(i), 250); }
+document.addEventListener('selectionchange', () => {
+  const sel = getSelection(); if (!sel.rangeCount) return;
+  const r = sel.getRangeAt(0), n = r.startContainer;
+  if (n && (n.nodeType === 1 ? n : n.parentElement)?.closest?.('.wys')) lastRange = r.cloneRange();
+});
+function restoreRange(i) {
+  const b = edBody(i); if (!b) return false;
+  b.focus();
+  if (lastRange && b.contains(lastRange.startContainer)) { const s = getSelection(); s.removeAllRanges(); s.addRange(lastRange); return true; }
+  const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return true;
+}
+function exec(i, cmd, val) {
+  restoreRange(i);
+  const css = cmd === 'fontName' || cmd === 'fontSize' || cmd.startsWith('justify');
+  try { document.execCommand('styleWithCSS', false, css); } catch (e) {}
+  if (cmd === 'h2' || cmd === 'p') document.execCommand('formatBlock', false, cmd);
+  else document.execCommand(cmd, false, val ?? null);
+  scheduleCapture(i);
+}
+function insertHTMLAt(i, html) { restoreRange(i); document.execCommand('insertHTML', false, html); scheduleCapture(i); }
+function cellAt(i) {
+  const b = edBody(i); if (!b || !lastRange) return null;
+  let n = lastRange.startContainer; n = n.nodeType === 1 ? n : n.parentElement;
+  const c = n && n.closest('td, th'); return c && b.contains(c) ? c : null;
+}
+function tableOp(i, op) {
+  if (op === 'new') return insertHTMLAt(i, '<table><thead><tr><th>Kolom 1</th><th>Kolom 2</th></tr></thead><tbody><tr><td>Isi</td><td>Isi</td></tr></tbody></table><p><br></p>');
+  const c = cellAt(i); if (!c) { status('Klik dulu di dalam sel tabel yang ingin diubah.'); return; }
+  const tr = c.parentElement, tbl = c.closest('table'), idx = [...tr.children].indexOf(c);
+  if (op === 'row') { const n = tr.cloneNode(true); n.querySelectorAll('th, td').forEach(x => { const d = document.createElement(x.tagName === 'TH' && tr.parentElement.tagName !== 'THEAD' ? 'th' : 'td'); d.innerHTML = '<br>'; x.replaceWith(d); }); if (tr.parentElement.tagName === 'THEAD') { let tb = tbl.tBodies[0]; if (!tb) { tb = document.createElement('tbody'); tbl.append(tb); } tb.prepend(n); } else tr.after(n); }
+  else if (op === 'col') tbl.querySelectorAll('tr').forEach(r => { const ref = r.children[idx]; const d = document.createElement(ref && ref.tagName === 'TH' ? 'th' : 'td'); d.innerHTML = ref && ref.tagName === 'TH' ? 'Kolom baru' : '<br>'; ref ? ref.after(d) : r.append(d); });
+  else if (op === 'delrow') { if (tbl.querySelectorAll('tr').length <= 1) tbl.remove(); else tr.remove(); }
+  else if (op === 'delcol') { if (tr.children.length <= 1) tbl.remove(); else tbl.querySelectorAll('tr').forEach(r => r.children[idx] && r.children[idx].remove()); }
+  else if (op === 'deltab') { const w = tbl.closest('.tw'); (w || tbl).remove(); }
+  scheduleCapture(i);
+}
+async function uploadImg(f) {
+  if (assets) { const r = await assets.upload(f); return {url: r.url}; }
+  const url = await new Promise((ok, no) => { const rd = new FileReader(); rd.onload = () => ok(rd.result); rd.onerror = no; rd.readAsDataURL(f); });
+  const im = await new Promise((ok, no) => { const x = new Image(); x.onload = () => ok(x); x.onerror = no; x.src = url; });
+  const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+  c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  const png = /png|gif|webp/.test(f.type), out = png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .85);
+  const data = out.length < url.length ? out : url;
+  S.media = S.media || {}; const id = 'i' + Date.now().toString(36); S.media[id] = data; return {url: data, media: id};
+}
+function setImg(el, r) { el.src = r.url; if (r.media) el.setAttribute('data-media', r.media); else el.removeAttribute('data-media'); }
+function swapImg(target) {
+  const b = target.closest('.wys'); if (!b) return; const i = +b.dataset.b;
+  pickFile('image/*', async f => { status('Mengganti foto…'); try { setImg(target, await uploadImg(f)); capture(i); placeRsz(); status('Foto diganti. Jangan lupa tekan Simpan.'); } catch (e) { status('Gagal mengganti foto.'); } });
+}
+function pickFile(accept, cb) { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept; inp.onchange = () => { if (inp.files[0]) cb(inp.files[0]); }; inp.click(); }
+const escA = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fillPh(ph) {
+  const i = +ph.closest('.body').dataset.b, op = ph.dataset.ph;
+  const put = html => { const t = document.createElement('div'); t.innerHTML = html; ph.replaceWith(...t.childNodes); capture(i); };
+  if (op === 'img') return pickFile('image/*', async f => {
+    status('Mengunggah gambar…');
+    try { const r = await uploadImg(f); put(`<img class="sz-l" alt="${escA(f.name.replace(/\.[^.]+$/, ''))}"${r.media ? ` data-media="${r.media}"` : ''} src="${escA(r.url)}">`); status('Gambar ditambahkan.'); }
+    catch (e) { status('Gagal mengunggah gambar.'); }
+  });
+  if (op === 'vid') return pickFile('video/mp4,video/webm', async f => {
+    if (f.size > 20 * 1024 * 1024) { status('Video terlalu besar. Maksimal 20 MB.'); return; }
+    status('Mengunggah video…');
+    try { const r = await assets.upload(f); put(`<video controls preload="metadata" class="sz-l" src="${escA(r.url)}"></video>`); status('Video ditambahkan.'); }
+    catch (e) { status('Gagal mengunggah video. Pakai file MP4 atau WebM.'); }
+  });
+  if (op === 'aud') return pickFile('audio/*', f => {
+    if (f.size > 4 * 1024 * 1024) { status('Audio terlalu besar. Maksimal 4 MB per file.'); return; }
+    const rd = new FileReader();
+    rd.onload = () => { S.media = S.media || {}; const id = 'a' + Date.now().toString(36); S.media[id] = rd.result; put(`<audio controls class="sz-m" data-media="${id}" src="${rd.result}"></audio>`); status('Audio ditambahkan.'); };
+    rd.onerror = () => status('Gagal membaca file audio.');
+    rd.readAsDataURL(f);
+  });
+}
+function mediaOp(i, op, btn) {
+  const PH = {img: 'gambar', vid: 'video', aud: 'audio'};
+  if (PH[op]) { if (op === 'vid' && !assets) return; insertHTMLAt(i, `<div class="mph" data-ph="${op}" data-lbl="${PH[op]}" contenteditable="false"></div><p><br></p>`); status('Kotak ' + PH[op] + ' ditambahkan. Klik kotaknya untuk memilih file.'); return; }
+  if (!selMedia || !edBody(i) || !edBody(i).contains(selMedia)) { status('Klik dulu gambar, video, atau audio yang ingin diubah.'); return; }
+  if (op.startsWith('sz-')) { selMedia.classList.remove('sz-s', 'sz-m', 'sz-l'); selMedia.classList.add(op); if (selMedia.alt) selMedia.alt = selMedia.alt.replace(/^(Kecil|Sedang|Besar):\s*/, ''); }
+  else if (op === 'del') { if (!selMedia.classList.contains('mph')) { const c = selMedia.cloneNode(true); c.classList.remove('sel'); if (c.dataset.media) c.setAttribute('src', 'media:' + c.dataset.media); toTrash({kind: 'media', html: c.outerHTML, fromTab: S.sections[i].title, sid: S.sections[i].id}); } const p = selMedia.parentElement; selMedia.remove(); if (p && p.tagName === 'P' && !p.textContent.trim() && !p.querySelector('img,video,audio')) p.remove(); selMedia = null; }
+  else if (op === 'swap') { if (selMedia.tagName === 'IMG') swapImg(selMedia); else status('Ganti foto hanya untuk gambar.'); return; }
+  capture(i);
+}
+root.addEventListener('mousedown', e => {
+  if (e.target.closest('.tbb')) { e.preventDefault(); return; }
+  const m = editing && e.target.closest('.wys img, .wys video, .wys audio, .wys .mph');
+  document.querySelectorAll('.wys .sel').forEach(x => x !== m && x.classList.remove('sel'));
+  if (m) { m.classList.add('sel'); selMedia = m; } else if (editing && e.target.closest('.wys')) selMedia = null;
+  placeRsz();
+});
+function curPct(el) {
+  const p = el.parentElement; if (!p || !p.clientWidth) return 100;
+  const m = (el.style.width || '').match(/([\d.]+)%/); if (m) return Math.round(+m[1]);
+  return Math.min(100, Math.round(el.getBoundingClientRect().width / p.clientWidth * 100));
+}
+function setPct(el, v) {
+  v = Math.max(5, Math.min(100, Math.round(v)));
+  el.classList.remove('sz-s', 'sz-m', 'sz-l');
+  if (el.alt) el.alt = el.alt.replace(/^(Kecil|Sedang|Besar):\s*/, '');
+  el.style.setProperty('width', v + '%', 'important'); el.style.setProperty('min-width', '0', 'important'); el.style.setProperty('max-width', 'none', 'important');
+  if (el.tagName !== 'AUDIO' && !el.classList.contains('mph')) el.style.setProperty('height', 'auto', 'important');
+  return v;
+}
+let rsz = null;
+function placeRsz() {
+  const ok = editing && selMedia && document.contains(selMedia);
+  document.querySelectorAll('.pct').forEach(x => { x.value = ok && x.closest('.ed').parentElement.contains(selMedia) ? curPct(selMedia) : ''; });
+  if (!ok) { if (rsz) rsz.hidden = true; return; }
+  if (!rsz) {
+    rsz = document.createElement('div'); rsz.id = 'rsz'; rsz.title = 'Tarik untuk mengubah ukuran'; rsz.innerHTML = '<span hidden></span>'; document.body.append(rsz);
+    rsz.addEventListener('mousedown', ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      const el = selMedia, par = el.parentElement, x0 = ev.clientX, w0 = el.getBoundingClientRect().width, lab = rsz.firstChild;
+      lab.hidden = false;
+      const mv = e2 => { const v = setPct(el, (w0 + e2.clientX - x0) / par.clientWidth * 100); lab.textContent = v + '%'; placeRsz(); };
+      const up = () => { removeEventListener('mousemove', mv); removeEventListener('mouseup', up); lab.hidden = true; const b = el.closest('.wys'); if (b) capture(+b.dataset.b); };
+      addEventListener('mousemove', mv); addEventListener('mouseup', up);
+    });
+  }
+  const r = selMedia.getBoundingClientRect();
+  rsz.hidden = false; rsz.style.left = r.right + 'px'; rsz.style.top = r.bottom + 'px';
+}
+let swapb = null, swapT = null;
+function placeSwap() {
+  if (!swapb || swapb.hidden) return;
+  if (!editing || !swapT || !document.contains(swapT)) { swapb.hidden = true; return; }
+  const r = swapT.getBoundingClientRect(); swapb.style.left = (r.left + 8) + 'px'; swapb.style.top = (r.top + 8) + 'px';
+}
+root.addEventListener('mouseover', e => {
+  const im = editing && e.target.closest('.wys img');
+  if (!im) return;
+  if (!swapb) {
+    swapb = document.createElement('button'); swapb.id = 'swapb'; swapb.type = 'button'; swapb.textContent = '🔄 Ganti foto'; swapb.title = 'Ganti foto ini';
+    swapb.addEventListener('mousedown', ev => ev.preventDefault());
+    swapb.addEventListener('click', ev => { ev.stopPropagation(); if (swapT) swapImg(swapT); });
+    document.body.append(swapb);
+  }
+  swapT = im; swapb.hidden = false; placeSwap();
+});
+document.addEventListener('mouseover', e => { if (swapb && !swapb.hidden && e.target !== swapb && !e.target.closest('.wys img')) swapb.hidden = true; });
+addEventListener('scroll', () => { placeSwap(); if (rsz && !rsz.hidden) placeRsz(); }, true);
+addEventListener('resize', () => rsz && !rsz.hidden && placeRsz());
+root.addEventListener('change', e => {
+  const s = e.target.closest('.tbs'); if (!s || !s.value) return;
+  exec(+s.closest('.tbar').dataset.i, s.dataset.c, s.value); s.value = '';
+});
+root.addEventListener('paste', e => {
+  const b = e.target.closest && e.target.closest('.wys'); if (!b) return;
+  e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain');
+  document.execCommand('insertText', false, t);
+});
+root.addEventListener('keydown', e => {
+  const b = e.target.closest && e.target.closest('.wys'); if (!b) return;
+  if ((e.key === 'Delete' || e.key === 'Backspace') && selMedia && b.contains(selMedia) && document.activeElement === b && getSelection().isCollapsed && selMedia.classList.contains('sel')) {
+    const sel = getSelection(); if (!sel.rangeCount || !b.contains(sel.anchorNode)) return;
+  }
+});
+function openLb(im) {
+  const COLORS = ['#e53935', '#fdd835', '#43a047', '#1e88e5', '#ffffff'];
+  const d = document.createElement('div'); d.className = 'lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Gambar diperbesar');
+  const bar = document.createElement('div'); bar.className = 'lb-bar';
+  COLORS.forEach((c, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.background = c; b.textContent = k + 1; b.setAttribute('aria-label', 'Warna ' + (k + 1)); b.dataset.k = k; bar.append(b); });
+  const er = document.createElement('button'); er.type = 'button'; er.className = 'lb-tool'; er.textContent = 'Penghapus (Backspace)';
+  const sz = document.createElement('span'); sz.className = 'lb-size';
+  const clr = document.createElement('button'); clr.type = 'button'; clr.className = 'lb-tool'; clr.textContent = 'Hapus semua';
+  bar.append(er, sz, clr);
+  const box = document.createElement('div'); box.className = 'lb-box';
+  const layer = document.createElement('div'); layer.className = 'lb-layer';
+  const big = document.createElement('img'); big.src = im.src; big.alt = im.alt; big.draggable = false;
+  const cv = document.createElement('canvas'); layer.append(big, cv); box.append(layer);
+  const ring = document.createElement('div'); ring.className = 'lb-ring';
+  const cap = document.createElement('p'); cap.textContent = im.alt || '';
+  const hint = document.createElement('small'); hint.textContent = 'Klik kiri: coret · 1–5: warna · Backspace: penghapus · tahan klik kanan, geser ke kiri/atas: kecil, kanan/bawah: besar · scroll: zoom · tahan klik tengah: geser · klik di luar gambar atau Esc: tutup';
+  d.append(bar, box, cap, hint, ring);
+  const ctx = cv.getContext('2d');
+  let s = 1, tx = 0, ty = 0, drag = null, pen = null, drew = false, col = 0, erase = false, size = {pen: 4, er: 24}, rs = null, mx = -999, my = -999;
+  const cur = () => erase ? size.er : size.pen;
+  const showRing = () => {
+    const over = rs || layer.matches(':hover');
+    ring.style.display = over ? 'block' : 'none';
+    const x = rs ? rs.x : mx, y = rs ? rs.y : my, r = cur();
+    ring.style.width = ring.style.height = r + 'px'; ring.style.left = (x - r / 2) + 'px'; ring.style.top = (y - r / 2) + 'px';
+    ring.style.borderColor = erase ? '#fff' : COLORS[col]; ring.classList.toggle('er', erase);
+    sz.textContent = (erase ? 'Penghapus ' : 'Pena ') + Math.round(r) + ' px';
+  };
+  const sync = () => { bar.querySelectorAll('.sw').forEach((b, j) => b.classList.toggle('on', !erase && j === col)); er.classList.toggle('on', erase); showRing(); };
+  const pick = k => { col = k; erase = false; sync(); };
+  pick(0);
+  const fit = () => {
+    const nw = big.naturalWidth || 800, nh = big.naturalHeight || 600, bw = box.clientWidth, bh = box.clientHeight;
+    const f = Math.min(bw / nw, bh / nh), w = Math.round(nw * f), h = Math.round(nh * f);
+    layer.style.width = w + 'px'; layer.style.height = h + 'px';
+    const k = Math.min(4, (devicePixelRatio || 1) * 2);
+    cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+  };
+  if (big.complete) requestAnimationFrame(fit); else big.addEventListener('load', fit);
+  const apply = () => { layer.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`; };
+  box.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    const r = layer.getBoundingClientRect(), bx = r.left - tx, by = r.top - ty;
+    const px = (ev.clientX - bx - tx) / s, py = (ev.clientY - by - ty) / s;
+    const ns = Math.min(10, Math.max(1, s * (ev.deltaY < 0 ? 1.2 : 1 / 1.2)));
+    if (ns === 1) { tx = 0; ty = 0; } else { tx = ev.clientX - bx - px * ns; ty = ev.clientY - by - py * ns; }
+    s = ns; apply();
+  }, {passive: false});
+  const at = ev => { const r = layer.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * cv.width, (ev.clientY - r.top) / r.height * cv.height]; };
+  const stroke = (a, b) => {
+    ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = erase ? '#000' : COLORS[col]; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineWidth = cur() * (cv.width / layer.offsetWidth) / s;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0] + (a === b ? .01 : 0), b[1]); ctx.stroke();
+  };
+  d.addEventListener('contextmenu', ev => ev.preventDefault());
+  d.addEventListener('mousedown', ev => {
+    if (ev.button === 1) { ev.preventDefault(); drag = {x: ev.clientX - tx, y: ev.clientY - ty}; d.classList.add('grab'); return; }
+    if (ev.button === 2) { ev.preventDefault(); rs = {x: ev.clientX, y: ev.clientY, v: cur()}; showRing(); return; }
+    if (ev.button === 0 && layer.contains(ev.target)) { ev.preventDefault(); pen = at(ev); drew = true; stroke(pen, pen); }
+  });
+  const onMove = ev => {
+    mx = ev.clientX; my = ev.clientY;
+    if (drag) { tx = ev.clientX - drag.x; ty = ev.clientY - drag.y; apply(); }
+    else if (rs) { const v = Math.max(1, Math.min(120, rs.v + ((ev.clientY - rs.y) + (ev.clientX - rs.x)) * 0.25)); if (erase) size.er = v; else size.pen = v; }
+    else if (pen) { const p = at(ev); stroke(pen, p); pen = p; }
+    showRing();
+  };
+  const onUp = ev => {
+    if (drag && ev.button === 1) { drag = null; d.classList.remove('grab'); }
+    if (rs && ev.button === 2) { rs = null; showRing(); }
+    if (pen && ev.button === 0) pen = null;
+  };
+  addEventListener('mousemove', onMove); addEventListener('mouseup', onUp);
+  d.addEventListener('auxclick', ev => ev.preventDefault());
+  const close = () => { d.remove(); removeEventListener('keydown', onKey); removeEventListener('mousemove', onMove); removeEventListener('mouseup', onUp); };
+  const onKey = ev => {
+    if (ev.key === 'Escape') close();
+    else if (ev.key === 'Backspace') { ev.preventDefault(); erase = true; sync(); }
+    else if (ev.key >= '1' && ev.key <= '5') pick(+ev.key - 1);
+  };
+  bar.addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('button'); if (!b) return; if (b === clr) ctx.clearRect(0, 0, cv.width, cv.height); else if (b === er) { erase = true; sync(); } else pick(+b.dataset.k); });
+  d.addEventListener('click', ev => { if (ev.button !== 0) return; if (drew) { drew = false; return; } if (!layer.contains(ev.target)) close(); });
+  addEventListener('keydown', onKey); document.body.append(d);
+}
+root.addEventListener('click', async e => {
+  const ph = editing && e.target.closest('.wys .mph');
+  if (ph) { fillPh(ph); return; }
+  const zi = !editing && e.target.closest('.body img');
+  if (zi) { openLb(zi); return; }
+  const im = false;
+  if (im) {
+    const i = +im.closest('.body').dataset.b, src = im.getAttribute('src');
+    const same = [...im.closest('.body').querySelectorAll('img')].filter(x => x.getAttribute('src') === src);
+    const k = same.indexOf(im), inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = async () => {
+      const f = inp.files[0]; if (!f) return; status('Mengunggah gambar…');
+      try {
+        const r = await assets.upload(f), m = S.sections[i].md, key = '(' + src + ')';
+        let p = -1; for (let n = 0; n <= k; n++) { p = m.indexOf(key, p + 1); if (p < 0) break; }
+        if (p < 0) { status('Gambar tidak ditemukan di teks.'); return; }
+        S.sections[i].md = m.slice(0, p) + '(' + r.url + ')' + m.slice(p + key.length);
+        const ta = document.querySelector(`.m-in[data-i="${i}"]`); if (ta) ta.value = S.sections[i].md;
+        const b = document.querySelector(`.body[data-b="${i}"]`); b.innerHTML = md(S.sections[i].md); fixBody(b); touch();
+      } catch (err) { status('Gagal mengunggah gambar.'); }
+    };
+    inp.click(); return;
+  }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('tbb')) {
+    const i0 = +b.closest('.tbar').dataset.i;
+    if (b.dataset.c) exec(i0, b.dataset.c); else if (b.dataset.t) tableOp(i0, b.dataset.t); else if (b.dataset.m) mediaOp(i0, b.dataset.m, b);
+    return;
+  }
+  const i = +b.dataset.i, A = S.sections;
+  if (b.id === 'edit') { editing = !editing; render(); return; }
+  if (b.id === 'save') return save();
+  if (b.id === 'undo') { S = JSON.parse(saved); render(); touch(); return; }
+  if (b.id === 'restore' && draft) { S = draft; draft = null; render(); touch(); return; }
+  if (b.id === 'add' || b.id === 'add2') { const id = 's' + Date.now().toString(36); const at = cur >= 0 ? cur + 1 : A.length; A.splice(at, 0, {id, title: 'Tab baru', html: '<p>Tulis isi tab ini di sini.</p>'}); touch(); nav(id); focusTitle(); return; }
+  if (b.id === 'cov-up' && assets) {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = async () => { const f = inp.files[0]; if (!f) return; b.textContent = 'Mengunggah…';
+      try { const r = await assets.upload(f); S.cover = r.url; touch(); render(); } catch (err) { b.textContent = 'Gagal unggah'; } };
+    inp.click(); return;
+  }
+  if (b.id === 'cov-def') { delete S.cover; touch(); render(); return; }
+  if (b.id === 'cov-del') { S.cover = 'none'; touch(); render(); return; }
+  if (b.id === 'skin') { skin = skin === 'dark' ? 'binus' : 'dark'; try { localStorage.setItem('gdd-skin', skin); } catch (err) {} document.body.className = skin === 'dark' ? 'dark' : ''; render(); return; }
+  const act = b.dataset.act;
+  if (act === 'restore') {
+    editing = true; const k = +b.dataset.k, t = S.trash[k]; if (!t) return;
+    if (t.kind === 'media') {
+      const s = A.find(x => x.id === t.sid) || A.find(x => !x.div && x.title === t.fromTab);
+      if (!s) { b.textContent = 'Tab asal sudah tidak ada'; return; }
+      if (s.html == null) { s.html = window.DOMPurify && window.marked ? DOMPurify.sanitize(marked.parse(s.md, {gfm: true})) : s.md; delete s.md; }
+      s.html += '<p>' + t.html + '</p>';
+    } else {
+      const it = Object.assign({}, t); delete it.from; delete it.deletedAt; delete it.after;
+      let at = A.length; const g = A.findIndex(x => x.div && !x.menu && x.title === t.from), pv = t.after ? A.findIndex(x => x.id === t.after) : -1;
+      if (pv >= 0) at = pv + 1; else if (g >= 0) { at = g + 1; while (at < A.length && !A[at].div) at++; }
+      if (A.some(x => x.id === it.id)) it.id = 's' + Date.now().toString(36);
+      A.splice(at, 0, it);
+    }
+    S.trash.splice(k, 1); touch(); render(); return;
+  }
+  if (act === 'addmenu') {
+    const t = Date.now().toString(36), id = 's' + t; A.push({id: 'm' + t, div: true, menu: true, title: 'Menu baru'}, {id: 'g' + t, div: true, title: 'Kategori baru'}, {id, title: 'Tab baru', html: '<p>Tulis isi tab ini di sini.</p>'});
+    tocOpen['m' + t] = true; touch(); nav(id); setTimeout(() => { const f = [...document.querySelectorAll('.mn-in')].pop(); if (f) { f.focus(); f.select(); f.scrollIntoView({block: 'center'}); } }, 60); return;
+  }
+  if (act === 'mup' || act === 'mdown' || act === 'mdel') {
+    const marks = A.map((s, k) => s.menu ? k : -1).filter(k => k >= 0), p = marks.indexOf(i);
+    const blk = k => [marks[k], k + 1 < marks.length ? marks[k + 1] : A.length];
+    if (act === 'mdel') { A.splice(i, 1); }
+    else {
+      const q2 = act === 'mup' ? p - 1 : p + 1; if (q2 < 0 || q2 >= marks.length) return;
+      const [a0] = blk(Math.min(p, q2)), [b0, b1] = blk(Math.max(p, q2));
+      const first = A.slice(a0, b0), second = A.slice(b0, b1); A.splice(a0, b1 - a0, ...second, ...first);
+    }
+    touch(); render(); return;
+  }
+  if (b.id === 'addlb' || act === 'addcat') {
+    const t = Date.now().toString(36), id = 's' + t, at = b.dataset.at ? +b.dataset.at : A.length; A.splice(at, 0, {id: 'g' + t, div: true, title: 'Kategori baru'}, {id, title: 'Tab baru', html: '<p>Tulis isi tab ini di sini.</p>'});
+    touch(); nav(id); setTimeout(() => { const f = document.querySelector(`.lb-in[data-i="${at}"]`); if (f) { f.focus(); f.select(); f.scrollIntoView({block: 'center'}); } }, 60); return;
+  }
+  if (act === 'addtab') {
+    let at = i + 1; while (at < A.length && !A[at].div) at++;
+    const id = 's' + Date.now().toString(36); A.splice(at, 0, {id, title: 'Tab baru', html: '<p>Tulis isi tab ini di sini.</p>'}); touch(); nav(id); focusTitle(); return;
+  }
+  if (act === 'dellb') { A.splice(i, 1); render(); touch(); return; }
+  if (act === 'up' && i > 0) { [A[i - 1], A[i]] = [A[i], A[i - 1]]; render(); touch(); }
+  else if (act === 'down' && i < A.length - 1) { [A[i + 1], A[i]] = [A[i], A[i + 1]]; render(); touch(); }
+  else if (act === 'del') {
+    if (b.dataset.sure) { const wasCur = i === cur; toTrash(Object.assign({}, A[i], {from: catOf(i), after: i > 0 ? A[i - 1].id : ''})); A.splice(i, 1); touch(); if (wasCur) nav('beranda'); else render(); }
+    else { const t0 = b.textContent; b.dataset.sure = '1'; b.classList.add('sure'); b.textContent = 'Hapus?'; b.title = 'Klik lagi untuk menghapus tab ini'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.classList.remove('sure'); b.textContent = t0; } }, 3000); }
+  } else if (act === 'img' && assets) {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = async () => {
+      const f = inp.files[0]; if (!f) return; b.textContent = 'Mengunggah…';
+      try {
+        const r = await assets.upload(f);
+        insertBlock(taOf(i), '![Besar: ' + f.name.replace(/\.[^.]+$/, '').replace(/[\[\]]/g, '') + '](' + r.url + ')');
+        b.textContent = '+ Gambar';
+      } catch (err) { b.textContent = 'Gagal unggah'; setTimeout(() => b.textContent = '+ Gambar', 2000); }
+    };
+    inp.click();
+  }
+});
+root.addEventListener('dblclick', e => {
+  const im = editing && e.target.closest('.wys img'); if (!im) return;
+  e.preventDefault();
+  document.querySelectorAll('.wys .sel').forEach(x => x.classList.remove('sel'));
+  im.classList.add('sel'); selMedia = im; placeRsz(); swapImg(im);
+});
+root.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('toc')) tocOpen[e.target.dataset.m] = e.target.open; }, true);
+root.addEventListener('click', e => { if (e.target.closest('.links a') && matchMedia('(max-width: 600px)').matches) { document.querySelectorAll('.toc').forEach(d => { d.open = false; tocOpen[d.dataset.m] = false; }); } });
+document.addEventListener('keydown', e => { if (editing && (e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } });
+try { const d = JSON.parse(localStorage.getItem(DKEY) || 'null'); if (d && d.rev === (S.rev || 0) && JSON.stringify(d.s) !== saved) draft = d.s; } catch (e) {}
+render();
+if (window.claude && claude.use) {
+  claude.use('artifact').then(a => { art = a; }).catch(() => {});
+  claude.use('assets').then(a => { assets = a; if (a && editing) render(); }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
