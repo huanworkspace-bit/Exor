@@ -213,6 +213,15 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 @media(max-width:600px){.shell{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}.side-in{position:static;height:auto}}
 @media(max-width:1200px){.split{grid-template-columns:minmax(0,1fr)}.split .body{position:static;max-height:none}}
 @media(max-width:600px){body{font-size:16px}.tag{font-size:18px}.body table{font-size:14px}.body td img{max-width:140px}.body img[alt^="Wajah"]{width:64px;height:64px}}
+.who{font-size:13px;color:var(--side-mute);overflow-wrap:anywhere;padding:0 4px}
+.auth-ov{position:fixed;inset:0;z-index:100;background:rgba(10,12,15,.72);display:grid;place-items:center;padding:20px}
+.auth-box{width:min(420px,100%);display:flex;flex-direction:column;gap:12px;padding:24px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 50px rgba(0,0,0,.4)}
+.auth-box h2{margin:0;font-size:26px;line-height:1.15}
+.auth-sub{margin:0;color:var(--mute);font-size:15px}
+.auth-box label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.auth-msg{margin:0;min-height:1.2em;font-size:14px;color:var(--red2)}.auth-msg.ok{color:var(--ink)}
+.auth-row{display:flex;gap:8px}.auth-row button{flex:1}
+.auth-link{align-self:flex-start;min-height:0;padding:4px 0;border:0;background:none;color:var(--blue);text-decoration:underline;font-weight:400}
 </style>
 </head>
 <body>
@@ -220,6 +229,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 <script type="application/json" id="state">{"title":"Pengusir Setan","kicker":"Game Design Document","tagline":"Game horor tentang dua pemburu hantu yang datang untuk membersihkan sebuah balai kota tua, lalu menemukan rahasia berumur ratusan tahun di bawahnya.","meta":[["Jenis game","Horor, aksi, dan memecahkan misteri"],["Link Figma","https://www.figma.com/design/zg21i5TOhVrIZS9fhREzfU/Game-Project?node-id=4426-2401&t=ge7nLFsOfvpI38EK-0"],["Versi dokumen","November 2026"]],"sections":[{"id":"g1","div":true,"title":"Konsep & Cerita"},{"id":"s1","title":"About","md":"## Gambaran umum\n| Judul | Pengusir Setan |\n| :---- | :---- |\n| **Jenis game** | Horor + aksi + memecahkan misteri |\n| **Tokoh utama** | Mulyono, satu-satunya tokoh yang dimainkan. Teddy adalah partner yang dikendalikan komputer. |\n| **Cara main** | Satu pemain, kamera orang pertama (first person): pemain melihat dunia lewat mata Mulyono. |\n| **Untuk siapa** | Pemain dan penonton konten gaming Indonesia, seperti penonton Windah Basudara. |\n| **Tempat** | Balai kota tua di Desa Navara, Kabupaten Sagara Wana, dan bunker rahasia di bawahnya |\n| **Waktu** | Tahun 2005, dibuka dengan kilas balik tahun 1978 |\n| **Panjang game** | 1 game utuh, dibagi 2 chapter: Chapter 1 di balai kota, Chapter 2 di bunker |\n| **Engine** | Unity atau Unreal (segera diputuskan) |\n| **Musuh** | 20 hantu, 3 guardian (penjaga), dan 1 boss berbentuk patung |\n\n## Kenapa game ini seru?\n* **Dua sahabat yang bertolak belakang.** Mulyono suka langsung bertindak. Teddy suka mengamati dulu. Awalnya mereka senior dan junior, lama-lama menjadi partner yang saling percaya.\n* **Cahaya adalah nyawamu.** Di bunker, satu-satunya cahaya berasal dari tali ajaib Teddy. Kalau cahayanya padam, kamu kalah. Waktumu cuma 10 sampai 15 menit.\n* **Misteri berlapis.** Kelihatannya cuma bangunan berhantu biasa. Ternyata balai kota itu adalah pintu ke penjara roh dari ratusan tahun lalu.\n* **Tindakanmu mengubah keadaan.** Setiap hantu yang kamu kalahkan membuat penjagaan berubah dan segel di bawah tanah makin lemah.\n\n> **Cocok untuk siapa?** Kalau kamu suka suasana horor ala DreadOut, sistem dodge ala Elden Ring, dan game tembak-tembakan yang santai (bukan kompetitif seperti CS atau Valorant), kamu akan suka Pengusir Setan.\n"},{"id":"s3","title":"Sinopsis","md":"Tahun 2005. Mulyono dan Teddy bekerja untuk sebuah organisasi pengusir setan terkenal. Mulyono adalah \"eksekutor\", orang yang maju dan bertarung. Teddy adalah \"peng-setup\", orang yang memasang alat dan mengumpulkan informasi.\n\nMereka dikirim ke sebuah balai kota tua di Desa Navara. Bangunan itu sudah kosong selama 27 tahun. Setiap ada yang tinggal di sana, hantu muncul dan mengusir mereka.\n\nWarga dari selatan desa ingin pindah ke utara, tapi mereka terus diganggu. Selama 27 tahun sudah banyak usaha untuk merobohkan balai kota itu, dan semuanya gagal: pintu membuka dan menutup sendiri, ada suara aneh, mesin penghancur rusak, dan alat berat mogok.\n\n**Siapa yang meminta tolong?** Walikota Navara bernama Ilham. Waktu kecil, Ilham pernah dikejar hantu di balai kota itu. Supaya warga bisa pindah ke utara dengan aman, ia memanggil Mulyono dan Teddy untuk membersihkan balai kota itu lebih dulu.\n\nTapi begitu masuk, mereka sadar kasus ini bukan sekadar bangunan berhantu.\n"},{"id":"s4","title":"Story Balai kota","md":"## Latar belakang 20 spirit anak\nTempat itu dulunya masih desa terpencil. Di desa itu ada perkebunan dan tambang. Hukum di desa itu kaku dan mengandalkan arahan dari kepala desa. Kepala desa membuat aturan yang sangat timpang terhadap kelompok minoritas di desa: mereka hanya diambil keuntungannya dan dijadikan budak.\n\nSekarang desa itu sudah dipimpin kepala desa generasi ke-4.\n\nPemikiran anak-anak muda yang semakin terbuka mulai mempertanyakan aturan lama, melihat ketidakadilan, dan menyadari bahwa perlakuan terhadap kaum tertentu memang salah. Namun, orang-orang yang punya kekuasaan terus menekan mereka. Kelompok minoritas sengaja dipertahankan di kelas budak, dipaksa bekerja di perkebunan dan tambang, dan tinggal di bawah tanah supaya gerakannya terbatas. Jalan keluar-masuk bunkernya hanya satu arah.\n\n## Pengawasan\nSetiap pekerja dan pergerakan di desa diawasi oleh para petinggi desa. Selain pengawasan manusia, kepala desa juga membuat perjanjian dengan roh dari empat bukit di sekitar desa. Keempat roh itu menjaga wilayah desa dan membantu mengawasi pergerakan kelompok minoritas. Setiap pelanggaran aturan kepala desa akan diketahui oleh para petinggi dan oleh roh bukit tersebut.\n\n## Pemberontakan\nTekanan itu terus berlangsung sampai generasi ke-4. Semakin banyak orang dewasa dan pemuda yang kritis mulai memberontak terhadap kepala desa dan para pengikutnya.\n\nNamun, jumlah mereka hanya sekitar 300 orang, dibandingkan 900 orang yang masih berada di pihak kepala desa atau takut melawan. Pemberontakan itu akhirnya kalah, dengan korban sekitar 100 orang dari pihak budak, termasuk anak-anak.\n\nSetelah pemberontakan gagal, kaum yang tersisa diperlakukan semakin keras dan mengalami berbagai penyiksaan. Anak-anak yang tumbuh besar melihat keluarga mereka disiksa di depan mata, sementara sebagian dari mereka dipaksa menjadi budak.\n\n## Perjanjian dengan iblis\nDalam keadaan putus asa, mereka mencari cara untuk melawan dengan ilmu yang lebih kuat daripada kekuasaan kepala desa. Dari situlah mereka membuat perjanjian dengan entitas kuat yang bisa membantu mereka, tapi dengan syarat yang disepakati.\n\nKepala desa tidak mudah diserang. Sebagai petinggi, ia dilindungi oleh petinggi-petinggi desa lain, dan ia juga punya perjanjian dengan roh penjaga 4 bukit. Hal ini membuatnya jauh lebih sulit dilawan secara langsung.\n\n## Peperangan\nSaat peperangan, iblis lebih kuat dan melawan Roh 4 Bukit secara langsung. Pertarungan dimenangkan oleh iblis. Roh 4 Bukit kalah, dan kepala desa mati bersama para pengikutnya.\n\nSetelah peperangan selesai, anak-anak itu menyiksa para pengikut kepala desa sebagai bentuk balas dendam.\n\nPerjanjian itu punya satu syarat: roh-roh anak kecil tersebut harus tetap ada dan tetap \"hidup\". Selama roh-roh anak itu masih ada, penyiksaan terhadap para pengikut kepala desa terus berlangsung.\n\n## Nasib penduduk desa\nPeperangan berakhir dengan korban seisi desa (600 orang dari pihak kepala desa) dan hanya menyisakan 20 anak yang hidup dari 200 orang di pihak budak. Yang \"menang\" menjadi arang, yang \"kalah\" menjadi abu, dan yang \"hidup\" terpaksa melihat kejamnya peperangan dari balik tempat berlindung.\n\nPenduduk yang tersisa hanya anak-anak dari kaum budak. Setelah peperangan, mereka hidup tenang di desa itu. Mereka membangun balai kota sebagai tempat berkumpul dan menyimpan hasil panen, padahal sebenarnya untuk menyembunyikan bunker kalau suatu hari ada pendatang. Mereka tidak membuka desa untuk siapa pun. Menjelang wafat satu per satu, mereka memilih untuk tetap menjaga rumah itu dan menyiksa mereka yang terkurung di dalam wadah, karena rumah itu adalah pintu bunker.\n\n## Nasib kepala desa dan pengikutnya\nSetelah perang, iblis pergi meninggalkan wadah dan memberikan wadah yang tersisa sebagai penjara bagi para pengikut dan kepala desa (3 guardian dan boss).\n\nSyaratnya:\n\n* Jika patungnya rusak dan kristalnya dicabut, roh mereka bisa keluar.\n\n* Jika ingin membunuh mereka, masukkan mereka ke kristal lalu hancurkan.\n\n## Isi perjanjian iblis dan 20 spirit\n* Roh kepala desa (4 orang) yang mati dan pengikut setia kepala desa di setiap generasi (1.000 orang) diserahkan ke spirit.\n\n* Iblis mengambil jatahnya, yaitu 4 roh gunung dan seisi desa di pihak kepala desa (2.400 orang), kecuali yang diserahkan ke spirit.\n\n## Garis waktu\nBunker di bawah balai kota sudah berumur sekitar 500 tahun (1500 sampai 2005). Peta di kolom kanan menunjukkan perubahan desa dari masa ke masa.\n\n| Tahun | Apa yang terjadi | Peta desa (dari Figma) |\n| :---- | :---- | :---- |\n| **1500** | Kekuasaan kepala desa berakhir. Peta kiri versi sederhana, kanan versi detail. | ![Peta desa](/_blob/abc7a7d12b41389daaa80bc984f8f9c8) |\n| **1600** | Pemukiman baru tumbuh di desa sebelah. | ![Peta desa](/_blob/d5fbafd33046a2e1452314203242eb24) |\n| **1700** | Gunung meletus. Warga pindah ke tempat yang dilindungi perbukitan. | ![Peta desa](/_blob/3d07c300c2056d8e6d74b9377b707aa3) |\n| **1750** | Warga mencoba tinggal di daerah utara, tapi selalu mengalami kejadian aneh. | ![Peta desa](/_blob/128ac1604df99ef0b7fd5f427e54c3e6) |\n| **1900** | Warga di utara mendengar suara teriakan, api, pecutan, dan tangisan dari tempat yang tidak terlihat. | ![Peta desa](/_blob/1022f85a07ce8da61308b932990f404f) |\n| **1978** | Keluarga terakhir pergi dari balai kota itu. Ilham kecil dikejar hantu (prolog game). | ![Peta desa](/_blob/bc788a8cef140533f456963b1e3fff7b) |\n| **1978 - 2005** | Berbagai usaha merobohkan balai kota selalu gagal. | - |\n| **2005** | Mulyono dan Teddy datang. Game dimulai. | ![Peta desa](/_blob/1fcc0247bd78ff6d94a9e585a3617bce) |\n\n*Rinjana adalah nama gunung di dekat desa yang disebut di dalam cerita.*\n"},{"id":"s10","title":"Story Game","html":"\u003cp>\u003cimg style=\"width: 25% !important; min-width: 0px !important; max-width: none !important; height: auto !important;\" src=\"/_blob/544dee85f5c7a0dc5de2d2c9dfcf9bf6\" alt=\"Alur game yang disederhanakan dari flowchart di Figma.\">\u003c/p>\n\u003cp>\u003cem>Alur game yang disederhanakan dari flowchart di Figma.\u003c/em>\u003c/p>\n\u003ch2>Cerita Teddy yang tidak terlihat\u003c/h2>\n\u003cp>Setelah lemari jatuh memisahkan mereka, Teddy lari dari hantu yang mengejarnya dan akhirnya terjebak di bunker. Ia mengalahkan 5 hantu, memasang tali merah di dinding bunker, membaca jurnal-jurnal tua, lalu mengalahkan dua guardian. Ia terluka parah dan bersembunyi. Semua ini baru diceritakan Teddy saat Mulyono menemukannya.\u003c/p>\n\u003ch2>Akhir cerita\u003c/h2>\n\u003cp>Roh kepala desa tidak dimusnahkan. Kristalnya disimpan utuh, jadi roh itu tetap hidup tapi terkurung selamanya. Kompas Teddy tidak lagi menunjukkan hantu. Balai kota itu masih berdiri, tapi kini benar-benar sunyi.\u003c/p>\n"},{"id":"s11","title":"Daftar Scene","md":"[[kurva-tegang]]\n\n*Kurva ketegangan: 1 = santai, 5 = paling mencekam. Grafik ini dihitung otomatis dari kolom \"Tegang\" di tabel scene di bawah.*\n\n## Prolog\n| Scene | Yang terjadi | Tujuan pemain | Tegang |\n| :---- | :---- | :---- | :---- |\n| P1. Hujan di balai kota (1978) | Ilham dan Justin (8 tahun) berteduh, naik tangga yang keropos, lalu hantu mendorong Justin sampai jatuh. | Main sebagai Ilham: gendong Justin dan lari ke pintu keluar sambil dikejar hantu. | 3 |\n| P2. Di mobil (2005) | Mulyono menyetir, Teddy membaca berkas kasus. Mereka mengobrol santai. | Cutscene. | 1 |\n\n## Chapter 1: Balai kota\n| Scene | Yang terjadi | Tujuan pemain | Tegang |\n| :---- | :---- | :---- | :---- |\n| 1. Tiba di balai kota | Teddy menunjukkan kompas: ada gangguan dari balai kota. Teddy memasang alat. | Menjelajah (sekaligus tutorial jalan, senter, interaksi, buku). Selesai saat alat terpasang. | 2 |\n| 2. Penampakan pertama | Hantu muncul dan menyuruh mereka pergi. Mulyono menolak, hantu menyerang. | Tutorial tembak, golok, dodge, dan tendang. | 3 |\n| 3. Bertarung bersama Teddy | Mulyono dan Teddy melawan hantu bersama. Mereka menemukan petunjuk bahwa hantunya ada 20 dan bangunan ini punya sejarah tua. | Kalahkan 5 hantu. Safe zone pertama ada di akhir scene ini. | 3 |\n| 4. Terpisah | Lemari jatuh di antara mereka. Lewat celah, masing-masing melihat hantu di belakang yang lain. Mereka berteriak untuk lari dan mengurus hantunya sendiri. | Lari dari hantu. | 5 |\n| 5. Petak umpet | Mulyono sendirian. Ia menemukan lembaran tentang desa tua. | Kalahkan 10 hantu diam-diam dengan golok. Menembak = dikeroyok. | 4 |\n| 6. Pintu bawah tanah | Ada tekanan dari balik papan di dapur. Bangunan bergetar. | Temukan pintu ke bawah tanah. | 3 |\n\n## Chapter 2: Bunker\n| Scene | Yang terjadi | Tujuan pemain | Tegang |\n| :---- | :---- | :---- | :---- |\n| 7. Turun ke bunker | Tali merah Teddy terlihat di dinding. Guardian berpatroli dan mengejar Mulyono, lalu Teddy menendang guardian sampai terjatuh. | Jelajahi bunker, selesaikan puzzle akar gantung, lari ke tempat Teddy. | 4 |\n| 8. Bertemu Teddy | Teddy terluka sambil menahan tali, lalu bercerita apa yang ia alami. Energi tali tinggal 10 menit. | Dengarkan cerita Teddy. Safe zone kedua ada di sini. | 2 |\n| 9. Lawan guardian | Guardian terakhir menghadang. | Kalahkan guardian sebelum cahaya tali padam, lalu ambil kristalnya. | 5 |\n| 10. Persiapan altar | Teddy memakai kristal untuk menyalakan tali selama 15 menit. | Cari rantai budak, stempel batu, dan cambuk, lalu taruh di altar. | 4 |\n| 11. Lawan boss patung | Kristal menyerap semua roh dan boss patung bangkit dengan ledakan besar. | Kalahkan boss sambil menjaga Teddy. | 5 |\n| 12. Ending | Kristal disimpan utuh. Kompas Teddy tidak lagi menunjukkan hantu. Balai kota menjadi sunyi. | Cutscene. | 1 |\n"},{"id":"g2","div":true,"title":"Tokoh, Prop, & Env"},{"id":"s6","title":"Character","md":"## Daftar tokoh\n| Wajah | Nama | Peran |\n| :---- | :---- | :---- |\n| ![Wajah Mulyono](/_blob/f79cb4a01341c8d0eec2a5a0f2713056) | **Mulyono** | Eksekutor. Tokoh yang kamu mainkan. |\n| ![Wajah Teddy](/_blob/a99ed5f356820fe114afaf5724024272) | **Teddy** | Peng-setup dan pendukung (NPC). |\n| ![Wajah Ilham](/_blob/52918b47530baa358aeb14e40dc01304) | **Ilham** | Anak 8 tahun di prolog. Saat dewasa menjadi Walikota Navara. |\n| ![Wajah Justin](/_blob/495c14e7f8de546bb01c5d8d485a1426) | **Justin** | Anak 8 tahun di prolog, sahabat Ilham. |\n| ![Wajah Hantu 1](/_blob/a864b4d47b0b91346c8509b8c257e7ec) | **Hantu 1** | Musuh di balai kota. Konsep hantu pertama. |\n| ![Wajah Hantu 2](/_blob/cde0bd35f21bc038039dfc6f36e9cc50) | **Hantu 2** | Musuh di balai kota. Konsep hantu kedua. |\n| ![Wajah Guardian 1](/_blob/93ae1aa214f4fccf97d76ea5e24b187e) | **Guardian 1** | [SUDAH MATI]. Dikalahkan Teddy di luar layar. |\n| ![Wajah Guardian 2](/_blob/01a1298d3a04530c597268ff3969eabc) | **Guardian 2** |[SUDAH MATI]. Dikalahkan Teddy di luar layar. |\n| ![Wajah Guardian 3](/_blob/cf15b737a9ffe268e0d896bdee238a92) | **Guardian 3** | Musuh di bunker. Guardian terakhir yang dilawan pemain. |\n| ![Wajah Boss patung](/_blob/4b175808075f18d4f93d0d86fbed525e) | **Boss patung** | Musuh terakhir. Patung penjara roh kepala desa. |\n\n*Penjelasan lengkap setiap tokoh ada di bawah. Di mode Edit, klik dua kali gambar wajah (atau pilih gambar lalu tekan Ganti gambar) untuk menggantinya.*\n\nBentuk wajah, rambut, dan pakaian diambil dari catatan di Figma. Warna, usia, dan detail kecil masih usulan dan bisa diubah.\n\n## Gaya visual keseluruhan\n* Realistis dan kusam, bukan kartun. Warna tidak mencolok supaya suasana horor terasa.\n\n* Kontras utama: dunia yang gelap dan abu-abu, dengan aksen merah dari tali Teddy dan biru dingin dari kristal roh.\n\n* Latar waktu tahun 2005 di desa Indonesia, jadi pakaian dan barang terasa sederhana dan sedikit usang.\n\n## Mulyono\n*Eksekutor, tokoh yang dimainkan. Usia sekitar 40 tahun (usulan).*\n\n| Peran | Eksekutor. Tokoh yang kamu mainkan. |\n| :---- | :---- |\n| **Umur** | Sekitar 40 tahun (usulan). |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Anggota organisasi pengusir setan terkenal. |\n| **Kelemahan** | Kurang sabar, sering langsung bertindak tanpa mengamati dulu. |\n| **Sifat** | Berpikir cepat dan langsung bertindak. Berani, jago bertarung, kadang kurang sabar. |\n| **Kesan pertama** | Tenang, keras, berpengalaman. Orang yang sudah terlalu sering melihat hal aneh untuk mudah kaget. |\n| **Wajah** | Bentuk trapesium yang lonjong, rahang tegas, garis mata tajam, sedikit kerutan lelah. |\n| **Rambut** | Hitam, sisi pendek, bagian atas lebih panjang dan runcing ke atas seperti atap rumah. |\n| **Pakaian** | Jaket lapangan hijau zaitun yang sudah usang, kaos gelap, celana panjang arang, sepatu bot kulit. Kesannya detektif atau agen lapangan. |\n| **Barang bawaan** | Golok di pinggang, Beretta M9, Desert Eagle, senter, buku catatan kasus. |\n\n**Konsep visual**\n\n![Konsep Mulyono 1](/_blob/c7b688383d494b03df491882ab9fab64)\n\n![Konsep Kepala Mulyono 1](/_blob/60494dd9e8248879be7e44357bfdf6da)\n\n![Konsep Pakaian Mulyono 1](/_blob/6b8649bef0f88b9bf9246d54a1a1bce1)\n\n\n## Teddy\n*Peng-setup dan pendukung (NPC). Usia sekitar 30 tahun (usulan).*\n\n| Peran | Peng-setup dan pendukung. Mencari informasi dan menentukan arah. |\n| :---- | :---- |\n| **Umur** | Sekitar 30 tahun (usulan). |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Anggota organisasi pengusir setan, partner Mulyono. |\n| **Kelemahan** | Butuh waktu untuk memutuskan. Di bunker terluka parah dan tidak bisa bertarung. |\n| **Sifat** | Suka mengamati dan bernegosiasi dulu. Hati-hati, butuh waktu untuk memutuskan. |\n| **Kesan pertama** | Cermat dan tenang. Lebih banyak mengamati daripada bicara. |\n| **Wajah** | Bulat agak kotak, ekspresi waspada dan teliti. |\n| **Rambut** | Pendek, sedikit disisir ke samping, rapi. |\n| **Pakaian** | Jaket kulit coklat, kemeja atau kaos gelap, celana panjang abu gelap. Lebih rapi dari Mulyono. |\n| **Barang bawaan** | Kompas kuningan, gulungan tali merah, golok, Beretta M9, buku catatan. |\n\n**Konsep visual**\n\n![Konsep Teddy 1](/_blob/88157b11ee823c6f033c2ddeae2e165a)\n\n![Konsep Kepala Teddy 1](/_blob/6faa4ab8e1e3f7f1301e62d28c9a8568)\n\n![Konsep Pakaian Teddy 1](/_blob/17459f70b782d5ed544c3f4e4d8e2452)\n\n![Konsep Teddy 2 Non active dan Active](/_blob/8b0940436e12bd14a1a4929a13c4c982)\n\n![Konsep Teddy 4 Turnaround](/_blob/ecf44eee81e5c95be18395ee98af6449)\n\n\n## Hubungan Mulyono dan Teddy\n* Awalnya senior dan junior, lalu berkembang menjadi dua partner yang setara.\n\n* Mulyono tidak menganggap Teddy sebagai orang yang harus dilindungi. Teddy tidak menganggap Mulyono sebagai orang yang harus diikuti.\n\n* Di bunker, peran mereka tertukar: Mulyono ingin mengamati dulu karena guardian sangat kuat, sementara Teddy mendesak supaya cepat bertindak sebelum cahaya tali habis.\n\n## Peran Teddy di dalam game\nTeddy tidak bisa dimainkan. Ia adalah NPC (tokoh yang dikendalikan komputer).\n\n* **Di awal cerita:** Teddy menunjukkan kompasnya dan memberi tahu bahwa ada gangguan dan tanda-tanda sesuatu dari balai kota.\n\n* **Di luar layar:** Teddy memasang tali merah di dinding bunker. Ini hanya bagian cerita, tanpa animasi atau gameplay.\n\n* **Saat terpisah:** lemari jatuh di antara mereka. Lewat celahnya, Mulyono dan Teddy saling melihat, lalu masing-masing melihat hantu di belakang yang lain. Mereka saling berteriak untuk lari dan mengurus hantunya masing-masing.\n\n* **Di bunker:** Teddy terluka parah, jadi ia hanya bisa diam di tempat sambil memegang tali dan kristal dengan kedua tangan supaya tali tetap menyala. Ia tidak bisa ikut bertarung.\n\n* **Menyelamatkan Mulyono:** saat Mulyono dikejar guardian di bunker, Teddy menendang guardian sampai terjatuh. Setelah itu ia kembali menahan tali.\n\n* **Saat melawan boss:** Mulyono harus menjaga Teddy. Teddy punya 3 nyawa dan nyawanya pulih seperti Mulyono. Kalau boss mengenai Teddy 3 kali, tali padam (lihat bagian Para Musuh).\n\n## Ilham\n*Anak 8 tahun di prolog (1978). Saat dewasa menjadi Walikota Navara.*\n\n| Peran | Anak 8 tahun di prolog. Saat dewasa menjadi Walikota Navara. |\n| :---- | :---- |\n| **Umur** | 8 tahun di prolog (1978), sekitar 35 tahun saat menjadi walikota (2005). |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Anak Desa Navara. |\n| **Kelemahan** | Penakut. |\n| **Sifat** | Penakut tapi setia kawan. Menyelamatkan Justin. |\n| **Kesan pertama** | Penakut, tapi berani demi sahabatnya. |\n| **Wajah** | Tidak pernah ditampilkan. Kamera selalu dari belakang, dari samping, atau tertutup bayangan. |\n| **Rambut** | Potongan mangkuk. |\n| **Pakaian** | Kaos krem pudar dan celana pendek biru, basah karena hujan. |\n\n**Konsep visual**\n\n![Konsep Ilham 1](/_blob/fdf01efc6338a68c77d0788dce5a4220)\n\n![Konsep Kepala Ilham 1](/_blob/6f35f8a324d43cec945ea0543a671967)\n\n![Konsep Pakaian Ilham 1](/_blob/9fc276c2090ff21f1c3418cdc6e0f923)\n\n\n## Justin\n*Anak 8 tahun di prolog, sahabat Ilham.*\n\n| Peran | Anak 8 tahun di prolog, sahabat Ilham. |\n| :---- | :---- |\n| **Umur** | 8 tahun di prolog (1978). |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Anak Desa Navara, sahabat Ilham. |\n| **Kelemahan** | Belum diisi. |\n| **Sifat** | Berani dan suka menjelajah. |\n| **Kesan pertama** | Berani, penasaran, suka menjelajah. |\n| **Wajah** | Tidak pernah ditampilkan. |\n| **Rambut** | Agak keriting. |\n| **Pakaian** | Kaos merah bata dan celana pendek kusam. |\n\n**Konsep visual**\n\n![Konsep Justin 1](/_blob/2973369223f0adbb1f15cd771d8a3b12)\n\n![Konsep Kepala Justin 1](/_blob/4d3dd83f626ca75bb787faa8af9b2859)\n\n![Konsep Pakaian Justin 1](/_blob/eb86878feeb21d27e857ae782d9ac3cd)\n\n\n## Hantu 1\n*Roh budak dari sekitar 500 tahun lalu. Konsep hantu pertama.*\n\n| Kesan pertama | Menyedihkan sekaligus menakutkan. Roh yang membawa dendam. |\n| :---- | :---- |\n| **Umur** | Roh dari sekitar 500 tahun lalu. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Roh salah satu budak penjaga penjara roh di bawah balai kota. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 100 |\n| **Kelemahan** | Bisa dikalahkan diam-diam dengan golok. Suara tembakan malah memanggil hantu lain. |\n| **Tubuh** | Kurus, pucat, sedikit transparan di ujung-ujung tubuh. Ada bekas luka dan abu. |\n| **Pakaian** | Kain budak yang lusuh dan robek, tanpa alas kaki. |\n| **Wajah** | Mata gelap tanpa pupil. Ekspresi kosong, lalu marah saat menyerang. |\n\n**Konsep visual**\n\n![Konsep Hantu 1 1](/_blob/65d6f3708904307248229b5507ba14d2)\n\n**Telanjang**\n\n![Konsep Telanjang Hantu 1 1](/_blob/92eb8ca874bad569d6561698fa317d09)\n\n**Aksesoris**\n\n![Konsep Aksesoris Hantu 1 1](/_blob/eb05c99c075086c04c74e5b8923b7fba)\n\n\n## Hantu 2\n*Roh budak dari sekitar 500 tahun lalu. Konsep hantu kedua.*\n\n| Kesan pertama | Menyedihkan sekaligus menakutkan. Roh yang membawa dendam. |\n| :---- | :---- |\n| **Umur** | Roh dari sekitar 500 tahun lalu. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Roh salah satu budak penjaga penjara roh di bawah balai kota. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 100 |\n| **Kelemahan** | Bisa dikalahkan diam-diam dengan golok. Suara tembakan malah memanggil hantu lain. |\n| **Tubuh** | Kurus, pucat, sedikit transparan di ujung-ujung tubuh. Ada bekas luka dan abu. |\n| **Pakaian** | Kain budak yang lusuh dan robek, tanpa alas kaki. |\n| **Wajah** | Mata gelap tanpa pupil. Ekspresi kosong, lalu marah saat menyerang. |\n\n**Konsep visual**\n\n![Konsep Hantu 2 1](/_blob/aad2dbdaa507c8538f2f4af626ea187d)\n\n![Konsep Hantu 2 2](/_blob/d9048100e936a5c80cd65d367779307d)\n\n**Telanjang**\n\n![Konsep Telanjang Hantu 2 1](/_blob/882e7186c35aab8bccd7313809c7e1f3)\n\n![Konsep Telanjang Hantu 2 2](/_blob/b1b7bd93d4ecbc132395a17cbb39c945)\n\n**Aksesoris**\n\n![Konsep Aksesoris Hantu 2 1](/_blob/b347aa450920679d1ab4c320d079a88c)\n\n\n## Guardian 1\n*[SUDAH MATI]. Dikalahkan Teddy di luar layar; pemain menemukannya sudah hancur.*\n\n| Senjata | Double spear blade. |\n| :---- | :---- |\n| **Umur** | Patung dari sekitar 500 tahun lalu, dibuat oleh iblis. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Penjara roh pengikut kepala desa. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 1.320 |\n| **Kelemahan** | Cahaya tali Teddy membuatnya lebih lemah dan lambat. Kristal roh di dada. |\n\n**Konsep visual**\n\n![Konsep Guardian 1 1](/_blob/68fa3172c7c50d9c81615f059f86618e)\n\n![Konsep Guardian 1 2](/_blob/0f4f14c296b91a22d91d9eee31607b9a)\n\n**Telanjang**\n\n![Konsep Telanjang Guardian 1 1](/_blob/f211e084204c8f9d702eb6c09c6c2d85)\n\n**Aksesoris**\n\n![Konsep Aksesoris Guardian 1 1](/_blob/c8d1f14380858c2cbed7df77aa388a4f)\n\n\n## Guardian 2\n*[SUDAH MATI]. Dikalahkan Teddy di luar layar; pemain menemukannya sudah hancur.*\n\n| Senjata | Gada. |\n| :---- | :---- |\n| **Umur** | Patung dari sekitar 500 tahun lalu, dibuat oleh iblis. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Penjara roh pengikut kepala desa. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 1.320 |\n| **Kelemahan** | Cahaya tali Teddy membuatnya lebih lemah dan lambat. Kristal roh di dada. |\n\n**Konsep visual**\n\n![Konsep Guardian 2 1](/_blob/acdb10948f9433a8bd807110996c972b)\n\n![Konsep Guardian 2 2](/_blob/1e5fe99c044eec6d6e8e6876d69cf073)\n\n![Konsep Guardian 2 3](/_blob/7f25d186b95767bb18e3e3b3b66dbb09)\n\n![Konsep Guardian 2 4](/_blob/e993770799e00d3c378258c40e192988)\n\n**Telanjang**\n\n![Konsep Telanjang Guardian 2 1](/_blob/2c42f1c1b828e40d01246157a403a9b8)\n\n**Pose**\n\n![Konsep Pose Guardian 2 1](/_blob/2a7605c0a7e273e7d9257e8a007f2007)\n\n![Konsep Pose Guardian 2 2](/_blob/24a73d3b74483b1cefdbd44557c4b6a2)\n\n![Konsep Pose Guardian 2 3](/_blob/035ba0861c5c8c4b3393dcaff5fbecf2)\n\n**Aksesoris**\n\n![Konsep Aksesoris Guardian 2 1](/_blob/0ec9ce3a23cfaa5c850eff629ae2cce3)\n\n![Konsep Aksesoris Guardian 2 2](/_blob/7a7d50f9bbfc40ad26ccc4f0a0460371)\n\n\n## Guardian 3\n*Patung penjara roh. Guardian terakhir yang dilawan pemain.*\n\n| Kesan pertama | Penjaga batu yang hidup. Diam, berat, lalu tiba-tiba sangat cepat. |\n| :---- | :---- |\n| **Umur** | Patung dari sekitar 500 tahun lalu, dibuat oleh iblis. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Penjara roh pengikut kepala desa. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 1.320 |\n| **Kelemahan** | Cahaya tali Teddy membuatnya lebih lemah dan lambat. Kristal roh di dada. |\n| **Tubuh** | Badan manusia yang ramping dari batu tua berlumut, 2 tangan dan 2 kaki, dengan retakan di seluruh tubuh. |\n| **Senjata** | Double kapak. |\n\n**Konsep visual**\n\n![Konsep Guardian 3 1](/_blob/886f9dc50d56c2eb512fe922d4c0024c)\n\n**Telanjang**\n\n![Konsep Telanjang Guardian 3 1](/_blob/9f76dd33d91354777b2dd8275b53825a)\n\n**Pose**\n\n![Konsep Pose Guardian 3 1](/_blob/d36d26ab296331a42e2ef4588f6bb780)\n\n![Konsep Pose Guardian 3 2](/_blob/0896f2d03490796b199a3c3d92a658d8)\n\n![Konsep Pose Guardian 3 3](/_blob/691e29b7bfdfeec5b7a31bdd4a2f46b8)\n\n**Aksesoris**\n\n![Konsep Aksesoris Guardian 3 1](/_blob/f83f1224eab08ea3f285314c65c45a6f)\n\n\n## Boss patung\n*Patung penjara roh kepala desa.*\n\n| Kesan pertama | Mengerikan dan tidak wajar. Bentuk manusia yang salah. |\n| :---- | :---- |\n| **Umur** | Patung dari sekitar 500 tahun lalu, dibuat oleh iblis. |\n| **Tinggi badan** | Belum diisi. |\n| **Asal** | Penjara roh kepala desa. |\n| **Sifat** | Belum diisi. |\n| **Nyawa** | 2.320 |\n| **Kelemahan** | Cahaya tali Teddy membuatnya lebih lemah dan lambat. Kristal roh di dada. |\n| **Tubuh** | Badan manusia yang tidak normal dari batu gelap, 6 tangan dan 2 kaki, lebih besar dari guardian. |\n| **Senjata** | Heavy kusarigama dan dynasty dadao. |\n| **Tangan** | 4 tangan untuk menyerang, 2 tangan untuk merapal mantra dan mengumpulkan orb. |\n\n**Konsep visual**\n\n![Konsep Boss patung 1](/_blob/4dba387e316f4a098728676a38e45483)\n\n![Konsep Boss patung 2](/_blob/b136317ff2004bf89cc196980b022bbc)\n\n**Telanjang**\n\n![Konsep Telanjang Boss patung 1](/_blob/9f3f33bc54485171891de4322043dde6)\n\n**Aksesoris**\n\n![Konsep Aksesoris Boss patung 1](/_blob/10ad989c68c7fb9652f2ee9d84e59b5e)\n\n\n"},{"id":"s7","title":"Musuh","md":"| Musuh | Jumlah | Di mana | Seperti apa | Bahayanya |\n| :---- | :---- | :---- | :---- | :---- |\n| Hantu | 20 | Balai kota | Roh para budak dari masa lalu. | Bisa \"mengunci\" orang di dalam balai kota sampai semua hantu dikalahkan. Hanya bisa muncul saat seseorang sedang lemah. |\n| Guardian | 3 | Bunker | Patung berbadan manusia yang ramping, 2 tangan dan 2 kaki. Senjatanya berbeda-beda: Guardian 1 double spear blade, Guardian 2 gada, Guardian 3 double kapak. Ada kristal berisi roh di tubuhnya. | Sangat kuat dan terus berpatroli. Hanya bisa dilemahkan oleh cahaya tali Teddy. |\n| Boss patung | 1 | Bunker | Patung berbadan manusia yang tidak normal, dengan 6 tangan dan 2 kaki, bersenjata heavy kusarigama dan dynasty dadao. Ada kristal berisi roh di tubuhnya. | Punya semua serangan guardian, ditambah satu jurus khusus: ledakan orb. |\n\n*Gerakan, serangan dasar, dan kombo setiap musuh ada di bagian Mekanik Musuh (kelompok Gameplay).*\n\n## Siapa melawan siapa?\n* Hantu: 5 hantu pertama dilawan Mulyono dan Teddy bersama-sama. Lalu lemari jatuh dan memisahkan mereka. Teddy mengalahkan 5 hantu di luar layar, dan Mulyono harus menghadapi 10 hantu sendirian.\n\n* Teddy mengalahkan guardian pertama dan kedua di luar layar. Pemain akan menemukan dua patung itu dalam keadaan hancur.\n\n* Mulyono (pemain) melawan guardian ketiga, lalu boss patung di akhir game.\n\n* Setiap guardian yang kalah meledak dengan keras sampai terdengar ke balai kota di atas.\n\n"},{"id":"s9","title":"Properti","md":"![Papan perlengkapan Mulyono dan Teddy dari Figma (REVISI V02).](/_blob/4265082629b5ab2c62c2332473483d4d)\n\n*Papan perlengkapan Mulyono dan Teddy dari Figma (REVISI V02).*\n\n| Barang | Mulyono | Teddy | Gunanya |\n| :---- | :---- | :---- | :---- |\n| Golok | Ya | Ya | Senjata jarak dekat. |\n| Beretta M9 | Ya | Ya | 12 peluru per magazine, cukup satu tangan. Peluru tidak terbatas. |\n| Desert Eagle | Ya | Tidak | 7 peluru, harus dua tangan. Hentakannya kuat, jadi harus ditahan dulu sebelum menembak lagi. |\n| Kompas | Tidak | Ya | Mendeteksi ada hantu di sekitar atau tidak. |\n| Tali | Tidak | Ya | Lampu sekaligus pelemah guardian dan boss. |\n| Senter | Ya | Ya | Penerangan. |\n| Buku | Ya | Ya | Membaca kasus dan catatan. |\n\n## Golok\nSenjata jarak dekat milik Mulyono dan Teddy. Senjata utama saat petak umpet dan melawan guardian serta boss, karena tidak bersuara.\n\n![Konsep Golok 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Golok 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Golok 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Beretta M9\nPistol satu tangan milik Mulyono dan Teddy. 12 peluru per magazine, peluru tidak terbatas, tapi suaranya memancing hantu.\n\n![Konsep Beretta M9 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Beretta M9 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Beretta M9 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Desert Eagle\nPistol berat milik Mulyono. 7 peluru, harus dipegang dua tangan. Hentakannya kuat, jadi harus ditahan dulu sebelum menembak lagi.\n\n![Konsep Desert Eagle 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Desert Eagle 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Desert Eagle 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Kompas\nKompas kuningan milik Teddy. Mendeteksi ada hantu di sekitar atau tidak.\n\n![Konsep Kompas 1](/_blob/9ed9f5b214d9ed8d164e825c0f829cd0)\n\n![Konsep Kompas 2](/_blob/e11726eb2e5a7bb53f379fe2f907b8d9)\n\n![Konsep Kompas 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Tali\nTali merah milik Teddy. Menjadi lampu di bunker sekaligus melemahkan guardian dan boss. Energinya terbatas.\n\n![Konsep Tali 1](/_blob/c3c34ff373e8937e5847378ea118e93e)\n\n![Konsep Tali 2](/_blob/1a75dd201a014ceec92ff2eb5357fa85)\n\n![Konsep Tali 3 Non active](/_blob/73b2b2ad82b6c3c1a63eee673a1d6d3c)\n\n![Konsep Tali 4 Active](/_blob/312db8b2ae0d80909d2cf09ff9df935b)\n\n![Konsep Tali 5](/_blob/0703ec57c1ff47c19b4d0a671531fe05)\n\n## Senter\nDibawa Mulyono dan Teddy untuk penerangan.\n\n![Konsep Senter 1](/_blob/858238d55133cd4f835ab7a794373f02)\n\n![Konsep Senter 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Senter 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Buku\nBuku catatan milik Mulyono dan Teddy untuk membaca kasus dan catatan yang ditemukan.\n\n![Konsep Buku 1](/_blob/274fdcc61cf9d6d2596a4a64103ed0f1)\n\n![Konsep Buku 2](/_blob/1ed534d888db96e6e8cd95aa67f67af9)\n\n![Konsep Buku 3](/_blob/9a9b13859db55c9743ba3ff00359b2f2)\n\n"},{"id":"s12","title":"Enviroment","md":"| Tempat | Gaya | Suasana |\n| :---- | :---- | :---- |\n| Jalanan aspal | Jalan aspal di antara pepohonan. | Malam, sunyi, gelap. Cahaya hanya dari lampu mobil dan lampu jalan. |\n| Balai kota | Bangunan Eropa tahun 1400-an. | Di prolog: bersih dan hangat. Di kasus utama: malam, gelap, asing, dan mencekam. |\n| Bunker | Lorong dan ruangan dari semen dan batu. | Remang-remang. Satu-satunya cahaya berasal dari tali Teddy. |\n\n## Jalanan aspal\n*Blender file (Link 3D klik di sini)*\n\n![Referensi Jalanan aspal](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 4](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 5](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 6](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 7](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 8](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 9](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 10](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 11](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Jalanan aspal 12](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Balai kota\n*Blender file (Link 3D klik di sini)*\n\n![Referensi gaya balai kota. Ditandai di Figma: \"naroh doang, ga fix pakai ini\".](/_blob/19071f504c37fec17613cc999de14062)\n\n![Konsep Balai kota 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 4](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 5](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 6](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 7](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 8](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 9](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 10](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 11](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Balai kota 12](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n## Bunker\n*Blender file (Link 3D klik di sini)*\n\n![Referensi gaya bunker semen dan batu (juga belum final).](/_blob/b6e44262075d1559bc72db5ee4a79637)\n\n![Konsep Bunker 1](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 2](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 3](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 4](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 5](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 6](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 7](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 8](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 9](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 10](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 11](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n\n![Konsep Bunker 12](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n"},{"id":"g5","div":true,"title":"Gameplay"},{"id":"s8","title":"Mekanik Player","html":"\u003ch2>Tombol dan gerakan\u003c/h2>\n\u003cp>Tombol untuk PC di bawah ini masih usulan dan bisa diubah.\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Gerakan\u003c/th>\n\u003cth align=\"left\">Tombol (usulan)\u003c/th>\n\u003cth align=\"left\">Apa yang terjadi\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Jalan\u003c/td>\n\u003ctd align=\"left\">W A S D\u003c/td>\n\u003ctd align=\"left\">Bergerak ke depan, kiri, belakang, kanan.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Lari\u003c/td>\n\u003ctd align=\"left\">Shift (tahan)\u003c/td>\n\u003ctd align=\"left\">Bergerak lebih cepat, tapi lebih berisik.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Jongkok\u003c/td>\n\u003ctd align=\"left\">Ctrl\u003c/td>\n\u003ctd align=\"left\">Bergerak pelan dan diam-diam. Penting saat petak umpet.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Interaksi\u003c/td>\n\u003ctd align=\"left\">E\u003c/td>\n\u003ctd align=\"left\">Membuka pintu dan mengambil barang.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Senter\u003c/td>\n\u003ctd align=\"left\">F\u003c/td>\n\u003ctd align=\"left\">Menyalakan atau mematikan senter.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Tembak\u003c/td>\n\u003ctd align=\"left\">Klik kiri\u003c/td>\n\u003ctd align=\"left\">Menembak. Peluru tidak terbatas, tapi suaranya memancing hantu.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Reload\u003c/td>\n\u003ctd align=\"left\">R\u003c/td>\n\u003ctd align=\"left\">Mengisi ulang magazine.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Buka buku\u003c/td>\n\u003ctd align=\"left\">Tab\u003c/td>\n\u003ctd align=\"left\">Membaca kasus dan catatan yang sudah ditemukan.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Dodge\u003c/td>\n\u003ctd align=\"left\">Spasi\u003c/td>\n\u003ctd align=\"left\">Melompat menghindar seperti di Elden Ring. Detailnya ada di bawah.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Ganti senjata\u003c/td>\n\u003ctd align=\"left\">1 / 2 / 3\u003c/td>\n\u003ctd align=\"left\">Golok, Beretta M9, Desert Eagle.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Tendang\u003c/td>\n\u003ctd align=\"left\">V\u003c/td>\n\u003ctd align=\"left\">Musuh terpental mundur selama 0,5 detik.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cp>\u003cem>Game ini tidak punya tangkis (parry). Semua serangan musuh, termasuk pukulan dan lemparan, harus dihindari dengan dodge.\u003c/em>\u003c/p>\n\u003ch2>Dodge ala Elden Ring\u003c/h2>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Bagian dodge\u003c/th>\n\u003cth align=\"left\">Durasi\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Kebal serangan\u003c/td>\n\u003ctd align=\"left\">0,45 detik (setara 13-14 frame Elden Ring pada 30 FPS)\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Pemulihan\u003c/td>\n\u003ctd align=\"left\">0,27 detik\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Total satu dodge\u003c/td>\n\u003ctd align=\"left\">Sekitar 0,8 detik, lalu bisa langsung dodge lagi\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cp>\u003cem>Dodge tidak memakai stamina.\u003c/em>\u003c/p>\n\u003ch2>Nyawa (HP) ala Call of Duty campaign\u003c/h2>\n\u003cp>Mulyono punya \u003cstrong>3 HP\u003c/strong>. Kena serangan 3 kali = mati.\u003c/p>\n\u003cp>Tidak ada bar nyawa di layar. Pemain tahu sisa nyawanya dari \u003cstrong>layar yang makin merah\u003c/strong>, seperti di mode cerita Call of Duty.\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">HP\u003c/th>\n\u003cth align=\"left\">Sudah kena\u003c/th>\n\u003cth align=\"left\">Tampilan layar\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">3\u003c/td>\n\u003ctd align=\"left\">0 kali\u003c/td>\n\u003ctd align=\"left\">Normal, tidak ada warna merah.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">2\u003c/td>\n\u003ctd align=\"left\">1 kali\u003c/td>\n\u003ctd align=\"left\">Pinggir layar mulai merah tipis.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">1\u003c/td>\n\u003ctd align=\"left\">2 kali\u003c/td>\n\u003ctd align=\"left\">Layar sangat merah, hampir menutupi pandangan.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">0\u003c/td>\n\u003ctd align=\"left\">3 kali\u003c/td>\n\u003ctd align=\"left\">Mati (kalah).\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cul>\n\u003cli>\u003cstrong>Pulih sendiri:\u003c/strong> kalau tidak terkena serangan selama 5 detik, nyawa pulih pelan-pelan dan warna merah di layar ikut memudar.\u003c/li>\n\u003c/ul>\n\u003ch2>Adegan mati\u003c/h2>\n\u003cp>Saat HP habis, adegan mati dibuat seperti God of War, tapi tetap dari mata Mulyono (orang pertama).\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Tahap\u003c/th>\n\u003cth align=\"left\">Apa yang terlihat di layar\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">1. Terhuyung\u003c/td>\n\u003ctd align=\"left\">Pukulan terakhir mengenai Mulyono. Pandangan terguncang dan terhuyung, layar penuh merah.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">2. Jatuh\u003c/td>\n\u003ctd align=\"left\">Mulyono roboh. Kamera ikut jatuh ke lantai, miring, lalu diam menatap lantai atau langit-langit.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">3. Diam sebentar\u003c/td>\n\u003ctd align=\"left\">Pandangan kabur dan tidak bergerak selama beberapa saat. Suara makin pelan.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">4. Gelap\u003c/td>\n\u003ctd align=\"left\">Layar pelan-pelan menjadi gelap sampai hitam total.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">5. Layar mati\u003c/td>\n\u003ctd align=\"left\">Muncul tulisan \u003cstrong>\"Kamu mati\"\u003c/strong> dan pilihan \u003cstrong>\"Ulangi dari checkpoint\"\u003c/strong>.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cp>\u003cstrong>Referensi:\u003c/strong> adegan mati Kratos di God of War 2, 3, dan 4 (kamera orang ketiga). Di game kita, urutannya sama tapi dilihat dari mata Mulyono.\u003c/p>\n\u003cp>\u003cvideo controls=\"\" preload=\"metadata\" src=\"/_blob/3e83c6fb0aec817913b07682563226d8\">\u003c/video>\u003c/p>\n\u003ch2>Tampilan layar\u003c/h2>\n\u003cp>Layar dibuat sebersih mungkin supaya suasana horornya terasa:\u003c/p>\n\u003cul>\n\u003cli>\u003cp>Titik bidik kecil di tengah layar.\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>Jumlah peluru dan urutan senjata.\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>Tidak ada bar nyawa dan tidak ada timer di layar.\u003c/p>\n\u003c/li>\n\u003c/ul>\n\u003ch2>Cahaya tali: jam pasir di bunker\u003c/h2>\n\u003cp>Tali Teddy menyala seperti lampu. Cahayanya juga membuat guardian dan boss lebih lemah, lebih lambat, dan lebih mudah dikalahkan. Tapi energinya terbatas:\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Sumber energi\u003c/th>\n\u003cth align=\"left\">Cahaya bertahan\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Energi Teddy sendiri\u003c/td>\n\u003ctd align=\"left\">10 menit\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Kristal dari guardian\u003c/td>\n\u003ctd align=\"left\">10 menit\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Kristal + kekuatan Teddy (saat klimaks)\u003c/td>\n\u003ctd align=\"left\">15 menit\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003cp>\u003cem>Tidak ada timer di layar. Pemain hanya bisa melihat cahaya tali yang makin redup.\u003c/em>\u003c/p>\n\u003cblockquote>\n\u003cp>\u003cstrong>Awas!\u003c/strong> Kalau cahaya tali padam saat bertarung, ruangan jadi gelap total. 3 detik kemudian, guardian (atau boss, saat melawan boss) tiba-tiba muncul di depan mata (jumpscare) dan pemain kalah.\u003c/p>\n\u003c/blockquote>\n\u003ch2>Memecahkan misteri\u003c/h2>\n\u003cul>\n\u003cli>\u003cp>\u003cstrong>Buku catatan:\u003c/strong> baca berkas kasus dan catatan yang kamu temukan. Buku langsung terbuka tanpa animasi mengambil kertas.\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>\u003cstrong>Akar gantung:\u003c/strong> serang akar yang menggantung. Pilar di dekatnya runtuh dan membuka jalan ke area atau tahap berikutnya.\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>\u003cstrong>Altar:\u003c/strong> di akhir game, cari 3 benda, taruh di altar, lalu bakar (lihat bawah).\u003c/p>\n\u003c/li>\n\u003cli>\u003cp>\u003cstrong>Petak umpet:\u003c/strong> saat melawan 10 hantu sendirian, suara tembakan memanggil semua hantu yang tersisa untuk mengeroyok Mulyono. Hantu berpatroli di area tertentu dan langsung mengejar kalau melihat Mulyono, jadi Mulyono harus bersembunyi dan menyerang diam-diam dengan golok.\u003c/p>\n\u003c/li>\n\u003c/ul>\n\u003ch2>Tiga benda untuk altar\u003c/h2>\n\u003cp>Ketiga benda ini menceritakan penindasan di Desa Navara. Saat dibakar di altar, kristal menyerap semua roh dan boss patung bangkit.\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">Benda\u003c/th>\n\u003cth align=\"left\">Artinya\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Rantai budak\u003c/td>\n\u003ctd align=\"left\">Penindasan terhadap kaum budak.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Stempel batu\u003c/td>\n\u003ctd align=\"left\">Kekuasaan kepala desa.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Cambuk kepala desa\u003c/td>\n\u003ctd align=\"left\">Kekejaman siksaan. Inilah asal suara pecutan yang didengar warga pada tahun 1900.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n\u003ch2>Safe zone\u003c/h2>\n\u003cp>Safe zone adalah lingkaran tali yang dipasang Teddy.\u003c/p>\n\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth align=\"left\">\u003c/th>\n\u003cth align=\"left\">Isi\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd align=\"left\">Lokasi\u003c/td>\n\u003ctd align=\"left\">1. Akhir scene 3, di balai kota.  2. Tempat Teddy di bunker (scene 8).\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Fitur\u003c/td>\n\u003ctd align=\"left\">Game tersimpan, nyawa pulih penuh, dan hantu tidak bisa masuk.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Hadiah utama\u003c/td>\n\u003ctd align=\"left\">Belum ditentukan. Arahnya: senjata atau alat baru yang membantu melawan guardian dan boss.\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd align=\"left\">Hadiah tambahan\u003c/td>\n\u003ctd align=\"left\">Peta gambar tangan Teddy untuk area berikutnya.\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\n"},{"id":"s17","title":"Mekanik Musuh","md":"Bagian ini menjelaskan cara setiap musuh bergerak dan menyerang. Pemain kalah setelah terkena 3 serangan.\n\n## Nyawa musuh dan kekuatan senjata\nDamage setiap senjata selalu sama, apa pun musuhnya. Senjata api tidak mendapat bonus melawan patung, jadi golok dan dodge menjadi cara utama melawan guardian dan boss.\n\n| Senjata | Damage | Hantu (nyawa 100) | Guardian (nyawa 1.320) | Boss (nyawa 2.320) |\n| :---- | :---- | :---- | :---- | :---- |\n| Golok | 33,4 | 3 kali | 40 kali | 70 kali |\n| Beretta M9 | 14,3 | 7 kali | 93 kali | 163 kali |\n| Desert Eagle | 25 | 4 kali | 53 kali | 93 kali |\n\n*Angka di kolom musuh adalah jumlah pukulan atau tembakan sampai musuh kalah.*\n\n## Hantu 1\n*Musuh di balai kota. Nyawa 100.*\n\n**Gerakan**\n\n| Gerakan | Penjelasan |\n| :---- | :---- |\n| Patroli | Berjalan pelan di area tertentu. |\n| Mengejar | Begitu melihat Mulyono, langsung mengejar sangat cepat. |\n| Muncul | Muncul tiba-tiba dengan gerakan patah-patah. |\n| Mendengar | Suara tembakan memanggil semua hantu yang tersisa (saat petak umpet). |\n\n**Serangan dasar**\n\n| Serangan | Penjelasan |\n| :---- | :---- |\n| Belum diisi | Belum diisi |\n\n**Kombo**\n\n| Kombo | Urutan serangan | Penjelasan |\n| :---- | :---- | :---- |\n| Belum diisi | Belum diisi | Belum diisi |\n\n## Hantu 2\n*Musuh di balai kota. Nyawa 100.*\n\n**Gerakan**\n\n| Gerakan | Penjelasan |\n| :---- | :---- |\n| Patroli | Berjalan pelan di area tertentu. |\n| Mengejar | Begitu melihat Mulyono, langsung mengejar sangat cepat. |\n| Muncul | Muncul tiba-tiba dengan gerakan patah-patah. |\n| Mendengar | Suara tembakan memanggil semua hantu yang tersisa (saat petak umpet). |\n\n**Serangan dasar**\n\n| Serangan | Penjelasan |\n| :---- | :---- |\n| Belum diisi | Belum diisi |\n\n**Kombo**\n\n| Kombo | Urutan serangan | Penjelasan |\n| :---- | :---- | :---- |\n| Belum diisi | Belum diisi | Belum diisi |\n\n## Guardian 3\n*Musuh di bunker. Nyawa 1.320. Lebih lemah dan lambat saat terkena cahaya tali Teddy.*\n\n**Gerakan**\n\n| Gerakan | Penjelasan |\n| :---- | :---- |\n| Patroli | Lambat dan berat, terus berpatroli. |\n| Lompat ke belakang | Melompat ke belakang pemain lalu menyerang dari sana. |\n| Terjang | Melesat ke arah pemain untuk memukul. |\n\n**Serangan dasar**\n\n| Serangan | Penjelasan |\n| :---- | :---- |\n| Pukulan biasa | Satu tebasan double kapak langsung ke pemain. |\n\n**Kombo**\n\n| Kombo | Urutan serangan | Penjelasan |\n| :---- | :---- | :---- |\n| Kombo 1 | 5 serangan beruntun | Rangkaian serangan cepat. Detail tiap serangan belum diisi. |\n\n## Boss\n*Boss patung, musuh terakhir di bunker. Nyawa 2.320. Lebih lemah dan lambat saat terkena cahaya tali Teddy.*\n\n**Gerakan**\n\n| Gerakan | Penjelasan |\n| :---- | :---- |\n| Berjalan | Lambat saat berjalan. |\n| Lompat ke belakang | Melompat ke belakang pemain lalu menyerang dari sana. |\n| Terjang | Melesat ke arah pemain untuk memukul. |\n| Lompat ke tempat acak | Saat tali padam, boss melompat ke tempat acak lalu muncul di depan pemain (jumpscare). |\n\n**Serangan dasar**\n\n| Serangan | Penjelasan |\n| :---- | :---- |\n| Pukulan biasa | Satu serangan langsung ke pemain dengan heavy kusarigama atau dynasty dadao, memakai 4 tangan penyerang. |\n\n**Kombo**\n\nBoss punya 5 variasi kombo, masing-masing sekitar 3 serangan. Sangat cepat saat kombo.\n\n| Kombo | Urutan serangan | Penjelasan |\n| :---- | :---- | :---- |\n| Kombo 1 | Belum diisi | Belum diisi |\n| Kombo 2 | Belum diisi | Belum diisi |\n| Kombo 3 | Belum diisi | Belum diisi |\n| Kombo 4 | Belum diisi | Belum diisi |\n| Kombo 5 | Belum diisi | Belum diisi |\n\n**Fase**\n\n| Fase | Kapan | Apa yang berubah |\n| :---- | :---- | :---- |\n| Fase 1 | Nyawa 100% sampai 50% | Hanya serangan biasa dan kombo. |\n| Fase 2 | Nyawa di bawah 50% | Boss mulai memakai jurus khusus: ledakan orb. |\n\n**Jurus khusus: ledakan orb**\n\n| Tahap | Durasi | Apa yang terjadi |\n| :---- | :---- | :---- |\n| 1. Mengumpulkan orb | 1 detik | Boss menahan kedua tangannya seperti sedang menekan sesuatu, lalu mengumpulkan satu bola energi (orb). |\n| 2. Tanda bahaya | 0,5 detik | Orb bersinar terang, tanda siap meledak. Inilah saat pemain harus dodge. |\n| 3. Ledakan | Seketika | Orb meledak dengan kilatan cahaya (flash). Ledakan ini tidak mengurangi nyawa. |\n\n| Hasil | Efek ke pemain |\n| :---- | :---- |\n| Gagal dodge | Layar putih penuh selama 2 detik lalu memudar, seperti kena flashbang di Counter-Strike. Selama buta, boss langsung menyusul dengan serangan lanjutan. |\n| Berhasil dodge | Hanya kilatan sangat singkat (0,2 detik), seperti flash di Valorant. |\n\n**Menjaga Teddy**\n\n* Selama melawan boss, Teddy duduk menahan tali dengan kedua tangan.\n\n* Teddy punya 3 nyawa. Nyawanya pulih pelan-pelan 5 detik setelah tidak terkena serangan, sama seperti Mulyono.\n\n* Kalau boss mengenai Teddy 3 kali, tali padam dan ruangan gelap. Boss melompat ke tempat acak, lalu 3 detik kemudian muncul tiba-tiba di depan pemain (jumpscare) dan pemain kalah.\n"},{"id":"s18","title":"Mekanik Mission","md":"## Tembak akar menggantung\n![Tembak akar menggantung](/_blob/a6864eadca8a43e0722f600b4f4468fa)\n"},{"id":"g4","div":true,"title":"Produksi"},{"id":"s13","title":"PR (Pekerjaan rumah)","md":"## Fitur baru dari daftar PR\n* **Animasi ketutup:** fitur animasi yang masih akan dijelaskan lebih lanjut.\n\n* **Easter egg:** rahasia kecil yang disembunyikan di bagian akhir game.\n\n## Keputusan yang ditunggu\n* Hadiah utama di safe zone (senjata atau alat baru untuk melawan guardian dan boss).\n\n* Engine: Unity atau Unreal.\n\n* Lama waktu bermain.\n\n* Denah balai kota dan bunker (dibuat di Blender).\n\n* Daftar suara dan musik.\n\n* Daftar aset dan pembagian tugas tim.\n\n## Gambar yang perlu dibuat\n* Konsep Mulyono, Teddy, Ilham, dan Justin.\n\n* Konsep guardian dan boss patung.\n\n* Gaya final balai kota dan bunker.\n\n> **Sudah dicoret:** Sistem amunisi yang disimpan di jari, mekanik tahan napas saat menembak, dupa, crossbow, korek api, dan lilin tidak dipakai lagi di game.\n"}],"updated":"2026-12-03","rev":29,"trash":[]}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script id="app">{
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -228,14 +238,177 @@ let saved = JSON.stringify(S);
 let skin = 'binus'; try { skin = localStorage.getItem('gdd-skin') || 'binus'; } catch (e) {}
 document.body.className = skin === 'dark' ? 'dark' : '';
 let tocOpen = {all: !matchMedia('(max-width: 600px)').matches};
-let editing = false, dirty = false, art = null, assets = null, q = '', draft = null;
+let editing = false, dirty = false, q = '', draft = null, booted = false, remoteEmpty = false;
+
+// ===== Supabase =====
+// Only the publishable (public) key belongs in browser code. Never put the secret / service_role key here:
+// protection comes from Row Level Security on gdd_content and the policies on the gdd-assets bucket.
+const SUPABASE_URL = 'https://twtinepspwqhcxgmzzjy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_omOp0z5Cw57sTESPlasmZg_w3A_hMBl';
+const BUCKET = 'gdd-assets';
+const ROW = 'main';                 // the whole GDD is stored as one row: gdd_content.section = 'main'
+const BLOB_BASE = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET + '/_blob/';
+const IMG_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
+const MAX_UPLOAD = 50 * 1024 * 1024;
+// Where the password-reset email sends you back to: this same page (GitHub Pages or localhost).
+const REDIRECT_URL = location.origin + location.pathname.replace(/index\.html$/, '');
+
+// Read auth results from the URL before supabase-js consumes them.
+const urlH = new URLSearchParams(location.hash.slice(1)), urlQ = new URLSearchParams(location.search);
+const urlP = k => urlH.get(k) || urlQ.get(k) || '';
+const AUTH_ERR = urlP('error_code') || (urlP('error_description') ? (urlP('error') || 'error') : '');
+const AUTH_ERR_DESC = urlP('error_description');
+const IS_RECOVERY = urlP('type') === 'recovery';
+function cleanUrl() { try { history.replaceState(null, document.title, location.pathname); } catch (e) {} }
+if (AUTH_ERR) cleanUrl();   // e.g. #error=access_denied&error_code=otp_expired
+
+let db = null;
+try {
+  if (window.supabase && window.supabase.createClient) db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
+  });
+} catch (e) { console.error('Supabase gagal dimuat', e); }
+
+let ownerSession = null, recoveryOpen = false;
+// Public sign-ups are disabled, so the only account that can sign in is the owner's. RLS is the real guard.
+function isOwner() { return !!(ownerSession && ownerSession.user); }
+function errText(e) { return (e && (e.message || e.error_description || e.error)) || String(e); }
+function blobUrl(u) { return typeof u === 'string' && u.startsWith('/_blob/') ? BLOB_BASE + u.slice(7) : u; }
+function mapBlob(h) { return String(h).replace(/(["'(])\/_blob\//g, '$1' + BLOB_BASE); }
+
+if (db) db.auth.onAuthStateChange((event, session) => {
+  // Keep this callback synchronous: awaiting other Supabase calls in here can deadlock supabase-js.
+  const before = ownerSession && ownerSession.user ? ownerSession.user.id : '';
+  ownerSession = session || null;
+  if (!session) editing = false;
+  if (event === 'PASSWORD_RECOVERY') setTimeout(() => openAuth('recovery'), 0);
+  const after = session && session.user ? session.user.id : '';
+  // Only re-render when the signed-in user changes, so token refreshes don't wipe the editor mid-typing.
+  if (booted && before !== after) setTimeout(() => render(), 0);
+});
+
+function authMsg(e) {
+  const t = errText(e);
+  if (/invalid login credentials/i.test(t)) return 'Login gagal: email atau password tidak cocok dengan akun di Supabase (Invalid login credentials). Kalau password belum pernah berhasil diganti lewat link reset, tekan "Lupa password?".';
+  if (/email not confirmed/i.test(t)) return 'Email akun ini belum dikonfirmasi di Supabase.';
+  if (/only request this after|rate limit|too many/i.test(t)) return 'Terlalu sering meminta. Tunggu sebentar, lalu coba lagi. (' + t + ')';
+  if (/different from the old|same password/i.test(t)) return 'Password baru harus berbeda dari password lama.';
+  if (/session missing|auth session/i.test(t)) return 'Sesi reset tidak ditemukan atau sudah habis. Minta link reset baru, lalu buka link terbaru itu.';
+  if (/failed to fetch|network/i.test(t)) return 'Tidak bisa menghubungi Supabase. Periksa koneksi internet.';
+  return t;
+}
+function authUrlErrorText() {
+  if (AUTH_ERR === 'otp_expired') return 'Link reset password sudah kedaluwarsa atau sudah pernah dibuka. Minta link baru di sini, lalu buka link di email TERBARU satu kali saja.';
+  return 'Link dari email tidak bisa dipakai: ' + (AUTH_ERR_DESC || AUTH_ERR) + '. Minta link baru di sini.';
+}
+function closeAuth() { const o = document.getElementById('auth'); if (o) o.remove(); }
+function openAuth(mode, msg) {
+  closeAuth();
+  if (mode === 'recovery') recoveryOpen = true;
+  const T = {
+    login: ['Login pemilik', 'Hanya akun pemilik yang bisa mengedit GDD.', 'Masuk'],
+    forgot: ['Reset password', 'Link reset dikirim ke email akun. Buka link di email TERBARU satu kali saja, paling lambat 1 jam setelah dikirim.', 'Kirim link reset'],
+    recovery: ['Buat password baru', 'Kamu masuk lewat link reset. Tulis password baru untuk akun pemilik.', 'Simpan password baru']
+  }[mode];
+  const off = 'autocapitalize="off" autocorrect="off" spellcheck="false"';
+  const email = `<label>Email<input name="email" type="email" autocomplete="username" ${off} required></label>`;
+  const fields = mode === 'recovery'
+    ? `<label>Password baru (minimal 8 karakter)<input name="pw" type="password" minlength="8" autocomplete="new-password" ${off} required></label><label>Ulangi password baru<input name="pw2" type="password" minlength="8" autocomplete="new-password" ${off} required></label>`
+    : email + (mode === 'login' ? `<label>Password<input name="pw" type="password" autocomplete="current-password" ${off} required></label>` : '');
+  const link = mode === 'login' ? '<button type="button" class="auth-link" data-go="forgot">Lupa password?</button>'
+    : mode === 'forgot' ? '<button type="button" class="auth-link" data-go="login">Kembali ke login</button>' : '';
+  const ov = document.createElement('div'); ov.className = 'auth-ov'; ov.id = 'auth';
+  ov.innerHTML = `<form class="auth-box" role="dialog" aria-modal="true" aria-labelledby="auth-h"><h2 id="auth-h">${T[0]}</h2><p class="auth-sub">${T[1]}</p>${fields}<p class="auth-msg" role="status"></p><div class="auth-row"><button type="submit" class="red">${T[2]}</button><button type="button" class="ghost" data-go="close">Tutup</button></div>${link}</form>`;
+  document.body.append(ov);
+  const form = ov.querySelector('form'), m = ov.querySelector('.auth-msg'), btn = form.querySelector('[type="submit"]');
+  const say = (t, ok) => { m.textContent = t || ''; m.classList.toggle('ok', !!ok); };
+  const shut = () => { if (mode === 'recovery') recoveryOpen = false; closeAuth(); };
+  if (msg) say(msg);
+  ov.addEventListener('click', ev => { const g = ev.target.closest('[data-go]'); if (!g) return; if (g.dataset.go === 'close') shut(); else openAuth(g.dataset.go); });
+  ov.addEventListener('keydown', ev => { if (ev.key === 'Escape') shut(); });
+  setTimeout(() => { const f = form.querySelector('input'); if (f) f.focus(); }, 30);
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (!db) { say('Supabase tidak termuat. Periksa koneksi internet, lalu muat ulang halaman.'); return; }
+    const el = form.elements; btn.disabled = true;
+    try {
+      if (mode === 'login') {
+        // Trim and lowercase the email (mobile keyboards add capitals and trailing spaces). Never trim a password.
+        const email = el.email.value.trim().toLowerCase(), password = el.pw.value;
+        say('Masuk…', true);
+        const { data, error } = await db.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        ownerSession = data.session; closeAuth(); render();
+      } else if (mode === 'forgot') {
+        const email = el.email.value.trim().toLowerCase();
+        if (!/^https?:$/.test(location.protocol)) throw new Error('Buka halaman ini lewat http://localhost atau GitHub Pages (bukan file://) supaya link reset bisa kembali ke halaman ini.');
+        say('Mengirim…', true);
+        const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT_URL });
+        if (error) throw error;
+        say('Email reset dikirim ke ' + email + '. Buka link di email TERBARU satu kali saja. Link itu akan membuka ' + REDIRECT_URL, true);
+      } else {
+        const pw = el.pw.value, pw2 = el.pw2.value;
+        if (pw.length < 8) throw new Error('Password minimal 8 karakter.');
+        if (pw !== pw2) throw new Error('Kedua password belum sama.');
+        say('Menyimpan…', true);
+        const { error } = await db.auth.updateUser({ password: pw });
+        if (error) throw error;
+        recoveryOpen = false; cleanUrl();
+        form.querySelectorAll('input').forEach(x => { x.value = ''; x.disabled = true; });
+        btn.hidden = true;
+        say('Password berhasil diubah. Kamu sudah masuk sebagai pemilik. Lain kali, login dengan password baru ini.', true);
+        render();
+      }
+    } catch (e) { say(authMsg(e)); }
+    finally { btn.disabled = false; }
+  });
+}
+
+function pickFiles(accept, cb) { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept; inp.multiple = true; inp.onchange = () => { if (inp.files.length) cb([...inp.files]); }; inp.click(); }
+function blobRefs() { return [...new Set((JSON.stringify(S).match(/\/_blob\/[a-f0-9]{32}/g) || []).map(x => x.slice(7)))]; }
+// Old Claude images: a file named <code>.png (code = the 32-character id after /_blob/) is uploaded to gdd-assets/_blob/<code>.
+async function migrateBlobs(files) {
+  if (!db || !isOwner()) return;
+  const want = new Set(blobRefs()); let ok = 0; const skip = [], fail = [];
+  for (let n = 0; n < files.length; n++) {
+    const f = files[n], h = f.name.replace(/\.[^.]*$/, '').toLowerCase();
+    if (!want.has(h)) { skip.push(f.name); continue; }
+    status('Mengunggah gambar lama ' + (n + 1) + '/' + files.length + '…');
+    const { error } = await db.storage.from(BUCKET).upload('_blob/' + h, f, { upsert: true, cacheControl: '3600', contentType: f.type || undefined });
+    if (error) fail.push(f.name + ': ' + error.message); else ok++;
+  }
+  let missing = '';
+  try { const { data } = await db.storage.from(BUCKET).list('_blob', { limit: 1000 }); if (data) { const have = new Set(data.map(o => o.name)); missing = ' Masih kurang ' + [...want].filter(h => !have.has(h)).length + ' dari ' + want.size + ' file lama.'; } } catch (e) {}
+  render();
+  status(ok + ' file lama diunggah.' + (skip.length ? ' ' + skip.length + ' dilewati (nama file bukan kode /_blob/ yang dipakai GDD).' : '') + (fail.length ? ' Gagal: ' + fail.join('; ') + '.' : '') + missing);
+}
+// Deletes files in gdd-assets/uploads/ that are no longer referenced anywhere in the saved GDD (Trash included).
+async function cleanupStorage() {
+  if (!db || !isOwner()) return;
+  if (dirty || remoteEmpty) { status('Simpan dulu perubahanmu, baru bersihkan file.'); return; }
+  status('Memeriksa file di Storage…');
+  const { data, error } = await db.storage.from(BUCKET).list('uploads', { limit: 1000 });
+  if (error) { status('Gagal membaca Storage: ' + error.message); return; }
+  const used = JSON.stringify(S);
+  const orphans = (data || []).filter(o => o.id && !o.name.startsWith('.') && !used.includes('uploads/' + o.name)).map(o => 'uploads/' + o.name);
+  if (!orphans.length) { status('Tidak ada file yang tidak terpakai.'); return; }
+  if (!confirm('Hapus permanen ' + orphans.length + ' file di Storage yang tidak dipakai lagi di GDD (termasuk Sampah)?')) { status('Dibatalkan.'); return; }
+  const r = await db.storage.from(BUCKET).remove(orphans);
+  status(r.error ? 'Gagal menghapus: ' + r.error.message : orphans.length + ' file dihapus dari Storage.');
+}
+function checkDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DKEY) || 'null');
+    draft = d && d.s && (d.rev || 0) === (S.rev || 0) && JSON.stringify(d.s) !== JSON.stringify(S) ? d.s : null;
+  } catch (e) { draft = null; }
+}
 const DKEY = 'gdd-pengusir-draft';
 const root = $('#root');
 
 function resolveMedia(src) {
   return String(src || '').replace(/src="media:([a-z0-9]+)"/g, (m, id) => (S.media && S.media[id]) ? 'data-media="' + id + '" src="' + S.media[id] + '"' : 'data-media="' + id + '" src=""');
 }
-function wrapT(h) { return h.replace(/<table>/g, '<div class="scroll tw"><table>').replace(/<\/table>/g, '</table></div>'); }
+function wrapT(h) { return mapBlob(h.replace(/<table>/g, '<div class="scroll tw"><table>').replace(/<\/table>/g, '</table></div>')); }
 function content(s) {
   if (s.html == null) return md(s.md);
   const h = resolveMedia(s.html);
@@ -247,7 +420,7 @@ function md(src) {
   src = resolveMedia(src);
   if (window.marked && window.DOMPurify) h = DOMPurify.sanitize(marked.parse(src, {gfm: true}));
   else h = '<p style="white-space:pre-wrap">' + esc(src) + '</p>';
-  return h.replace(/<table>/g, '<div class="scroll tw"><table>').replace(/<\/table>/g, '</table></div>');
+  return mapBlob(h.replace(/<table>/g, '<div class="scroll tw"><table>').replace(/<\/table>/g, '</table></div>'));
 }
 
 const HERO_SVG = `<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Penampang balai kota tua dan bunker di bawahnya">
@@ -309,14 +482,19 @@ function barHTML() {
     <p class="brand">${esc(S.title)}<small>${esc(S.kicker)}</small></p>
     <input id="q" type="search" placeholder="Cari di GDD" value="${esc(q)}" aria-label="Cari">
     <div class="tools">
-      <button id="edit" class="red">${editing ? 'Selesai edit' : 'Edit'}</button>
+      ${ownerSession ? `<span class="who">Masuk sebagai ${esc((ownerSession.user && ownerSession.user.email) || 'pemilik')}</span>` : ''}
+      <button id="login" class="ghost">${ownerSession ? 'Keluar akun' : 'Login pemilik'}</button>
+      ${isOwner() ? `<button id="edit" class="red">${editing ? 'Selesai edit' : 'Edit'}</button>` : ''}
       <button id="skin" class="ghost" aria-pressed="${skin === 'dark'}">${skin === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}</button>
     </div>
-    ${editing ? `<div class="editbar"><span id="st">${dirty ? 'Ada perubahan yang belum disimpan' : 'Belum ada perubahan'}</span>
-      <button id="save" class="red" ${dirty ? '' : 'disabled'}>Simpan</button>
+    ${editing ? `<div class="editbar"><span id="st">${dirty ? 'Ada perubahan yang belum disimpan' : remoteEmpty ? 'Belum ada salinan di Supabase. Tekan Simpan untuk membuat salinan pertama.' : 'Belum ada perubahan'}</span>
+      <button id="save" class="red" ${dirty || remoteEmpty ? '' : 'disabled'}>Simpan</button>
       <button id="undo" class="ghost" ${dirty ? '' : 'disabled'}>Batalkan perubahan</button>
+      ${draft ? '<button id="restore" class="ghost">Pulihkan draf yang belum disimpan</button>' : ''}
       <button id="add2" class="ghost">+ Tambah tab menu</button>
       <button id="addlb" class="ghost">+ Tambah kategori</button>
+      <button id="migrate" class="ghost" title="Pilih file gambar lama yang namanya sama dengan kodenya di /_blob/">Unggah gambar lama (/_blob)</button>
+      <button id="cleanup" class="ghost" title="Hapus file di Storage yang tidak dipakai lagi di GDD maupun di Sampah">Bersihkan file tak terpakai</button>
     </div>` : ''}
     ${menusHTML()}
   </div></aside>`;
@@ -376,7 +554,7 @@ function secHTML(s, i) {
       </div>
       <div class="tb" role="toolbar" aria-label="Media">
         <span class="tbl">Media:</span>
-        ${assets ? `<button type="button" class="tbb" data-m="img">+ Gambar</button><button type="button" class="tbb" data-m="vid">+ Video</button>` : ''}<button type="button" class="tbb" data-m="swap" title="Pilih gambar dulu, lalu klik ini (atau klik dua kali gambarnya)">🔄 Ganti foto</button>
+        <button type="button" class="tbb" data-m="img">+ Gambar</button><button type="button" class="tbb" data-m="vid">+ Video</button><button type="button" class="tbb" data-m="swap" title="Pilih gambar dulu, lalu klik ini (atau klik dua kali gambarnya)">🔄 Ganti foto</button>
         <button type="button" class="tbb" data-m="aud">+ Audio</button>
         <span class="tbl">Ukuran media terpilih:</span>
         <input type="number" class="pct" min="5" max="100" step="5" placeholder="–" aria-label="Lebar dalam persen"><span class="tbl">%</span>
@@ -401,10 +579,10 @@ function trashHTML() {
   const rows = T.map((t, k) => {
     const what = t.kind === 'media' ? 'Media dari tab "' + esc(t.fromTab || '-') + '"' : 'Tab' + (t.from ? ' dari kategori "' + esc(t.from) + '"' : '');
     const title = t.kind === 'media' ? 'Gambar / video / audio' : esc(t.title);
-    const body = t.kind === 'media' ? (window.DOMPurify ? DOMPurify.sanitize(resolveMedia(t.html)) : '') : content(t);
-    return `<details class="tr-item"><summary><b>${title}</b><span class="tr-meta">${what} · dihapus ${esc(t.deletedAt || '-')}</span><button class="ghost tr-back" data-act="restore" data-k="${k}">Pulihkan</button></summary><div class="prev">${body}</div></details>`;
+    const body = t.kind === 'media' ? (window.DOMPurify ? mapBlob(DOMPurify.sanitize(resolveMedia(t.html))) : '') : content(t);
+    return `<details class="tr-item"><summary><b>${title}</b><span class="tr-meta">${what} · dihapus ${esc(t.deletedAt || '-')}</span>${isOwner() ? `<button class="ghost tr-back" data-act="restore" data-k="${k}">Pulihkan</button>` : ''}</summary><div class="prev">${body}</div></details>`;
   }).join('');
-  return `<main class="trash"><h1 class="tr-h">Sampah</h1><p class="tr-note">Semua tab dan media yang dihapus disimpan di sini dan tidak bisa dihapus dari Sampah. Klik judulnya untuk melihat isinya.${editing ? ' Tekan Pulihkan untuk mengembalikannya ke tempat asal, lalu Simpan.' : ' Tekan Pulihkan untuk mengembalikannya ke tempat asal, lalu Simpan.'}</p>${rows || '<p class="tr-note">Sampah masih kosong.</p>'}</main>`;
+  return `<main class="trash"><h1 class="tr-h">Sampah</h1><p class="tr-note">Semua tab dan media yang dihapus disimpan di sini dan tidak bisa dihapus dari Sampah. Klik judulnya untuk melihat isinya.${isOwner() ? ' Tekan Pulihkan untuk mengembalikannya ke tempat asal, lalu Simpan.' : ''}</p>${rows || '<p class="tr-note">Sampah masih kosong.</p>'}</main>`;
 }
 function curIdx() { const h = location.hash.slice(1).split('-')[0]; return S.sections.findIndex(s => !s.div && s.id === h); }
 function num(i) { let n = 0; for (let k = 0; k <= i; k++) if (!S.sections[k].div) n++; return n; }
@@ -414,7 +592,7 @@ const openSet = new Set();
 function nav(id) { if (location.hash === '#' + id) render(true); else location.hash = id; }
 function gist(m) { const g = (m.match(/^>\s*\*\*[^*]+\*\*\s*(.+)$/m) || [])[1] || (m.split('\n').find(l => /^[A-Za-z0-9]/.test(l.trim())) || ''); return g.replace(/[*_`#>|]/g, '').trim(); }
 function coverHTML() {
-  const art = S.cover ? `<img src="${esc(S.cover)}" alt="Gambar sampul">` : HERO_SVG;
+  const art = S.cover ? `<img src="${esc(blobUrl(S.cover))}" alt="Gambar sampul">` : HERO_SVG;
   const ctl = editing ? `<div class="cov-ed"><button id="cov-up" class="red">${S.cover ? 'Ganti gambar sampul' : 'Pakai gambar sendiri'}</button>${S.cover ? '<button id="cov-def" class="ghost">Kembali ke gambar bawaan</button><button id="cov-del" class="ghost">Hapus gambar sampul</button>' : ''}</div>` : '';
   return heroHTML() + (S.cover === 'none' ? '' : `<figure class="pic${S.cover ? ' own' : ''}">${S.cover === 'none' ? '' : art}</figure>`) + ctl;
 }
@@ -511,40 +689,23 @@ function status(m) { const st = $('#st'); if (st) st.textContent = m; }
 function touch() {
   dirty = JSON.stringify(S) !== saved;
   status(dirty ? 'Ada perubahan yang belum disimpan' : 'Belum ada perubahan');
-  const sv = $('#save'), un = $('#undo'); if (sv) sv.disabled = !dirty; if (un) un.disabled = !dirty;
+  const sv = $('#save'), un = $('#undo'); if (sv) sv.disabled = !(dirty || remoteEmpty); if (un) un.disabled = !dirty;
   try { if (dirty) localStorage.setItem(DKEY, JSON.stringify({rev: S.rev || 0, s: S})); } catch (e) {}
 }
-function buildDoc(st) {
-  const css = $('#css').textContent, app = $('#app').textContent;
-  const data = JSON.stringify(st).replace(/</g, '\\u003c');
-  return '<!DOCTYPE html>\n<html lang="id">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>GDD Pengusir Setan</title>\n' +
-    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-    '<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">\n' +
-    '<style id="css">' + css + '</style>\n</head>\n<body>\n<div id="root"></div>\n' +
-    '<script type="application/json" id="state">' + data + '<\/script>\n' +
-    '<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"><\/script>\n' +
-    '<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"><\/script>\n' +
-    '<script id="app">' + app + '<\/script>\n</body>\n</html>\n';
-}
 async function save() {
-  if (!dirty) return;
-  if (!art) { status('Penyimpanan tidak tersedia di tampilan ini. Buka halaman ini di claude.ai sebagai pemilik.'); return; }
+  if (!dirty && !remoteEmpty) return;
+  if (!db || !isOwner()) { status('Login sebagai pemilik terlebih dahulu.'); return; }
   if (S.media) { const all = S.sections.map(x => (x.md || '') + (x.html || '')).join('\n'); for (const k of Object.keys(S.media)) if (!all.includes('media:' + k)) delete S.media[k]; }
-  const prev = JSON.stringify(S);
-  S.rev = (S.rev || 0) + 1; S.updated = new Date().toISOString().slice(0, 10);
-  status('Menyimpan…'); const sv = $('#save'); if (sv) sv.disabled = true;
+  const prev = JSON.stringify(S); S.rev = (S.rev || 0) + 1; S.updated = new Date().toISOString().slice(0, 10);
+  status('Menyimpan ke Supabase…'); const sv = $('#save'); if (sv) sv.disabled = true;
   try {
-    await art.publish(buildDoc(S));
+    const { error } = await db.from('gdd_content').upsert({section:ROW, content:S, updated_at:new Date().toISOString(), updated_by:ownerSession.user.id}, {onConflict:'section'});
+    if (error) throw error;
     try { localStorage.removeItem(DKEY); } catch (e) {}
-    saved = JSON.stringify(S); dirty = false; status('Tersimpan. Memuat versi baru…');
-  } catch (e) {
-    S = JSON.parse(prev); if (sv) sv.disabled = false;
-    const m = String((e && (e.code || e.message)) || e);
-    if (/not_granted|not_writer/.test(m)) status('Kamu hanya punya akses lihat, jadi perubahan tidak bisa disimpan.');
-    else if (/conflict/.test(m)) status('Ada versi yang lebih baru. Halaman akan dimuat ulang ke versi itu.');
-    else status('Gagal menyimpan: ' + m);
-  }
+    saved = JSON.stringify(S); dirty = false; remoteEmpty = false; draft = null; status('Tersimpan di Supabase.'); if (sv) sv.disabled = true;
+  } catch (e) { S = JSON.parse(prev); if (sv) sv.disabled = false; status('Gagal menyimpan: ' + errText(e) + (/row-level security|permission denied|42501/i.test(errText(e)) ? ' (ditolak oleh RLS: periksa policy tabel gdd_content)' : '')); }
 }
+
 let tm = null;
 root.addEventListener('input', e => {
   const t = e.target;
@@ -576,6 +737,7 @@ function capture(i) {
   c.querySelectorAll('h2[id]').forEach(x => x.removeAttribute('id'));
   let html = window.DOMPurify ? DOMPurify.sanitize(c.innerHTML) : c.innerHTML;
   html = html.replace(/data-media="([a-z0-9]+)"/g, 'data-media="$1" src="media:$1"');
+  html = html.split(BLOB_BASE).join('/_blob/');
   const s = S.sections[i]; s.html = html; delete s.md;
   touch();
 }
@@ -616,20 +778,21 @@ function tableOp(i, op) {
   else if (op === 'deltab') { const w = tbl.closest('.tw'); (w || tbl).remove(); }
   scheduleCapture(i);
 }
-async function uploadImg(f) {
-  if (assets) { const r = await assets.upload(f); return {url: r.url}; }
-  const url = await new Promise((ok, no) => { const rd = new FileReader(); rd.onload = () => ok(rd.result); rd.onerror = no; rd.readAsDataURL(f); });
-  const im = await new Promise((ok, no) => { const x = new Image(); x.onload = () => ok(x); x.onerror = no; x.src = url; });
-  const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
-  c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-  const png = /png|gif|webp/.test(f.type), out = png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .85);
-  const data = out.length < url.length ? out : url;
-  S.media = S.media || {}; const id = 'i' + Date.now().toString(36); S.media[id] = data; return {url: data, media: id};
+async function uploadFile(f, kind) {
+  if (!db || !isOwner()) throw new Error('Login sebagai pemilik terlebih dahulu.');
+  if (f.size > MAX_UPLOAD) throw new Error('Ukuran file lebih dari 50 MB.');
+  if (kind === 'img' && f.type && !IMG_TYPES.includes(f.type)) throw new Error('Format gambar harus JPEG, PNG, WebP, GIF, atau SVG.');
+  const m = f.name.match(/\.([a-z0-9]{1,8})$/i), ext = m ? m[1].toLowerCase() : (kind === 'vid' ? 'mp4' : 'jpg');
+  const path = 'uploads/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+  const { error } = await db.storage.from(BUCKET).upload(path, f, { upsert: false, cacheControl: '31536000', contentType: f.type || undefined });
+  if (error) throw error;
+  return { url: db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl };
 }
+function uploadImg(f) { return uploadFile(f, 'img'); }
 function setImg(el, r) { el.src = r.url; if (r.media) el.setAttribute('data-media', r.media); else el.removeAttribute('data-media'); }
 function swapImg(target) {
   const b = target.closest('.wys'); if (!b) return; const i = +b.dataset.b;
-  pickFile('image/*', async f => { status('Mengganti foto…'); try { setImg(target, await uploadImg(f)); capture(i); placeRsz(); status('Foto diganti. Jangan lupa tekan Simpan.'); } catch (e) { status('Gagal mengganti foto.'); } });
+  pickFile('image/*', async f => { status('Mengganti foto…'); try { setImg(target, await uploadImg(f)); capture(i); placeRsz(); status('Foto diganti. Jangan lupa tekan Simpan.'); } catch (e) { status('Gagal mengganti foto: ' + errText(e)); } });
 }
 function pickFile(accept, cb) { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept; inp.onchange = () => { if (inp.files[0]) cb(inp.files[0]); }; inp.click(); }
 const escA = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -639,13 +802,12 @@ function fillPh(ph) {
   if (op === 'img') return pickFile('image/*', async f => {
     status('Mengunggah gambar…');
     try { const r = await uploadImg(f); put(`<img class="sz-l" alt="${escA(f.name.replace(/\.[^.]+$/, ''))}"${r.media ? ` data-media="${r.media}"` : ''} src="${escA(r.url)}">`); status('Gambar ditambahkan.'); }
-    catch (e) { status('Gagal mengunggah gambar.'); }
+    catch (e) { status('Gagal mengunggah gambar: ' + errText(e)); }
   });
   if (op === 'vid') return pickFile('video/mp4,video/webm', async f => {
-    if (f.size > 20 * 1024 * 1024) { status('Video terlalu besar. Maksimal 20 MB.'); return; }
     status('Mengunggah video…');
-    try { const r = await assets.upload(f); put(`<video controls preload="metadata" class="sz-l" src="${escA(r.url)}"></video>`); status('Video ditambahkan.'); }
-    catch (e) { status('Gagal mengunggah video. Pakai file MP4 atau WebM.'); }
+    try { const r = await uploadFile(f, 'vid'); put(`<video controls preload="metadata" class="sz-l" src="${escA(r.url)}"></video>`); status('Video ditambahkan.'); }
+    catch (e) { const t = errText(e); status('Gagal mengunggah video: ' + t + (/mime/i.test(t) ? ' (tambahkan video/mp4 dan video/webm ke Allowed MIME types bucket gdd-assets)' : '')); }
   });
   if (op === 'aud') return pickFile('audio/*', f => {
     if (f.size > 4 * 1024 * 1024) { status('Audio terlalu besar. Maksimal 4 MB per file.'); return; }
@@ -657,7 +819,7 @@ function fillPh(ph) {
 }
 function mediaOp(i, op, btn) {
   const PH = {img: 'gambar', vid: 'video', aud: 'audio'};
-  if (PH[op]) { if (op === 'vid' && !assets) return; insertHTMLAt(i, `<div class="mph" data-ph="${op}" data-lbl="${PH[op]}" contenteditable="false"></div><p><br></p>`); status('Kotak ' + PH[op] + ' ditambahkan. Klik kotaknya untuk memilih file.'); return; }
+  if (PH[op]) { insertHTMLAt(i, `<div class="mph" data-ph="${op}" data-lbl="${PH[op]}" contenteditable="false"></div><p><br></p>`); status('Kotak ' + PH[op] + ' ditambahkan. Klik kotaknya untuk memilih file.'); return; }
   if (!selMedia || !edBody(i) || !edBody(i).contains(selMedia)) { status('Klik dulu gambar, video, atau audio yang ingin diubah.'); return; }
   if (op.startsWith('sz-')) { selMedia.classList.remove('sz-s', 'sz-m', 'sz-l'); selMedia.classList.add(op); if (selMedia.alt) selMedia.alt = selMedia.alt.replace(/^(Kecil|Sedang|Besar):\s*/, ''); }
   else if (op === 'del') { if (!selMedia.classList.contains('mph')) { const c = selMedia.cloneNode(true); c.classList.remove('sel'); if (c.dataset.media) c.setAttribute('src', 'media:' + c.dataset.media); toTrash({kind: 'media', html: c.outerHTML, fromTab: S.sections[i].title, sid: S.sections[i].id}); } const p = selMedia.parentElement; selMedia.remove(); if (p && p.tagName === 'P' && !p.textContent.trim() && !p.querySelector('img,video,audio')) p.remove(); selMedia = null; }
@@ -828,24 +990,6 @@ root.addEventListener('click', async e => {
   if (ph) { fillPh(ph); return; }
   const zi = !editing && e.target.closest('.body img');
   if (zi) { openLb(zi); return; }
-  const im = false;
-  if (im) {
-    const i = +im.closest('.body').dataset.b, src = im.getAttribute('src');
-    const same = [...im.closest('.body').querySelectorAll('img')].filter(x => x.getAttribute('src') === src);
-    const k = same.indexOf(im), inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
-    inp.onchange = async () => {
-      const f = inp.files[0]; if (!f) return; status('Mengunggah gambar…');
-      try {
-        const r = await assets.upload(f), m = S.sections[i].md, key = '(' + src + ')';
-        let p = -1; for (let n = 0; n <= k; n++) { p = m.indexOf(key, p + 1); if (p < 0) break; }
-        if (p < 0) { status('Gambar tidak ditemukan di teks.'); return; }
-        S.sections[i].md = m.slice(0, p) + '(' + r.url + ')' + m.slice(p + key.length);
-        const ta = document.querySelector(`.m-in[data-i="${i}"]`); if (ta) ta.value = S.sections[i].md;
-        const b = document.querySelector(`.body[data-b="${i}"]`); b.innerHTML = md(S.sections[i].md); fixBody(b); touch();
-      } catch (err) { status('Gagal mengunggah gambar.'); }
-    };
-    inp.click(); return;
-  }
   const b = e.target.closest('button'); if (!b) return;
   if (b.classList.contains('tbb')) {
     const i0 = +b.closest('.tbar').dataset.i;
@@ -853,15 +997,25 @@ root.addEventListener('click', async e => {
     return;
   }
   const i = +b.dataset.i, A = S.sections;
-  if (b.id === 'edit') { editing = !editing; render(); return; }
+  if (b.id === 'login') {
+    if (ownerSession) {
+      if (dirty && !confirm('Ada perubahan yang belum disimpan. Tetap keluar? (Drafnya tetap tersimpan di browser ini.)')) return;
+      if (db) await db.auth.signOut();
+      ownerSession = null; editing = false; render(); return;
+    }
+    openAuth('login'); return;
+  }
+  if (b.id === 'edit') { if (!isOwner()) { openAuth('login'); return; } editing = !editing; if (editing) checkDraft(); render(); return; }
+  if (b.id === 'migrate') { if (isOwner()) pickFiles('image/*,video/mp4,video/webm', migrateBlobs); return; }
+  if (b.id === 'cleanup') { if (isOwner()) cleanupStorage(); return; }
   if (b.id === 'save') return save();
   if (b.id === 'undo') { S = JSON.parse(saved); render(); touch(); return; }
   if (b.id === 'restore' && draft) { S = draft; draft = null; render(); touch(); return; }
   if (b.id === 'add' || b.id === 'add2') { const id = 's' + Date.now().toString(36); const at = cur >= 0 ? cur + 1 : A.length; A.splice(at, 0, {id, title: 'Tab baru', html: '<p>Tulis isi tab ini di sini.</p>'}); touch(); nav(id); focusTitle(); return; }
-  if (b.id === 'cov-up' && assets) {
+  if (b.id === 'cov-up') {
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
     inp.onchange = async () => { const f = inp.files[0]; if (!f) return; b.textContent = 'Mengunggah…';
-      try { const r = await assets.upload(f); S.cover = r.url; touch(); render(); } catch (err) { b.textContent = 'Gagal unggah'; } };
+      try { const r = await uploadImg(f); S.cover = r.url; touch(); render(); } catch (err) { b.textContent = 'Gagal unggah'; alert('Gagal mengunggah gambar sampul: ' + errText(err)); } };
     inp.click(); return;
   }
   if (b.id === 'cov-def') { delete S.cover; touch(); render(); return; }
@@ -869,7 +1023,7 @@ root.addEventListener('click', async e => {
   if (b.id === 'skin') { skin = skin === 'dark' ? 'binus' : 'dark'; try { localStorage.setItem('gdd-skin', skin); } catch (err) {} document.body.className = skin === 'dark' ? 'dark' : ''; render(); return; }
   const act = b.dataset.act;
   if (act === 'restore') {
-    editing = true; const k = +b.dataset.k, t = S.trash[k]; if (!t) return;
+    e.preventDefault(); if (!isOwner()) return; editing = true; const k = +b.dataset.k, t = S.trash[k]; if (!t) return;
     if (t.kind === 'media') {
       const s = A.find(x => x.id === t.sid) || A.find(x => !x.div && x.title === t.fromTab);
       if (!s) { b.textContent = 'Tab asal sudah tidak ada'; return; }
@@ -913,17 +1067,6 @@ root.addEventListener('click', async e => {
   else if (act === 'del') {
     if (b.dataset.sure) { const wasCur = i === cur; toTrash(Object.assign({}, A[i], {from: catOf(i), after: i > 0 ? A[i - 1].id : ''})); A.splice(i, 1); touch(); if (wasCur) nav('beranda'); else render(); }
     else { const t0 = b.textContent; b.dataset.sure = '1'; b.classList.add('sure'); b.textContent = 'Hapus?'; b.title = 'Klik lagi untuk menghapus tab ini'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.classList.remove('sure'); b.textContent = t0; } }, 3000); }
-  } else if (act === 'img' && assets) {
-    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
-    inp.onchange = async () => {
-      const f = inp.files[0]; if (!f) return; b.textContent = 'Mengunggah…';
-      try {
-        const r = await assets.upload(f);
-        insertBlock(taOf(i), '![Besar: ' + f.name.replace(/\.[^.]+$/, '').replace(/[\[\]]/g, '') + '](' + r.url + ')');
-        b.textContent = '+ Gambar';
-      } catch (err) { b.textContent = 'Gagal unggah'; setTimeout(() => b.textContent = '+ Gambar', 2000); }
-    };
-    inp.click();
   }
 });
 root.addEventListener('dblclick', e => {
@@ -935,12 +1078,28 @@ root.addEventListener('dblclick', e => {
 root.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('toc')) tocOpen[e.target.dataset.m] = e.target.open; }, true);
 root.addEventListener('click', e => { if (e.target.closest('.links a') && matchMedia('(max-width: 600px)').matches) { document.querySelectorAll('.toc').forEach(d => { d.open = false; tocOpen[d.dataset.m] = false; }); } });
 document.addEventListener('keydown', e => { if (editing && (e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } });
-try { const d = JSON.parse(localStorage.getItem(DKEY) || 'null'); if (d && d.rev === (S.rev || 0) && JSON.stringify(d.s) !== saved) draft = d.s; } catch (e) {}
+checkDraft();
 render();
-if (window.claude && claude.use) {
-  claude.use('artifact').then(a => { art = a; }).catch(() => {});
-  claude.use('assets').then(a => { assets = a; if (a && editing) render(); }).catch(() => {});
-}
+booted = true;
+if (AUTH_ERR) openAuth('forgot', authUrlErrorText());
+(async () => {
+  if (!db) { console.warn('Supabase tidak termuat; menampilkan salinan bawaan di file ini.'); return; }
+  try {
+    const { data: { session } } = await db.auth.getSession();   // restores a saved login
+    ownerSession = session || null;
+    const { data, error } = await db.from('gdd_content').select('content').eq('section', ROW).maybeSingle();
+    if (error) throw error;
+    if (data && data.content && Array.isArray(data.content.sections)) {
+      if (!dirty) { S = data.content; saved = JSON.stringify(S); }
+      remoteEmpty = false;
+    } else {
+      remoteEmpty = true;   // no row yet: the copy built into this file is shown, and Save creates the first row
+      console.info('Belum ada data di Supabase. Login, buka Edit, lalu tekan Simpan.');
+    }
+    checkDraft(); render();
+    if (IS_RECOVERY && ownerSession && !recoveryOpen) openAuth('recovery');
+  } catch (e) { console.error('Gagal memuat dari Supabase', e); status('Koneksi Supabase gagal: ' + errText(e)); }
+})();
 }
 </script>
 </body>
