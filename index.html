@@ -222,6 +222,35 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 .auth-msg{margin:0;min-height:1.2em;font-size:14px;color:var(--red2)}.auth-msg.ok{color:var(--ink)}
 .auth-row{display:flex;gap:8px}.auth-row button{flex:1}
 .auth-link{align-self:flex-start;min-height:0;padding:4px 0;border:0;background:none;color:var(--blue);text-decoration:underline;font-weight:400}
+/* warna teks */
+.tbb.sw2{width:28px;min-height:28px;height:28px;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+.tbb.sw2:hover{border-color:var(--ink)}
+.tpick{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 8px;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.tpick input{width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.body [style*="color"] strong,.body font[color] strong,.body [style*="color"] em,.body font[color] em{color:inherit}
+/* video dari link (YouTube, Google Drive, Vimeo) */
+.body .emb{display:block;margin:12px 0;max-width:100%}
+.body .emb iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:6px;background:#000}
+.wys .emb{position:relative;cursor:grab}
+.wys .emb iframe{pointer-events:none}
+.wys .emb::after{content:"▶ Video dari link · diputar di mode baca";position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:4px;background:#000b;color:#fff;font-size:12px}
+/* geser media dengan grid */
+.wys img,.wys .emb{cursor:grab}
+.wys .moving{opacity:.8;outline:3px solid var(--btn)!important;outline-offset:2px}
+body.mving,body.mving *{cursor:grabbing!important;user-select:none!important}
+#mvh{position:fixed;z-index:49;transform:translateX(-100%);min-height:34px;padding:0 12px;font:700 13px "Source Sans 3",system-ui,sans-serif;background:var(--btn);color:#fff;border:2px solid #fff;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:grab}
+.mgrid{position:fixed;inset:0;pointer-events:none;z-index:48}
+.mgrid i{position:absolute;width:0;border-left:1px dashed rgba(43,134,217,.5)}
+.mgrid i.m{border-left:2px solid rgba(247,148,29,.85)}
+.mgrid u{position:absolute;height:0;border-top:1px dashed rgba(43,134,217,.35)}
+.mgrid b{position:absolute;height:4px;margin-top:-2px;background:var(--btn);border-radius:2px;box-shadow:0 0 0 2px #fff}
+.mgrid span{position:absolute;padding:2px 8px;border-radius:4px;background:#000c;color:#fff;font:600 12px "Source Sans 3",system-ui,sans-serif;white-space:nowrap}
+/* pesan singkat */
+.toast{position:fixed;left:50%;bottom:20px;z-index:120;transform:translateX(-50%);max-width:min(640px,calc(100vw - 32px));padding:10px 16px;border-radius:8px;background:#1f2429;color:#fff;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.toast.err{background:#b3261e}
+.mini.sure{width:auto;padding:0 8px;opacity:1;background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}
+.prev h3{margin:16px 0 6px}
 </style>
 </head>
 <body>
@@ -364,38 +393,33 @@ function openAuth(mode, msg) {
   });
 }
 
-function pickFiles(accept, cb) { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept; inp.multiple = true; inp.onchange = () => { if (inp.files.length) cb([...inp.files]); }; inp.click(); }
-function blobRefs() { return [...new Set((JSON.stringify(S).match(/\/_blob\/[a-f0-9]{32}/g) || []).map(x => x.slice(7)))]; }
-// Old Claude images: a file named <code>.png (code = the 32-character id after /_blob/) is uploaded to gdd-assets/_blob/<code>.
-async function migrateBlobs(files) {
-  if (!db || !isOwner()) return;
-  const want = new Set(blobRefs()); let ok = 0; const skip = [], fail = [];
-  for (let n = 0; n < files.length; n++) {
-    const f = files[n], h = f.name.replace(/\.[^.]*$/, '').toLowerCase();
-    if (!want.has(h)) { skip.push(f.name); continue; }
-    status('Mengunggah gambar lama ' + (n + 1) + '/' + files.length + '…');
-    const { error } = await db.storage.from(BUCKET).upload('_blob/' + h, f, { upsert: true, cacheControl: '3600', contentType: f.type || undefined });
-    if (error) fail.push(f.name + ': ' + error.message); else ok++;
-  }
-  let missing = '';
-  try { const { data } = await db.storage.from(BUCKET).list('_blob', { limit: 1000 }); if (data) { const have = new Set(data.map(o => o.name)); missing = ' Masih kurang ' + [...want].filter(h => !have.has(h)).length + ' dari ' + want.size + ' file lama.'; } } catch (e) {}
-  render();
-  status(ok + ' file lama diunggah.' + (skip.length ? ' ' + skip.length + ' dilewati (nama file bukan kode /_blob/ yang dipakai GDD).' : '') + (fail.length ? ' Gagal: ' + fail.join('; ') + '.' : '') + missing);
+// ===== Sanitizer: also keeps video embeds, but only from YouTube, Vimeo and Google Drive =====
+const EMBED_OK = /^https:\/\/(www\.youtube(-nocookie)?\.com\/embed\/|player\.vimeo\.com\/video\/|drive\.google\.com\/file\/d\/)/;
+const PURIFY = { ADD_TAGS: ['iframe'], ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'referrerpolicy', 'loading', 'playsinline'] };
+if (window.DOMPurify) DOMPurify.addHook('uponSanitizeElement', (node, data) => {
+  if (data.tagName === 'iframe' && !EMBED_OK.test(node.getAttribute('src') || '')) return node.parentNode && node.parentNode.removeChild(node);
+});
+function clean(h) { return window.DOMPurify ? DOMPurify.sanitize(h, PURIFY) : h; }
+
+// ===== Files in Storage =====
+// Files uploaded in this session. On Save, every file that the GDD no longer uses (Trash included) is deleted permanently.
+const sessionUploads = new Set();
+function storagePaths(str) {
+  const out = new Set(); let m;
+  const up = /\/gdd-assets\/(uploads\/[^"'\s)\\?#<>]+)/g; while ((m = up.exec(str))) out.add(m[1]);
+  const old = /\/_blob\/([a-f0-9]{32})/g; while ((m = old.exec(str))) out.add('_blob/' + m[1]);
+  return out;
 }
-// Deletes files in gdd-assets/uploads/ that are no longer referenced anywhere in the saved GDD (Trash included).
-async function cleanupStorage() {
-  if (!db || !isOwner()) return;
-  if (dirty || remoteEmpty) { status('Simpan dulu perubahanmu, baru bersihkan file.'); return; }
-  status('Memeriksa file di Storage…');
-  const { data, error } = await db.storage.from(BUCKET).list('uploads', { limit: 1000 });
-  if (error) { status('Gagal membaca Storage: ' + error.message); return; }
-  const used = JSON.stringify(S);
-  const orphans = (data || []).filter(o => o.id && !o.name.startsWith('.') && !used.includes('uploads/' + o.name)).map(o => 'uploads/' + o.name);
-  if (!orphans.length) { status('Tidak ada file yang tidak terpakai.'); return; }
-  if (!confirm('Hapus permanen ' + orphans.length + ' file di Storage yang tidak dipakai lagi di GDD (termasuk Sampah)?')) { status('Dibatalkan.'); return; }
-  const r = await db.storage.from(BUCKET).remove(orphans);
-  status(r.error ? 'Gagal menghapus: ' + r.error.message : orphans.length + ' file dihapus dari Storage.');
+
+// ===== Short message at the bottom of the screen =====
+let toastT = null;
+function toast(m, err) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+  t.textContent = m; t.classList.toggle('err', !!err); t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), err ? 7000 : 3500);
 }
+function say(m, err) { status(m); toast(m, err); }
 function checkDraft() {
   try {
     const d = JSON.parse(localStorage.getItem(DKEY) || 'null');
@@ -403,6 +427,7 @@ function checkDraft() {
   } catch (e) { draft = null; }
 }
 const DKEY = 'gdd-pengusir-draft';
+const TEXT_COLORS = [['#d93025', 'Merah'], ['#f7941d', 'Oranye'], ['#e0a100', 'Kuning'], ['#2e9e44', 'Hijau'], ['#2b86d9', 'Biru'], ['#8e44ad', 'Ungu'], ['#8a929a', 'Abu-abu']];
 const root = $('#root');
 
 function resolveMedia(src) {
@@ -412,13 +437,13 @@ function wrapT(h) { return mapBlob(h.replace(/<table>/g, '<div class="scroll tw"
 function content(s) {
   if (s.html == null) return md(s.md);
   const h = resolveMedia(s.html);
-  return wrapT((window.DOMPurify ? DOMPurify.sanitize(h) : h).replace(/<div class="mph"/g, '<div class="mph" contenteditable="false"'));
+  return wrapT(clean(h).replace(/<div class="mph"/g, '<div class="mph" contenteditable="false"'));
 }
 function plain(s) { return s.html != null ? s.html.replace(/<[^>]+>/g, ' ') : (s.md || ''); }
 function md(src) {
   let h;
   src = resolveMedia(src);
-  if (window.marked && window.DOMPurify) h = DOMPurify.sanitize(marked.parse(src, {gfm: true}));
+  if (window.marked && window.DOMPurify) h = clean(marked.parse(src, {gfm: true}));
   else h = '<p style="white-space:pre-wrap">' + esc(src) + '</p>';
   return mapBlob(h.replace(/<table>/g, '<div class="scroll tw"><table>').replace(/<\/table>/g, '</table></div>'));
 }
@@ -493,8 +518,6 @@ function barHTML() {
       ${draft ? '<button id="restore" class="ghost">Pulihkan draf yang belum disimpan</button>' : ''}
       <button id="add2" class="ghost">+ Tambah tab menu</button>
       <button id="addlb" class="ghost">+ Tambah kategori</button>
-      <button id="migrate" class="ghost" title="Pilih file gambar lama yang namanya sama dengan kodenya di /_blob/">Unggah gambar lama (/_blob)</button>
-      <button id="cleanup" class="ghost" title="Hapus file di Storage yang tidak dipakai lagi di GDD maupun di Sampah">Bersihkan file tak terpakai</button>
     </div>` : ''}
     ${menusHTML()}
   </div></aside>`;
@@ -522,7 +545,7 @@ function focusTitle() { setTimeout(() => { const f = document.querySelector('.t-
 function lblHTML(s, i) {
   if (!editing) return `<p class="lbl" data-g="${i}">${esc(s.title)}</p>`;
   return `<div class="lbl ed-l" data-g="${i}"><input class="lb-in" data-i="${i}" value="${esc(s.title)}" aria-label="Nama kelompok">
-    <button class="mini" data-act="up" data-i="${i}" ${i ? '' : 'disabled'} aria-label="Naikkan">▲</button><button class="mini" data-act="down" data-i="${i}" ${i < S.sections.length - 1 ? '' : 'disabled'} aria-label="Turunkan">▼</button><button class="mini" data-act="dellb" data-i="${i}" aria-label="Hapus kelompok">✕</button><button class="mini plus" data-act="addtab" data-i="${i}" title="Tambah tab di kategori ini" aria-label="Tambah tab di kategori ini">+</button></div>`;
+    <button class="mini" data-act="up" data-i="${i}" ${i ? '' : 'disabled'} aria-label="Naikkan">▲</button><button class="mini" data-act="down" data-i="${i}" ${i < S.sections.length - 1 ? '' : 'disabled'} aria-label="Turunkan">▼</button><button class="mini" data-act="dellb" data-i="${i}" title="Hapus kategori ini beserta tabnya (masuk Sampah)" aria-label="Hapus kategori ${esc(s.title)}">✕</button><button class="mini plus" data-act="addtab" data-i="${i}" title="Tambah tab di kategori ini" aria-label="Tambah tab di kategori ini">+</button></div>`;
 }
 function secHTML(s, i) {
   const ed = editing ? `<input class="t-in" data-i="${i}" value="${esc(s.title)}" aria-label="Judul bagian"><div class="ed">
@@ -543,6 +566,16 @@ function secHTML(s, i) {
         <button type="button" class="tbb" data-c="undo" title="Urungkan (Ctrl+Z)">↶</button>
         <button type="button" class="tbb" data-c="redo" title="Ulangi (Ctrl+Y)">↷</button>
       </div>
+      <div class="tb" role="toolbar" aria-label="Warna dan jarak">
+        <span class="tbl">Warna teks:</span>
+        ${TEXT_COLORS.map(c => `<button type="button" class="tbb sw2" data-c="foreColor" data-v="${c[0]}" style="--c:${c[0]}" title="${c[1]}" aria-label="Warna ${c[1]}"></button>`).join('')}
+        <label class="tpick" title="Pilih warna lain"><input type="color" class="tbc" value="#c8312d" aria-label="Pilih warna lain">Lainnya</label>
+        <button type="button" class="tbb" data-x="nocolor" title="Kembalikan teks terpilih ke warna aslinya">Warna asli</button>
+        <span class="tbl">Jarak baris:</span>
+        <select class="tbs" data-x="lh" aria-label="Jarak antar baris"><option value="">Pilih…</option><option value="1.1">Rapat</option><option value="1.35">Agak rapat</option><option value="normal">Normal</option><option value="2">Lega</option><option value="2.6">Sangat lega</option></select>
+        <span class="tbl">Jarak paragraf:</span>
+        <select class="tbs" data-x="pm" aria-label="Jarak antar paragraf"><option value="">Pilih…</option><option value="0px">Tanpa jarak</option><option value="6px">Kecil</option><option value="normal">Normal</option><option value="28px">Besar</option><option value="44px">Sangat besar</option></select>
+      </div>
       <div class="tb" role="toolbar" aria-label="Tabel">
         <span class="tbl">Tabel:</span>
         <button type="button" class="tbb" data-t="new">+ Tabel baru</button>
@@ -558,7 +591,12 @@ function secHTML(s, i) {
         <button type="button" class="tbb" data-m="aud">+ Audio</button>
         <span class="tbl">Ukuran media terpilih:</span>
         <input type="number" class="pct" min="5" max="100" step="5" placeholder="–" aria-label="Lebar dalam persen"><span class="tbl">%</span>
-        <button type="button" class="tbb danger" data-m="del">Hapus media</button>
+        <button type="button" class="tbb danger" data-m="del" title="Media langsung dihapus permanen (tidak masuk Sampah)">Hapus media</button>
+        <span class="tbl">Posisi:</span>
+        <button type="button" class="tbb" data-m="al-l" title="Geser media terpilih ke kiri">⇤ Kiri</button>
+        <button type="button" class="tbb" data-m="al-c" title="Geser media terpilih ke tengah">↔ Tengah</button>
+        <button type="button" class="tbb" data-m="al-r" title="Geser media terpilih ke kanan">Kanan ⇥</button>
+        <span class="tbl" title="Tarik foto langsung, atau tombol ✥ Geser untuk video/audio. Posisinya nempel ke grid 12 kolom; tahan Alt untuk geser bebas.">atau tarik ✥</span>
       </div>
     </div></div>` : '';
   const row = editing ? `<div class="row ed-row">
@@ -573,16 +611,25 @@ function secHTML(s, i) {
 function inTrash() { return location.hash === '#trash'; }
 function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
 function catOf(i) { for (let k = i; k >= 0; k--) if (S.sections[k].div && !S.sections[k].menu) return S.sections[k].title; return ''; }
+function arm(b, tip) { const t0 = b.textContent, tip0 = b.title; b.dataset.sure = '1'; b.classList.add('sure'); b.textContent = 'Hapus?'; b.title = tip; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.classList.remove('sure'); b.textContent = t0; b.title = tip0; } }, 3000); }
 function toTrash(item) { S.trash = S.trash || []; S.trash.unshift(Object.assign(item, {deletedAt: stamp()})); }
 function trashHTML() {
   const T = S.trash || [];
   const rows = T.map((t, k) => {
-    const what = t.kind === 'media' ? 'Media dari tab "' + esc(t.fromTab || '-') + '"' : 'Tab' + (t.from ? ' dari kategori "' + esc(t.from) + '"' : '');
-    const title = t.kind === 'media' ? 'Gambar / video / audio' : esc(t.title);
-    const body = t.kind === 'media' ? (window.DOMPurify ? mapBlob(DOMPurify.sanitize(resolveMedia(t.html))) : '') : content(t);
+    let what, title, body;
+    if (t.kind === 'cat') {
+      const tabs = t.tabs || [];
+      what = 'Kategori · ' + tabs.length + ' tab'; title = esc(t.title);
+      body = tabs.map(x => `<h3>${esc(x.title)}</h3>` + content(x)).join('') || '<p>Kategori ini tidak punya tab.</p>';
+    } else if (t.kind === 'media') {
+      what = 'Media dari tab "' + esc(t.fromTab || '-') + '"'; title = 'Gambar / video / audio';
+      body = mapBlob(clean(resolveMedia(t.html)));
+    } else {
+      what = 'Tab' + (t.from ? ' dari kategori "' + esc(t.from) + '"' : ''); title = esc(t.title); body = content(t);
+    }
     return `<details class="tr-item"><summary><b>${title}</b><span class="tr-meta">${what} · dihapus ${esc(t.deletedAt || '-')}</span>${isOwner() ? `<button class="ghost tr-back" data-act="restore" data-k="${k}">Pulihkan</button>` : ''}</summary><div class="prev">${body}</div></details>`;
   }).join('');
-  return `<main class="trash"><h1 class="tr-h">Sampah</h1><p class="tr-note">Semua tab dan media yang dihapus disimpan di sini dan tidak bisa dihapus dari Sampah. Klik judulnya untuk melihat isinya.${isOwner() ? ' Tekan Pulihkan untuk mengembalikannya ke tempat asal, lalu Simpan.' : ''}</p>${rows || '<p class="tr-note">Sampah masih kosong.</p>'}</main>`;
+  return `<main class="trash"><h1 class="tr-h">Sampah</h1><p class="tr-note">Kategori dan tab yang dihapus disimpan di sini. Klik judulnya untuk melihat isinya.${isOwner() ? ' Tekan Pulihkan untuk mengembalikannya ke tempat asal, lalu Simpan.' : ''} Foto, video, audio, dan tulisan yang dihapus tidak masuk Sampah: langsung hilang, dan filenya dihapus permanen dari Storage saat kamu menekan Simpan.</p>${rows || '<p class="tr-note">Sampah masih kosong.</p>'}</main>`;
 }
 function curIdx() { const h = location.hash.slice(1).split('-')[0]; return S.sections.findIndex(s => !s.div && s.id === h); }
 function num(i) { let n = 0; for (let k = 0; k <= i; k++) if (!S.sections[k].div) n++; return n; }
@@ -597,13 +644,13 @@ function coverHTML() {
   return heroHTML() + (S.cover === 'none' ? '' : `<figure class="pic${S.cover ? ' own' : ''}">${S.cover === 'none' ? '' : art}</figure>`) + ctl;
 }
 function render(top) {
-  const y = scrollY; selMedia = null; if (rsz) rsz.hidden = true; if (swapb) swapb.hidden = true;
+  const y = scrollY; selMedia = null; if (rsz) rsz.hidden = true; if (swapb) swapb.hidden = true; if (mvh) mvh.hidden = true; hideGrid();
   cur = curIdx(); lastCur = cur;
   root.innerHTML = `<div class="shell">` + barHTML() + `<div class="main">` +
     (inTrash() ? trashHTML() : cur < 0 ? coverHTML() : `<main>${secHTML(S.sections[cur], cur)}</main>`) +
     `<footer class="band foot">GDD ${esc(S.title)} · ${count()} bagian · disimpan ${esc(S.updated || '-')}</footer></div></div>`;
   if (!editing) document.querySelectorAll('.body').forEach(fixBody);
-  else { try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {} selMedia = null; }
+  else { try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {} selMedia = null; document.querySelectorAll('.wys .emb, .wys .mph').forEach(x => x.setAttribute('contenteditable', 'false')); }
   if (cur >= 0 && !editing) document.querySelectorAll('.body h2').forEach((h, k) => h.id = S.sections[cur].id + '-' + (k + 1));
   filter();
   const sub = location.hash.includes('-') && document.getElementById(location.hash.slice(1));
@@ -702,7 +749,17 @@ async function save() {
     const { error } = await db.from('gdd_content').upsert({section:ROW, content:S, updated_at:new Date().toISOString(), updated_by:ownerSession.user.id}, {onConflict:'section'});
     if (error) throw error;
     try { localStorage.removeItem(DKEY); } catch (e) {}
+    const before = storagePaths(saved);
     saved = JSON.stringify(S); dirty = false; remoteEmpty = false; draft = null; status('Tersimpan di Supabase.'); if (sv) sv.disabled = true;
+    // Permanent delete: photos, videos and files removed from the GDD (and not kept in Trash) are deleted from Storage.
+    const now = storagePaths(saved), gone = [...new Set([...before, ...sessionUploads])].filter(x => !now.has(x));
+    sessionUploads.clear();
+    if (gone.length) {
+      try {
+        const r = await db.storage.from(BUCKET).remove(gone);
+        status(r.error ? 'Tersimpan di Supabase, tapi ' + gone.length + ' file lama gagal dihapus dari Storage: ' + r.error.message : 'Tersimpan di Supabase. ' + gone.length + ' file yang sudah tidak dipakai dihapus permanen.');
+      } catch (e2) { status('Tersimpan di Supabase, tapi file lama gagal dihapus dari Storage: ' + errText(e2)); }
+    }
   } catch (e) { S = JSON.parse(prev); if (sv) sv.disabled = false; status('Gagal menyimpan: ' + errText(e) + (/row-level security|permission denied|42501/i.test(errText(e)) ? ' (ditolak oleh RLS: periksa policy tabel gdd_content)' : '')); }
 }
 
@@ -735,7 +792,7 @@ function capture(i) {
   c.querySelectorAll('[data-media]').forEach(x => x.removeAttribute('src'));
   c.querySelectorAll('div.tw').forEach(w => w.replaceWith(...w.childNodes));
   c.querySelectorAll('h2[id]').forEach(x => x.removeAttribute('id'));
-  let html = window.DOMPurify ? DOMPurify.sanitize(c.innerHTML) : c.innerHTML;
+  let html = clean(c.innerHTML);
   html = html.replace(/data-media="([a-z0-9]+)"/g, 'data-media="$1" src="media:$1"');
   html = html.split(BLOB_BASE).join('/_blob/');
   const s = S.sections[i]; s.html = html; delete s.md;
@@ -755,7 +812,7 @@ function restoreRange(i) {
 }
 function exec(i, cmd, val) {
   restoreRange(i);
-  const css = cmd === 'fontName' || cmd === 'fontSize' || cmd.startsWith('justify');
+  const css = cmd === 'fontName' || cmd === 'fontSize' || cmd === 'foreColor' || cmd.startsWith('justify');
   try { document.execCommand('styleWithCSS', false, css); } catch (e) {}
   if (cmd === 'h2' || cmd === 'p') document.execCommand('formatBlock', false, cmd);
   else document.execCommand(cmd, false, val ?? null);
@@ -780,19 +837,21 @@ function tableOp(i, op) {
 }
 async function uploadFile(f, kind) {
   if (!db || !isOwner()) throw new Error('Login sebagai pemilik terlebih dahulu.');
-  if (f.size > MAX_UPLOAD) throw new Error('Ukuran file lebih dari 50 MB.');
+  if (f.size > MAX_UPLOAD) throw new Error('Ukuran file lebih dari 50 MB.' + (kind === 'vid' ? ' Untuk video besar, unggah ke YouTube atau Google Drive lalu tempel link-nya.' : ''));
   if (kind === 'img' && f.type && !IMG_TYPES.includes(f.type)) throw new Error('Format gambar harus JPEG, PNG, WebP, GIF, atau SVG.');
+  if (kind === 'vid' && f.type && !f.type.startsWith('video/')) throw new Error('File ini bukan video.');
   const m = f.name.match(/\.([a-z0-9]{1,8})$/i), ext = m ? m[1].toLowerCase() : (kind === 'vid' ? 'mp4' : 'jpg');
   const path = 'uploads/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
   const { error } = await db.storage.from(BUCKET).upload(path, f, { upsert: false, cacheControl: '31536000', contentType: f.type || undefined });
   if (error) throw error;
+  sessionUploads.add(path);
   return { url: db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl };
 }
 function uploadImg(f) { return uploadFile(f, 'img'); }
 function setImg(el, r) { el.src = r.url; if (r.media) el.setAttribute('data-media', r.media); else el.removeAttribute('data-media'); }
 function swapImg(target) {
   const b = target.closest('.wys'); if (!b) return; const i = +b.dataset.b;
-  pickFile('image/*', async f => { status('Mengganti foto…'); try { setImg(target, await uploadImg(f)); capture(i); placeRsz(); status('Foto diganti. Jangan lupa tekan Simpan.'); } catch (e) { status('Gagal mengganti foto: ' + errText(e)); } });
+  pickFile('image/*', async f => { say('Mengganti foto…'); try { setImg(target, await uploadImg(f)); capture(i); placeRsz(); say('Foto diganti. Jangan lupa tekan Simpan.'); } catch (e) { say('Gagal mengganti foto: ' + errText(e), true); } });
 }
 function pickFile(accept, cb) { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept; inp.onchange = () => { if (inp.files[0]) cb(inp.files[0]); }; inp.click(); }
 const escA = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -800,15 +859,11 @@ function fillPh(ph) {
   const i = +ph.closest('.body').dataset.b, op = ph.dataset.ph;
   const put = html => { const t = document.createElement('div'); t.innerHTML = html; ph.replaceWith(...t.childNodes); capture(i); };
   if (op === 'img') return pickFile('image/*', async f => {
-    status('Mengunggah gambar…');
-    try { const r = await uploadImg(f); put(`<img class="sz-l" alt="${escA(f.name.replace(/\.[^.]+$/, ''))}"${r.media ? ` data-media="${r.media}"` : ''} src="${escA(r.url)}">`); status('Gambar ditambahkan.'); }
-    catch (e) { status('Gagal mengunggah gambar: ' + errText(e)); }
+    say('Mengunggah gambar…');
+    try { const r = await uploadImg(f); put(`<img class="sz-l" alt="${escA(f.name.replace(/\.[^.]+$/, ''))}"${r.media ? ` data-media="${r.media}"` : ''} src="${escA(r.url)}">`); say('Gambar ditambahkan.'); }
+    catch (e) { say('Gagal mengunggah gambar: ' + errText(e), true); }
   });
-  if (op === 'vid') return pickFile('video/mp4,video/webm', async f => {
-    status('Mengunggah video…');
-    try { const r = await uploadFile(f, 'vid'); put(`<video controls preload="metadata" class="sz-l" src="${escA(r.url)}"></video>`); status('Video ditambahkan.'); }
-    catch (e) { const t = errText(e); status('Gagal mengunggah video: ' + t + (/mime/i.test(t) ? ' (tambahkan video/mp4 dan video/webm ke Allowed MIME types bucket gdd-assets)' : '')); }
-  });
+  if (op === 'vid') return videoDialog(put);
   if (op === 'aud') return pickFile('audio/*', f => {
     if (f.size > 4 * 1024 * 1024) { status('Audio terlalu besar. Maksimal 4 MB per file.'); return; }
     const rd = new FileReader();
@@ -819,19 +874,30 @@ function fillPh(ph) {
 }
 function mediaOp(i, op, btn) {
   const PH = {img: 'gambar', vid: 'video', aud: 'audio'};
-  if (PH[op]) { insertHTMLAt(i, `<div class="mph" data-ph="${op}" data-lbl="${PH[op]}" contenteditable="false"></div><p><br></p>`); status('Kotak ' + PH[op] + ' ditambahkan. Klik kotaknya untuk memilih file.'); return; }
+  if (PH[op]) {
+    insertHTMLAt(i, `<div class="mph" data-ph="${op}" data-lbl="${PH[op]}" data-new="1" contenteditable="false"></div><p><br></p>`);
+    const nw = edBody(i) && edBody(i).querySelector('.mph[data-new]'); if (nw) nw.removeAttribute('data-new');
+    if (op === 'vid' && nw) { fillPh(nw); return; }
+    status('Kotak ' + PH[op] + ' ditambahkan. Klik kotaknya untuk memilih file.'); return;
+  }
   if (!selMedia || !edBody(i) || !edBody(i).contains(selMedia)) { status('Klik dulu gambar, video, atau audio yang ingin diubah.'); return; }
   if (op.startsWith('sz-')) { selMedia.classList.remove('sz-s', 'sz-m', 'sz-l'); selMedia.classList.add(op); if (selMedia.alt) selMedia.alt = selMedia.alt.replace(/^(Kecil|Sedang|Besar):\s*/, ''); }
-  else if (op === 'del') { if (!selMedia.classList.contains('mph')) { const c = selMedia.cloneNode(true); c.classList.remove('sel'); if (c.dataset.media) c.setAttribute('src', 'media:' + c.dataset.media); toTrash({kind: 'media', html: c.outerHTML, fromTab: S.sections[i].title, sid: S.sections[i].id}); } const p = selMedia.parentElement; selMedia.remove(); if (p && p.tagName === 'P' && !p.textContent.trim() && !p.querySelector('img,video,audio')) p.remove(); selMedia = null; }
-  else if (op === 'swap') { if (selMedia.tagName === 'IMG') swapImg(selMedia); else status('Ganti foto hanya untuk gambar.'); return; }
-  capture(i);
+  else if (op === 'del') { const p = selMedia.parentElement; selMedia.remove(); if (p && p.tagName === 'P' && !p.textContent.trim() && !p.querySelector('img,video,audio,iframe')) p.remove(); selMedia = null; toast('Media dihapus permanen (tidak masuk Sampah). Filenya ikut terhapus dari Storage saat kamu menekan Simpan.'); }
+  else if (op === 'swap') { if (selMedia.tagName === 'IMG') swapImg(selMedia); else say('Ganti foto hanya untuk gambar.'); return; }
+  else if (op.startsWith('al-')) {
+    if (selMedia.classList.contains('mph') || selMedia.closest('td,th')) { say('Media di dalam tabel atau kotak kosong tidak bisa digeser.'); return; }
+    const w = curPct(selMedia), v = op === 'al-l' ? 0 : op === 'al-c' ? (100 - w) / 2 : 100 - w; setML(selMedia, v);
+  }
+  capture(i); placeRsz();
 }
 root.addEventListener('mousedown', e => {
   if (e.target.closest('.tbb')) { e.preventDefault(); return; }
-  const m = editing && e.target.closest('.wys img, .wys video, .wys audio, .wys .mph');
+  const m = editing && e.target.closest('.wys img, .wys video, .wys audio, .wys .emb, .wys .mph');
   document.querySelectorAll('.wys .sel').forEach(x => x !== m && x.classList.remove('sel'));
   if (m) { m.classList.add('sel'); selMedia = m; } else if (editing && e.target.closest('.wys')) selMedia = null;
   placeRsz();
+  // Photos and video links: drag them straight away. Video and audio files keep their play controls, so they use the ✥ Geser handle.
+  if (m && e.button === 0 && (m.tagName === 'IMG' || m.classList.contains('emb')) && !m.closest('td,th')) { e.preventDefault(); startMove(m, e); }
 });
 function curPct(el) {
   const p = el.parentElement; if (!p || !p.clientWidth) return 100;
@@ -844,13 +910,14 @@ function setPct(el, v) {
   if (el.alt) el.alt = el.alt.replace(/^(Kecil|Sedang|Besar):\s*/, '');
   el.style.setProperty('width', v + '%', 'important'); el.style.setProperty('min-width', '0', 'important'); el.style.setProperty('max-width', 'none', 'important');
   if (el.tagName !== 'AUDIO' && !el.classList.contains('mph')) el.style.setProperty('height', 'auto', 'important');
+  if (curML(el) + v > 100) setML(el, 100 - v);
   return v;
 }
 let rsz = null;
 function placeRsz() {
   const ok = editing && selMedia && document.contains(selMedia);
   document.querySelectorAll('.pct').forEach(x => { x.value = ok && x.closest('.ed').parentElement.contains(selMedia) ? curPct(selMedia) : ''; });
-  if (!ok) { if (rsz) rsz.hidden = true; return; }
+  if (!ok) { if (rsz) rsz.hidden = true; placeMvh(); return; }
   if (!rsz) {
     rsz = document.createElement('div'); rsz.id = 'rsz'; rsz.title = 'Tarik untuk mengubah ukuran'; rsz.innerHTML = '<span hidden></span>'; document.body.append(rsz);
     rsz.addEventListener('mousedown', ev => {
@@ -864,7 +931,146 @@ function placeRsz() {
   }
   const r = selMedia.getBoundingClientRect();
   rsz.hidden = false; rsz.style.left = r.right + 'px'; rsz.style.top = r.bottom + 'px';
+  placeMvh();
 }
+// ===== Moving media on a snap grid =====
+const COL = 100 / 12;   // 12 columns
+let mvh = null, mgrid = null;
+function curML(el) { const m = (el.style.marginLeft || '').match(/([\d.]+)%/); return m ? +m[1] : 0; }
+function setML(el, v) { v = Math.max(0, v); if (v > 0.05) el.style.marginLeft = +v.toFixed(3) + '%'; else el.style.removeProperty('margin-left'); if (!el.getAttribute('style')) el.removeAttribute('style'); }
+function placeMvh() {
+  const ok = editing && selMedia && document.contains(selMedia) && !selMedia.classList.contains('mph') && !selMedia.closest('td,th');
+  if (!ok) { if (mvh) mvh.hidden = true; return; }
+  if (!mvh) {
+    mvh = document.createElement('button'); mvh.id = 'mvh'; mvh.type = 'button'; mvh.textContent = '✥ Geser';
+    mvh.title = 'Tarik untuk menggeser. Nempel ke grid; tahan Alt untuk geser bebas.';
+    mvh.addEventListener('mousedown', ev => { ev.preventDefault(); ev.stopPropagation(); if (selMedia) startMove(selMedia, ev); });
+    document.body.append(mvh);
+  }
+  const r = selMedia.getBoundingClientRect(); mvh.hidden = false; mvh.style.left = (r.right - 8) + 'px'; mvh.style.top = (r.top + 8) + 'px';
+}
+function topBlock(b, el) { let n = el; while (n.parentElement && n.parentElement !== b) n = n.parentElement; return n; }
+function isAlone(b, el) { const own = topBlock(b, el); return own === el || (!own.textContent.trim() && own.querySelectorAll('img,video,audio,iframe').length === 1); }
+// Where the media would land if dropped at height y: the gap between two blocks nearest to y.
+function nearestGap(b, el, y) {
+  const kids = [...b.children], own = topBlock(b, el), alone = isAlone(b, el);
+  if (!kids.length) return null;
+  const rs = kids.map(k => k.getBoundingClientRect()), gaps = [];
+  kids.forEach((k, j) => gaps.push({y: j ? (rs[j - 1].bottom + rs[j].top) / 2 : rs[0].top - 6, before: k}));
+  gaps.push({y: rs[rs.length - 1].bottom + 6, before: null});
+  let best = null; for (const g of gaps) { const d = Math.abs(g.y - y); if (!best || d < best.d) best = Object.assign({d}, g); }
+  const idx = kids.indexOf(own);
+  const stay = alone && (best.before === own || best.before === (kids[idx + 1] || null));
+  return {y: best.y, before: best.before, move: !stay, alone, own, all: gaps.map(g => g.y)};
+}
+function moveBlock(b, el, drop) {
+  let blk;
+  if (drop.alone) blk = drop.own;
+  else if (el.classList.contains('emb')) blk = el;
+  else {
+    const par = el.parentElement; blk = document.createElement('p'); blk.append(el);
+    if (par && par !== b && !par.textContent.trim() && !par.querySelector('img,video,audio,iframe')) par.remove();
+  }
+  if (drop.before && !drop.before.isConnected) drop.before = null;
+  b.insertBefore(blk, drop.before);
+}
+function hideGrid() { if (mgrid) { mgrid.remove(); mgrid = null; } }
+function drawGrid(b, el, drop, v) {
+  if (!mgrid) { mgrid = document.createElement('div'); mgrid.className = 'mgrid'; document.body.append(mgrid); }
+  const br = b.getBoundingClientRect(), par = el.parentElement || b, pr = par.getBoundingClientRect(), cs = getComputedStyle(par);
+  const left = pr.left + (parseFloat(cs.paddingLeft) || 0), width = pr.width - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+  const top = Math.max(0, br.top), h = Math.max(0, Math.min(innerHeight, br.bottom) - top);
+  let o = '';
+  for (let k = 0; k <= 12; k++) o += `<i class="${k % 6 ? '' : 'm'}" style="left:${left + k * width / 12}px;top:${top}px;height:${h}px"></i>`;
+  if (drop) drop.all.forEach(y => { if (y > 0 && y < innerHeight) o += `<u style="left:${br.left}px;width:${br.width}px;top:${y}px"></u>`; });
+  if (drop && drop.move) o += `<b style="left:${br.left}px;width:${br.width}px;top:${drop.y}px"></b><span style="left:${br.left}px;top:${drop.y + 6}px">Lepas untuk pindah ke sini</span>`;
+  const r = el.getBoundingClientRect();
+  o += `<span style="left:${r.left}px;top:${Math.max(4, r.top - 26)}px">Geser ${Math.round(v)}% dari kiri · kolom ${Math.round(v / COL) + 1}/12</span>`;
+  mgrid.innerHTML = o;
+}
+function startMove(el, ev) {
+  const b = el.closest('.wys'); if (!b) return; const i = +b.dataset.b;
+  const x0 = ev.clientX, y0 = ev.clientY, ml0 = curML(el);
+  let moved = false, drop = null;
+  const mv = e2 => {
+    if (!moved) { if (Math.abs(e2.clientX - x0) + Math.abs(e2.clientY - y0) < 5) return; moved = true; el.classList.add('moving'); document.body.classList.add('mving'); if (swapb) swapb.hidden = true; }
+    if (e2.clientY < 50) scrollBy(0, -16); else if (e2.clientY > innerHeight - 50) scrollBy(0, 16);
+    const pw = (el.parentElement || b).clientWidth || 1, w = curPct(el), max = Math.max(0, 100 - w);
+    const raw = ml0 + (e2.clientX - x0) / pw * 100;
+    let v = raw;
+    if (e2.altKey) v = Math.round(raw);
+    else { const cand = [max / 2, max]; for (let k = 0; k * COL <= max + 0.01; k++) cand.push(k * COL); v = cand.reduce((a, c) => Math.abs(c - raw) < Math.abs(a - raw) ? c : a, 0); }
+    v = Math.max(0, Math.min(max, v));
+    setML(el, v);
+    drop = nearestGap(b, el, e2.clientY);
+    drawGrid(b, el, drop, v); placeRsz();
+  };
+  const up = () => {
+    removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+    if (!moved) return;
+    el.classList.remove('moving'); document.body.classList.remove('mving'); hideGrid();
+    if (drop && drop.move) moveBlock(b, el, drop);
+    capture(i); placeRsz(); toast('Posisi diubah. Jangan lupa tekan Simpan.');
+  };
+  addEventListener('mousemove', mv); addEventListener('mouseup', up);
+}
+
+// ===== Video: upload a file or paste a link =====
+function videoEmbed(u) {
+  let x; try { x = new URL(u); } catch (e) { return ''; }
+  if (!/^https?:$/.test(x.protocol)) return '';
+  const h = x.hostname.replace(/^(www|m)\./, ''), p = x.pathname.split('/').filter(Boolean);
+  let src = '';
+  const yt = id => {
+    if (!/^[\w-]{6,20}$/.test(id || '')) return '';
+    const t = (x.searchParams.get('t') || x.searchParams.get('start') || '').match(/^(?:(\d+)m)?(\d+)s?$/);
+    const sec = t ? (+(t[1] || 0)) * 60 + +t[2] : 0;
+    return 'https://www.youtube.com/embed/' + id + (sec > 0 ? '?start=' + sec : '');
+  };
+  if (h === 'youtu.be') src = yt(p[0]);
+  else if (/^(music\.)?youtube(-nocookie)?\.com$/.test(h)) src = yt(x.searchParams.get('v') || (['embed', 'shorts', 'live', 'v'].includes(p[0]) ? p[1] : ''));
+  else if (h === 'vimeo.com' || h === 'player.vimeo.com') { const id = (x.pathname.match(/(\d{5,})/) || [])[1]; if (id) src = 'https://player.vimeo.com/video/' + id; }
+  else if (h === 'drive.google.com') { const id = (x.pathname.match(/\/file\/d\/([\w-]+)/) || [])[1] || x.searchParams.get('id'); if (id) src = 'https://drive.google.com/file/d/' + id + '/preview'; }
+  if (src) return `<div class="emb" contenteditable="false"><iframe src="${escA(src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>`;
+  if (/\.(mp4|webm|mov|m4v|ogv)$/i.test(x.pathname)) return `<video controls preload="metadata" playsinline class="sz-l" src="${escA(x.href)}"></video>`;
+  return '';
+}
+function videoDialog(put) {
+  const old = document.getElementById('vdlg'); if (old) old.remove();
+  const ov = document.createElement('div'); ov.className = 'auth-ov'; ov.id = 'vdlg';
+  ov.innerHTML = `<div class="auth-box" role="dialog" aria-modal="true" aria-labelledby="vd-h"><h2 id="vd-h">Tambah video</h2>
+    <p class="auth-sub">Unggah file video dari komputer (MP4, WebM, MOV, maksimal 50 MB), atau tempel link YouTube, Google Drive, Vimeo, atau link langsung ke file .mp4.</p>
+    <button type="button" class="red" data-v="file">Pilih file video dari komputer…</button>
+    <label>Atau tempel link video<input name="url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" spellcheck="false"></label>
+    <p class="auth-msg" role="status"></p>
+    <div class="auth-row"><button type="button" class="red" data-v="link">Pakai link</button><button type="button" class="ghost" data-v="close">Tutup</button></div>
+    <p class="auth-sub" style="font-size:13px">Video Google Drive harus dibagikan ke "Siapa saja yang memiliki link" supaya bisa diputar orang lain.</p></div>`;
+  document.body.append(ov);
+  const m = ov.querySelector('.auth-msg'), inp = ov.querySelector('input');
+  const shut = () => ov.remove();
+  const useLink = () => {
+    const h = videoEmbed(inp.value.trim());
+    if (!h) { m.textContent = 'Link tidak dikenali. Pakai link YouTube, Google Drive, Vimeo, atau link langsung ke file .mp4 / .webm / .mov.'; return; }
+    shut(); put(h); say('Video ditambahkan. Jangan lupa tekan Simpan.');
+  };
+  ov.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); else if (e.key === 'Enter' && e.target === inp) { e.preventDefault(); useLink(); } });
+  ov.addEventListener('click', e => {
+    const v = e.target.closest('[data-v]'); if (!v) return;
+    if (v.dataset.v === 'close') shut();
+    else if (v.dataset.v === 'link') useLink();
+    else pickFile('video/*', async f => {
+      if (f.size > MAX_UPLOAD) { m.textContent = 'File ini ' + Math.round(f.size / 1048576) + ' MB, lebih dari batas 50 MB. Unggah ke YouTube atau Google Drive dulu, lalu tempel link-nya di bawah.'; return; }
+      shut(); say('Mengunggah video ' + Math.round(f.size / 1048576) + ' MB… tunggu sampai selesai.');
+      try { const r = await uploadFile(f, 'vid'); put(`<video controls preload="metadata" playsinline class="sz-l" src="${escA(r.url)}"></video>`); say('Video ditambahkan. Jangan lupa tekan Simpan.'); }
+      catch (err) {
+        const t = errText(err);
+        say('Gagal mengunggah video: ' + t + (/mime|not supported|invalid_mime/i.test(t) ? ' → Di Supabase, buka Storage › gdd-assets › Edit bucket, lalu tambahkan video/* ke "Allowed MIME types" (atau kosongkan).' : /maximum|too large|exceed|413/i.test(t) ? ' → File melebihi batas ukuran bucket. Pakai link YouTube/Google Drive.' : ''), true);
+      }
+    });
+  });
+  setTimeout(() => inp.focus(), 30);
+}
+
 let swapb = null, swapT = null;
 function placeSwap() {
   if (!swapb || swapb.hidden) return;
@@ -886,9 +1092,45 @@ document.addEventListener('mouseover', e => { if (swapb && !swapb.hidden && e.ta
 addEventListener('scroll', () => { placeSwap(); if (rsz && !rsz.hidden) placeRsz(); }, true);
 addEventListener('resize', () => rsz && !rsz.hidden && placeRsz());
 root.addEventListener('change', e => {
+  if (e.target.classList && e.target.classList.contains('tbc')) { exec(+e.target.closest('.tbar').dataset.i, 'foreColor', e.target.value); return; }
   const s = e.target.closest('.tbs'); if (!s || !s.value) return;
-  exec(+s.closest('.tbar').dataset.i, s.dataset.c, s.value); s.value = '';
+  const i = +s.closest('.tbar').dataset.i;
+  if (s.dataset.x) spacing(i, s.dataset.x, s.value); else exec(i, s.dataset.c, s.value);
+  s.value = '';
 });
+// Text blocks touched by the selection (or the one with the cursor).
+function blocksAt(i) {
+  const b = edBody(i); if (!b) return [];
+  restoreRange(i);
+  const sel = getSelection(), r = sel.rangeCount ? sel.getRangeAt(0) : null;
+  if (!r || !b.contains(r.startContainer)) return [];
+  const pick = () => [...b.querySelectorAll('p,li,h2,h3,h4,blockquote')].filter(x => r.intersectsNode(x));
+  let els = pick();
+  if (!els.length) { document.execCommand('formatBlock', false, 'p'); const r2 = getSelection().getRangeAt(0); els = [...b.querySelectorAll('p,li,h2,h3,h4,blockquote')].filter(x => r2.intersectsNode(x)); }
+  return els;
+}
+function spacing(i, kind, v) {
+  const els = blocksAt(i);
+  if (!els.length) { say('Klik dulu di teks yang ingin diatur jaraknya (atau tekan Ctrl+A untuk semua).'); return; }
+  els.forEach(el => {
+    if (kind === 'lh') { if (v === 'normal') el.style.removeProperty('line-height'); else el.style.lineHeight = v; }
+    else { if (v === 'normal') { el.style.removeProperty('margin-top'); el.style.removeProperty('margin-bottom'); } else { el.style.marginTop = v; el.style.marginBottom = v; } }
+    if (!el.getAttribute('style')) el.removeAttribute('style');
+  });
+  scheduleCapture(i); toast((kind === 'lh' ? 'Jarak baris' : 'Jarak paragraf') + ' diubah untuk ' + els.length + ' baris/paragraf.');
+}
+function clearColor(i) {
+  const b = edBody(i); if (!b) return;
+  restoreRange(i);
+  const sel = getSelection(), r = sel.rangeCount ? sel.getRangeAt(0) : null;
+  if (!r || !b.contains(r.startContainer)) { say('Pilih dulu teks yang warnanya ingin dikembalikan.'); return; }
+  b.querySelectorAll('[style*="color"], font[color]').forEach(el => {
+    if (!r.intersectsNode(el)) return;
+    el.style.removeProperty('color'); if (el.tagName === 'FONT') el.removeAttribute('color');
+    if (!el.getAttribute('style')) el.removeAttribute('style');
+  });
+  scheduleCapture(i);
+}
 root.addEventListener('paste', e => {
   const b = e.target.closest && e.target.closest('.wys'); if (!b) return;
   e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain');
@@ -993,7 +1235,7 @@ root.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.classList.contains('tbb')) {
     const i0 = +b.closest('.tbar').dataset.i;
-    if (b.dataset.c) exec(i0, b.dataset.c); else if (b.dataset.t) tableOp(i0, b.dataset.t); else if (b.dataset.m) mediaOp(i0, b.dataset.m, b);
+    if (b.dataset.c) exec(i0, b.dataset.c, b.dataset.v); else if (b.dataset.x === 'nocolor') clearColor(i0); else if (b.dataset.t) tableOp(i0, b.dataset.t); else if (b.dataset.m) mediaOp(i0, b.dataset.m, b);
     return;
   }
   const i = +b.dataset.i, A = S.sections;
@@ -1006,8 +1248,6 @@ root.addEventListener('click', async e => {
     openAuth('login'); return;
   }
   if (b.id === 'edit') { if (!isOwner()) { openAuth('login'); return; } editing = !editing; if (editing) checkDraft(); render(); return; }
-  if (b.id === 'migrate') { if (isOwner()) pickFiles('image/*,video/mp4,video/webm', migrateBlobs); return; }
-  if (b.id === 'cleanup') { if (isOwner()) cleanupStorage(); return; }
   if (b.id === 'save') return save();
   if (b.id === 'undo') { S = JSON.parse(saved); render(); touch(); return; }
   if (b.id === 'restore' && draft) { S = draft; draft = null; render(); touch(); return; }
@@ -1027,8 +1267,15 @@ root.addEventListener('click', async e => {
     if (t.kind === 'media') {
       const s = A.find(x => x.id === t.sid) || A.find(x => !x.div && x.title === t.fromTab);
       if (!s) { b.textContent = 'Tab asal sudah tidak ada'; return; }
-      if (s.html == null) { s.html = window.DOMPurify && window.marked ? DOMPurify.sanitize(marked.parse(s.md, {gfm: true})) : s.md; delete s.md; }
+      if (s.html == null) { s.html = window.marked ? clean(marked.parse(s.md, {gfm: true})) : s.md; delete s.md; }
       s.html += '<p>' + t.html + '</p>';
+    } else if (t.kind === 'cat') {
+      const items = [{id: t.id, div: true, title: t.title}, ...(t.tabs || []).map(x => Object.assign({}, x))];
+      items.forEach(it => { if (!it.id || A.some(x => x.id === it.id)) it.id = (it.div ? 'g' : 's') + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); });
+      const pv = t.after ? A.findIndex(x => x.id === t.after) : -1;
+      let at = A.length;
+      if (pv >= 0) { at = pv + 1; while (at < A.length && !A[at].div) at++; }
+      A.splice(at, 0, ...items);
     } else {
       const it = Object.assign({}, t); delete it.from; delete it.deletedAt; delete it.after;
       let at = A.length; const g = A.findIndex(x => x.div && !x.menu && x.title === t.from), pv = t.after ? A.findIndex(x => x.id === t.after) : -1;
@@ -1061,12 +1308,20 @@ root.addEventListener('click', async e => {
     let at = i + 1; while (at < A.length && !A[at].div) at++;
     const id = 's' + Date.now().toString(36); A.splice(at, 0, {id, title: 'Tab baru', html: '<p>Tulis isi tab ini di sini.</p>'}); touch(); nav(id); focusTitle(); return;
   }
-  if (act === 'dellb') { A.splice(i, 1); render(); touch(); return; }
+  if (act === 'dellb') {
+    if (!b.dataset.sure) { arm(b, 'Klik lagi untuk memindahkan kategori ini beserta semua tabnya ke Sampah'); return; }
+    let end = i + 1; while (end < A.length && !A[end].div) end++;
+    const wasIn = cur >= i && cur < end;
+    toTrash({kind: 'cat', id: A[i].id, title: A[i].title, tabs: A.slice(i + 1, end), after: i > 0 ? A[i - 1].id : ''});
+    A.splice(i, end - i); touch();
+    toast('Kategori "' + S.trash[0].title + '" dipindahkan ke Sampah. Tekan Simpan.');
+    if (wasIn) nav('beranda'); else render(); return;
+  }
   if (act === 'up' && i > 0) { [A[i - 1], A[i]] = [A[i], A[i - 1]]; render(); touch(); }
   else if (act === 'down' && i < A.length - 1) { [A[i + 1], A[i]] = [A[i], A[i + 1]]; render(); touch(); }
   else if (act === 'del') {
     if (b.dataset.sure) { const wasCur = i === cur; toTrash(Object.assign({}, A[i], {from: catOf(i), after: i > 0 ? A[i - 1].id : ''})); A.splice(i, 1); touch(); if (wasCur) nav('beranda'); else render(); }
-    else { const t0 = b.textContent; b.dataset.sure = '1'; b.classList.add('sure'); b.textContent = 'Hapus?'; b.title = 'Klik lagi untuk menghapus tab ini'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.classList.remove('sure'); b.textContent = t0; } }, 3000); }
+    else arm(b, 'Klik lagi untuk memindahkan tab ini ke Sampah');
   }
 });
 root.addEventListener('dblclick', e => {
