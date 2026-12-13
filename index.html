@@ -251,6 +251,56 @@ body.mving,body.mving *{cursor:grabbing!important;user-select:none!important}
 .toast.err{background:#b3261e}
 .mini.sure{width:auto;padding:0 8px;opacity:1;background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}
 .prev h3{margin:16px 0 6px}
+/* ===== Kartu media: grid 12 kolom untuk gambar, video, dan audio =====
+   Lebar kartu = jumlah kolom (data-cs). Tinggi kartu = jumlah baris kecil (--rs, dihitung JS dari lebar
+   dan bentuk media, atau dari data-h = tinggi/lebar kalau diatur manual). Media di dalamnya selalu object-fit: contain. */
+.media-grid{--gap:14px;--ru:8px;container:mg/inline-size;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:var(--ru);column-gap:var(--gap);row-gap:0;margin:16px 0 calc(20px - var(--gap));max-width:none}
+.media-card,.media-slot{grid-column:span var(--cs,12);grid-row:span var(--rs,24);margin:0 0 var(--gap);min-width:0;min-height:0}
+.media-card[data-cx],.media-slot[data-cx]{grid-column:var(--cx,auto)/span var(--cs,12)}
+.media-card{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#15171a;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.media-card[data-k="aud"]{background:var(--panel);padding:0 12px}
+:is(.body,.prev) .media-card>:is(img,video){display:block;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;object-fit:contain}
+:is(.body,.prev) .media-card>audio{display:block;width:100%!important;max-width:none!important;margin:0!important}
+:is(.body,.prev) .media-card>.emb{width:100%;height:100%;margin:0;max-width:none}
+:is(.body,.prev) .media-card>.emb iframe{height:100%!important;aspect-ratio:auto!important;border-radius:0}
+:is(.body,.prev) .media-card>.mph{width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:8px;border-radius:9px;text-align:center}
+.media-slot{display:flex;align-items:center;justify-content:center;border:2px dashed var(--btn);border-radius:10px;background:rgba(247,148,29,.12);color:var(--btn);font:700 13px "Source Sans 3",system-ui,sans-serif;text-align:center;overflow:hidden}
+.media-card.is-drag-src{display:none}
+.media-card.is-resizing{outline:3px solid var(--btn);outline-offset:2px}
+.media-card.is-busy::after{content:"Mengunggah…";position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,12,15,.62);color:#fff;font-weight:700;letter-spacing:.02em}
+.media-grid.show-cols{background-image:linear-gradient(90deg,rgba(43,134,217,.10) calc(100% - var(--gap)),transparent 0);background-size:calc((100% + var(--gap)) / 12) 100%;outline:1px dashed rgba(43,134,217,.5);outline-offset:4px;border-radius:4px}
+.wys .media-card{cursor:grab}
+.wys .media-card>video,.wys .media-card>audio{cursor:default}
+/* Layar sempit: lebar kartu ikut lebar grid, tidak bisa lebih kecil dari yang masih nyaman dipakai */
+@container mg (max-width:719px){
+  :is(.media-card,.media-slot){grid-column:span 6!important}
+  :is(.media-card,.media-slot):is([data-cs="1"],[data-cs="2"],[data-cs="3"]){grid-column:span 4!important}
+  :is(.media-card,.media-slot):is([data-cs="7"],[data-cs="8"],[data-cs="9"],[data-cs="10"],[data-cs="11"],[data-cs="12"]){grid-column:span 12!important}
+}
+@container mg (max-width:439px){
+  :is(.media-card,.media-slot)[data-cs]{grid-column:span 6!important}
+  :is(.media-card,.media-slot):is([data-cs="7"],[data-cs="8"],[data-cs="9"],[data-cs="10"],[data-cs="11"],[data-cs="12"],[data-k="aud"]){grid-column:span 12!important}
+}
+/* Pegangan kartu terpilih (di luar isi GDD, jadi tidak ikut tersimpan) */
+#mcui{position:fixed;z-index:47;pointer-events:none;border-radius:10px}
+#mcui.ghosting{opacity:0}
+.mc-bar{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;gap:4px;padding:4px;pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
+#mcui.bar-in .mc-bar{bottom:auto;top:8px;right:8px}
+.mc-bar button{min-height:34px;padding:0 9px;font-size:13px}
+.mc-bar .mc-grip{cursor:grab;touch-action:none;background:var(--btn);border-color:var(--btn);color:#fff}
+.mc-h{position:absolute;width:28px;height:28px;display:grid;place-items:center;pointer-events:auto;touch-action:none}
+.mc-h::before{content:"";width:12px;height:12px;background:var(--btn);border:2px solid #fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.mc-h.e{right:-14px;top:50%;margin-top:-14px;cursor:ew-resize}.mc-h.e::before{width:8px;height:26px}
+.mc-h.s{bottom:-14px;left:50%;margin-left:-14px;cursor:ns-resize}.mc-h.s::before{width:26px;height:8px}
+.mc-h.se{right:-14px;bottom:-14px;cursor:nwse-resize}
+.mc-lab{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:4px;background:#000c;color:#fff;font:600 12px "Source Sans 3",system-ui,sans-serif;white-space:nowrap}
+.media-ghost{position:fixed;z-index:60;pointer-events:none;display:grid;place-items:center;overflow:hidden;border:2px solid var(--btn);border-radius:10px;background:#15171a;color:#fff;font:700 14px "Source Sans 3",system-ui,sans-serif;opacity:.88;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.media-ghost img{width:100%;height:100%;object-fit:contain}
+body.mc-sizing,body.mc-sizing *{user-select:none!important}
+body.mc-sizing.dir-e *{cursor:ew-resize!important}body.mc-sizing.dir-s *{cursor:ns-resize!important}body.mc-sizing.dir-se *{cursor:nwse-resize!important}
+@media(prefers-reduced-motion:no-preference){.media-slot{transition:background .15s}}
+/* On phones and tablets the editor toolbar wraps to 450-600 px; sticky, it would cover the cards being edited */
+@media(max-width:900px){.ed{position:static}}
 </style>
 </head>
 <body>
@@ -644,13 +694,16 @@ function coverHTML() {
   return heroHTML() + (S.cover === 'none' ? '' : `<figure class="pic${S.cover ? ' own' : ''}">${S.cover === 'none' ? '' : art}</figure>`) + ctl;
 }
 function render(top) {
-  const y = scrollY; selMedia = null; if (rsz) rsz.hidden = true; if (swapb) swapb.hidden = true; if (mvh) mvh.hidden = true; hideGrid();
+  const y = scrollY; if (drag) finishDrag(false); selMedia = null; if (rsz) rsz.hidden = true; if (swapb) swapb.hidden = true; if (mvh) mvh.hidden = true; if (mcui) mcui.hidden = true; hideGrid();
+  if (gridRO) gridRO.disconnect();
   cur = curIdx(); lastCur = cur;
   root.innerHTML = `<div class="shell">` + barHTML() + `<div class="main">` +
     (inTrash() ? trashHTML() : cur < 0 ? coverHTML() : `<main>${secHTML(S.sections[cur], cur)}</main>`) +
     `<footer class="band foot">GDD ${esc(S.title)} · ${count()} bagian · disimpan ${esc(S.updated || '-')}</footer></div></div>`;
+  document.querySelectorAll('.body, .prev').forEach(groupMedia);
   if (!editing) document.querySelectorAll('.body').forEach(fixBody);
-  else { try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {} selMedia = null; document.querySelectorAll('.wys .emb, .wys .mph').forEach(x => x.setAttribute('contenteditable', 'false')); }
+  else { try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {} selMedia = null; document.querySelectorAll('.wys .emb, .wys .mph, .wys .media-grid').forEach(x => x.setAttribute('contenteditable', 'false')); }
+  initGrids(root);
   if (cur >= 0 && !editing) document.querySelectorAll('.body h2').forEach((h, k) => h.id = S.sections[cur].id + '-' + (k + 1));
   filter();
   const sub = location.hash.includes('-') && document.getElementById(location.hash.slice(1));
@@ -768,7 +821,9 @@ root.addEventListener('input', e => {
   const t = e.target;
   if (t.classList && t.classList.contains('pct')) {
     if (!selMedia || !document.contains(selMedia) || !t.value) return;
-    const b = selMedia.closest('.wys'); setPct(selMedia, +t.value); placeRsz(); if (b) scheduleCapture(+b.dataset.b); return;
+    const b = selMedia.closest('.wys'), card = selMedia.closest('.media-card');
+    if (card) { setSpan(card, Math.round(+t.value / 100 * 12)); layoutGrid(card.parentElement); } else setPct(selMedia, +t.value);
+    placeRsz(); if (b) scheduleCapture(+b.dataset.b); return;
   }
   if (t.id === 'q') { q = t.value; filter(); return; }
   if (t.id === 'h-kicker') S.kicker = t.value;
@@ -788,6 +843,12 @@ function capture(i) {
   const b = edBody(i); if (!b) return;
   const c = b.cloneNode(true);
   c.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+  c.querySelectorAll('.media-slot').forEach(x => x.remove());
+  c.querySelectorAll('.media-grid').forEach(x => { x.classList.remove('show-cols'); x.removeAttribute('contenteditable'); if (!x.getAttribute('style')) x.removeAttribute('style'); });
+  c.querySelectorAll('.media-card').forEach(x => {   // the size lives in data-cs / data-cx / data-h; --rs is recomputed on every load
+    x.classList.remove('is-drag-src', 'is-resizing', 'is-busy');
+    ['--cs', '--cx', '--rs'].forEach(p => x.style.removeProperty(p)); if (!x.getAttribute('style')) x.removeAttribute('style');
+  });
   c.querySelectorAll('[class=""]').forEach(x => x.removeAttribute('class'));
   c.querySelectorAll('[data-media]').forEach(x => x.removeAttribute('src'));
   c.querySelectorAll('div.tw').forEach(w => w.replaceWith(...w.childNodes));
@@ -850,20 +911,31 @@ async function uploadFile(f, kind) {
 function uploadImg(f) { return uploadFile(f, 'img'); }
 function setImg(el, r) { el.src = r.url; if (r.media) el.setAttribute('data-media', r.media); else el.removeAttribute('data-media'); }
 function swapImg(target) {
-  const b = target.closest('.wys'); if (!b) return; const i = +b.dataset.b;
-  pickFile('image/*', async f => { say('Mengganti foto…'); try { setImg(target, await uploadImg(f)); capture(i); placeRsz(); say('Foto diganti. Jangan lupa tekan Simpan.'); } catch (e) { say('Gagal mengganti foto: ' + errText(e), true); } });
+  const b = target.closest('.wys'); if (!b) return; const i = +b.dataset.b, card = target.closest('.media-card');
+  pickFile('image/*', async f => {
+    say('Mengganti foto…'); if (card) card.classList.add('is-busy');
+    try { const r = await uploadImg(f); if (card) delete card.dataset.ar; setImg(target, r); capture(i); placeRsz(); say('Foto diganti. Jangan lupa tekan Simpan.'); }
+    catch (e) { say('Gagal mengganti foto: ' + errText(e), true); }
+    finally { if (card) card.classList.remove('is-busy'); }
+  });
 }
 function pickFile(accept, cb) { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept; inp.onchange = () => { if (inp.files[0]) cb(inp.files[0]); }; inp.click(); }
 const escA = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fillPh(ph) {
-  const i = +ph.closest('.body').dataset.b, op = ph.dataset.ph;
-  const put = html => { const t = document.createElement('div'); t.innerHTML = html; ph.replaceWith(...t.childNodes); capture(i); };
+  const i = +ph.closest('.body').dataset.b, op = ph.dataset.ph, card = ph.closest('.media-card');
+  const busy = on => { if (card) card.classList.toggle('is-busy', !!on); };
+  const put = html => {
+    busy(false);
+    const t = document.createElement('div'); t.innerHTML = html; ph.replaceWith(...t.childNodes);
+    if (card && card.isConnected) { syncCard(card); layoutGrid(card.parentElement); selectCard(card); }
+    capture(i);
+  };
   if (op === 'img') return pickFile('image/*', async f => {
-    say('Mengunggah gambar…');
-    try { const r = await uploadImg(f); put(`<img class="sz-l" alt="${escA(f.name.replace(/\.[^.]+$/, ''))}"${r.media ? ` data-media="${r.media}"` : ''} src="${escA(r.url)}">`); say('Gambar ditambahkan.'); }
-    catch (e) { say('Gagal mengunggah gambar: ' + errText(e), true); }
+    say('Mengunggah gambar…'); busy(true);
+    try { const r = await uploadImg(f); put(`<img${card ? '' : ' class="sz-l"'} alt="${escA(f.name.replace(/\.[^.]+$/, ''))}"${r.media ? ` data-media="${r.media}"` : ''} src="${escA(r.url)}">`); say('Gambar ditambahkan.'); }
+    catch (e) { busy(false); say('Gagal mengunggah gambar: ' + errText(e), true); }
   });
-  if (op === 'vid') return videoDialog(put);
+  if (op === 'vid') return videoDialog(put, busy);
   if (op === 'aud') return pickFile('audio/*', f => {
     if (f.size > 4 * 1024 * 1024) { status('Audio terlalu besar. Maksimal 4 MB per file.'); return; }
     const rd = new FileReader();
@@ -875,12 +947,23 @@ function fillPh(ph) {
 function mediaOp(i, op, btn) {
   const PH = {img: 'gambar', vid: 'video', aud: 'audio'};
   if (PH[op]) {
-    insertHTMLAt(i, `<div class="mph" data-ph="${op}" data-lbl="${PH[op]}" data-new="1" contenteditable="false"></div><p><br></p>`);
-    const nw = edBody(i) && edBody(i).querySelector('.mph[data-new]'); if (nw) nw.removeAttribute('data-new');
-    if (op === 'vid' && nw) { fillPh(nw); return; }
-    status('Kotak ' + PH[op] + ' ditambahkan. Klik kotaknya untuk memilih file.'); return;
+    // New media always arrives as a card in a media grid, with an empty slot that opens the file picker.
+    const card = insertCard(i, op), nw = card && card.querySelector('.mph');
+    if (!nw) return;
+    status('Kartu ' + PH[op] + ' ditambahkan. Klik kartunya untuk memilih file, tarik ✥ Geser untuk memindahkan.');
+    fillPh(nw); return;
   }
   if (!selMedia || !edBody(i) || !edBody(i).contains(selMedia)) { status('Klik dulu gambar, video, atau audio yang ingin diubah.'); return; }
+  const card = selMedia.closest('.media-card');
+  if (card) {
+    if (op === 'del') { removeCard(card); toast('Kartu media dihapus permanen (tidak masuk Sampah). Filenya ikut terhapus dari Storage saat kamu menekan Simpan.'); capture(i); return; }
+    if (op.startsWith('al-')) {
+      const cs = +card.dataset.cs;
+      if (op === 'al-l') delete card.dataset.cx; else card.dataset.cx = op === 'al-c' ? Math.floor((12 - cs) / 2) + 1 : 13 - cs;
+      syncCard(card); layoutGrid(card.parentElement); capture(i); placeRsz(); return;
+    }
+    if (op.startsWith('sz-')) { setSpan(card, {'sz-s': 3, 'sz-m': 6, 'sz-l': 12}[op]); layoutGrid(card.parentElement); capture(i); placeRsz(); return; }
+  }
   if (op.startsWith('sz-')) { selMedia.classList.remove('sz-s', 'sz-m', 'sz-l'); selMedia.classList.add(op); if (selMedia.alt) selMedia.alt = selMedia.alt.replace(/^(Kecil|Sedang|Besar):\s*/, ''); }
   else if (op === 'del') { const p = selMedia.parentElement; selMedia.remove(); if (p && p.tagName === 'P' && !p.textContent.trim() && !p.querySelector('img,video,audio,iframe')) p.remove(); selMedia = null; toast('Media dihapus permanen (tidak masuk Sampah). Filenya ikut terhapus dari Storage saat kamu menekan Simpan.'); }
   else if (op === 'swap') { if (selMedia.tagName === 'IMG') swapImg(selMedia); else say('Ganti foto hanya untuk gambar.'); return; }
@@ -892,6 +975,7 @@ function mediaOp(i, op, btn) {
 }
 root.addEventListener('mousedown', e => {
   if (e.target.closest('.tbb')) { e.preventDefault(); return; }
+  if (e.target.closest('.media-card')) return;   // cards are handled by the pointerdown handler (mouse, pen and touch)
   const m = editing && e.target.closest('.wys img, .wys video, .wys audio, .wys .emb, .wys .mph');
   document.querySelectorAll('.wys .sel').forEach(x => x !== m && x.classList.remove('sel'));
   if (m) { m.classList.add('sel'); selMedia = m; } else if (editing && e.target.closest('.wys')) selMedia = null;
@@ -916,8 +1000,10 @@ function setPct(el, v) {
 let rsz = null;
 function placeRsz() {
   const ok = editing && selMedia && document.contains(selMedia);
-  document.querySelectorAll('.pct').forEach(x => { x.value = ok && x.closest('.ed').parentElement.contains(selMedia) ? curPct(selMedia) : ''; });
-  if (!ok) { if (rsz) rsz.hidden = true; placeMvh(); return; }
+  const card = ok && selMedia.closest('.media-card');
+  document.querySelectorAll('.pct').forEach(x => { if (x === document.activeElement) return; x.value = ok && x.closest('.ed').parentElement.contains(selMedia) ? (card ? Math.round(+card.dataset.cs / 12 * 100) : curPct(selMedia)) : ''; });
+  placeCardUI();
+  if (!ok || card) { if (rsz) rsz.hidden = true; placeMvh(); return; }
   if (!rsz) {
     rsz = document.createElement('div'); rsz.id = 'rsz'; rsz.title = 'Tarik untuk mengubah ukuran'; rsz.innerHTML = '<span hidden></span>'; document.body.append(rsz);
     rsz.addEventListener('mousedown', ev => {
@@ -939,7 +1025,7 @@ let mvh = null, mgrid = null;
 function curML(el) { const m = (el.style.marginLeft || '').match(/([\d.]+)%/); return m ? +m[1] : 0; }
 function setML(el, v) { v = Math.max(0, v); if (v > 0.05) el.style.marginLeft = +v.toFixed(3) + '%'; else el.style.removeProperty('margin-left'); if (!el.getAttribute('style')) el.removeAttribute('style'); }
 function placeMvh() {
-  const ok = editing && selMedia && document.contains(selMedia) && !selMedia.classList.contains('mph') && !selMedia.closest('td,th');
+  const ok = editing && selMedia && document.contains(selMedia) && !selMedia.classList.contains('mph') && !selMedia.closest('td,th') && !selMedia.closest('.media-card');
   if (!ok) { if (mvh) mvh.hidden = true; return; }
   if (!mvh) {
     mvh = document.createElement('button'); mvh.id = 'mvh'; mvh.type = 'button'; mvh.textContent = '✥ Geser';
@@ -1015,6 +1101,383 @@ function startMove(el, ev) {
   addEventListener('mousemove', mv); addEventListener('mouseup', up);
 }
 
+// ===== Media cards: image, video and audio cards in a 12-column CSS grid =====
+// Stored markup: <div class="media-grid"><figure class="media-card" data-k="img" data-cs="4" data-cx="5" data-h="0.75"><img …></figure></div>
+//   data-cs = width in columns (of 12) · data-cx = optional start column · data-h = card height ÷ card width, only when set by hand
+//   (without it the card follows the media's own shape) · data-ar = the media's height ÷ width, remembered so the card lands at
+//   the right height before the file has loaded. The card's row span (--rs) is never stored: it is worked out from these on load.
+// A new media type needs one entry in CARD_KINDS, a selector in MEDIA_IN_CARD and a line in kindOf().
+const CARD_KINDS = {
+  img: {label: 'gambar', icon: '🖼 Gambar', span: 12, newSpan: 4, minSpan: 2, minH: 72},
+  vid: {label: 'video', icon: '🎬 Video', span: 12, newSpan: 6, minSpan: 3, minH: 90},
+  aud: {label: 'audio', icon: '🎵 Audio', span: 6, newSpan: 6, minSpan: 4, minH: 64, fixedH: 76}
+};
+const MEDIA_IN_CARD = ':scope > img, :scope > video, :scope > audio, :scope > .emb, :scope > .mph';
+const LONE_MEDIA = 'img, video, audio, .emb, .mph';
+const ROW_UNIT = 8, MAX_AUTO_H = 640;
+let drag = null, mcui = null, swallowUntil = 0, labT = null;
+const gridRO = typeof ResizeObserver === 'function' ? new ResizeObserver(list => list.forEach(en => {
+  const w = Math.round(en.contentRect.width); if (en.target._mw !== w) { en.target._mw = w; queueLayout(en.target); }
+})) : null;
+
+function mediaOf(card) { return card.querySelector(MEDIA_IN_CARD); }
+function kindOf(m) {
+  if (!m) return 'img';
+  if (m.classList.contains('mph')) return CARD_KINDS[m.dataset.ph] ? m.dataset.ph : 'img';
+  if (m.tagName === 'AUDIO') return 'aud';
+  if (m.tagName === 'VIDEO' || m.classList.contains('emb')) return 'vid';
+  return 'img';
+}
+function kindInfo(card) { return CARD_KINDS[card.dataset.k] || CARD_KINDS.img; }
+function gapOf(grid) { return parseFloat(getComputedStyle(grid).columnGap) || 14; }
+function selCard() { const c = selMedia && selMedia.closest && selMedia.closest('.media-card'); return c && document.contains(c) ? c : null; }
+function cardsIn(b) { return [...b.querySelectorAll('.media-grid > .media-card')]; }
+function makeGrid() { const g = document.createElement('div'); g.className = 'media-grid'; return g; }
+function isBlank(n) { return n.nodeType === 3 ? !n.textContent.trim() : n.nodeType === 1 && n.tagName === 'P' && !n.textContent.trim() && !n.querySelector('img,video,audio,iframe,.mph,.emb'); }
+// A block that holds nothing but one image, video, audio, video link or empty media slot.
+function loneMedia(n) {
+  if (n.nodeType !== 1) return null;
+  if (n.matches(LONE_MEDIA)) return n;
+  if (n.tagName !== 'P') return null;
+  const kids = [...n.childNodes].filter(x => !(x.nodeType === 3 && !x.textContent.trim()) && x.nodeName !== 'BR');
+  return kids.length === 1 && kids[0].nodeType === 1 && kids[0].matches(LONE_MEDIA) ? kids[0] : null;
+}
+// The width a media had before cards (percent width, size class, "Kecil:" alt prefix, concept sheet) becomes its column span.
+function guessSpan(m, k) {
+  const w = ((m.style && m.style.width) || '').match(/([\d.]+)%/); if (w) return Math.round(+w[1] / 100 * 12);
+  const sz = ['sz-s', 'sz-m', 'sz-l'].find(c => m.classList.contains(c)); if (sz) return {'sz-s': 3, 'sz-m': 6, 'sz-l': 12}[sz];
+  const alt = m.getAttribute('alt') || '', a = alt.match(/^(Kecil|Sedang|Besar):/); if (a) return {Kecil: 3, Sedang: 6, Besar: 12}[a[1]];
+  if (/^Konsep/.test(alt)) return 3;
+  return m.classList.contains('mph') ? CARD_KINDS[k].newSpan : CARD_KINDS[k].span;
+}
+function cleanMediaStyle(m) {   // the card owns the size now; inline sizes (some with !important) would fight it
+  m.classList.remove('sz-s', 'sz-m', 'sz-l', 'sel');
+  if (m.tagName === 'IMG' && m.alt) m.alt = m.alt.replace(/^(Kecil|Sedang|Besar):\s*/, '');
+  ['width', 'min-width', 'max-width', 'height', 'margin-left', 'margin-right'].forEach(p => m.style.removeProperty(p));
+  if (!m.getAttribute('style')) m.removeAttribute('style');
+  if (!m.getAttribute('class')) m.removeAttribute('class');
+}
+function cardFor(m) {
+  const k = kindOf(m), card = document.createElement('figure');
+  card.className = 'media-card'; card.dataset.k = k; card.dataset.cs = guessSpan(m, k);
+  const ml = curML(m); if (ml > 0.05) { const cx = Math.round(ml / COL) + 1; if (cx > 1) card.dataset.cx = cx; }
+  card.append(m); return card;
+}
+// Puts every run of standalone media (one per line, empty lines allowed between) into a media grid. Media inside text,
+// tables, lists and quotes stay where they are. Runs on every render, so older content gets cards without migration.
+function groupMedia(box) {
+  let grid = null;
+  for (const n of [...box.childNodes]) {
+    if (n.nodeType === 1 && n.classList.contains('media-grid')) { grid = n; continue; }
+    if (isBlank(n)) continue;
+    const m = loneMedia(n);
+    if (!m) { grid = null; continue; }
+    if (!grid) { grid = makeGrid(); n.before(grid); }
+    grid.append(cardFor(m));
+    if (n !== m) n.remove();
+  }
+  box.querySelectorAll('.media-grid').forEach(g => {
+    [...g.children].forEach(x => {
+      if (x.classList.contains('media-card')) { if (mediaOf(x)) syncCard(x); else x.remove(); return; }
+      const m = loneMedia(x); if (!m) return;
+      const nx = x.nextSibling, c = cardFor(m); if (x !== m) x.replaceWith(c); else g.insertBefore(c, nx); syncCard(c);
+    });
+    if (!g.querySelector(':scope > .media-card')) g.remove();
+  });
+}
+function syncCard(card) {
+  const m = mediaOf(card), k = kindOf(m), K = CARD_KINDS[k];
+  card.dataset.k = k; if (m) cleanMediaStyle(m);
+  const cs = Math.max(K.minSpan, Math.min(12, Math.round(+card.dataset.cs) || K.span));
+  card.dataset.cs = cs; card.style.setProperty('--cs', cs);
+  const cx = Math.round(+card.dataset.cx) || 0;
+  if (cx > 1 && cx + cs - 1 <= 12) { card.dataset.cx = cx; card.style.setProperty('--cx', cx); }
+  else { delete card.dataset.cx; card.style.removeProperty('--cx'); }
+  if (!(+card.dataset.h > 0)) delete card.dataset.h;
+}
+// On a narrow grid only a few widths exist (see the @container rules): [columns shown, data-cs stored for that look].
+// Resizing there steps between them and stores a width that looks the same on a wide screen, instead of e.g. 10 of 12.
+function spanSteps(grid, card) {
+  const gw = grid.getBoundingClientRect().width, aud = card.dataset.k === 'aud';
+  if (gw > 719) return null;
+  if (gw > 439) return aud ? [[6, 6], [12, 12]] : [[4, 3], [6, 6], [12, 12]];
+  return aud ? [[12, 12]] : [[6, 6], [12, 12]];
+}
+function shownSpan(card) {
+  const grid = card.parentElement, g = gapOf(grid), colW = (grid.getBoundingClientRect().width - 11 * g) / 12;
+  return Math.max(1, Math.round((card.getBoundingClientRect().width + g) / (colW + g)));
+}
+function stepSpan(card, dir) {   // − / + buttons: one column on a wide grid, one available width on a narrow one
+  const steps = spanSteps(card.parentElement, card);
+  if (!steps) return setSpan(card, +card.dataset.cs + dir);
+  const now = shownSpan(card), k = steps.findIndex(s => s[0] === now), next = steps[(k < 0 ? 0 : k) + dir];
+  if (next) setSpan(card, next[1]);
+}
+function setSpan(card, cs) {
+  const K = kindInfo(card); cs = Math.max(K.minSpan, Math.min(12, Math.round(cs) || K.span));
+  const cx = +card.dataset.cx || 0; if (cx > 1 && cx + cs - 1 > 12) card.dataset.cx = 13 - cs;   // a wider card slides left instead of losing its offset
+  card.dataset.cs = cs; syncCard(card);
+}
+function autoHeight(card, w) {
+  const m = mediaOf(card), K = kindInfo(card);
+  if (!m) return w * .6;
+  if (m.classList.contains('mph')) return K.fixedH || Math.min(w * (card.dataset.k === 'vid' ? 9 / 16 : .62), 260);
+  if (K.fixedH) return K.fixedH;
+  let ar = 0;
+  if (m.tagName === 'IMG' && m.naturalWidth) ar = m.naturalHeight / m.naturalWidth;
+  else if (m.tagName === 'VIDEO' && m.videoWidth) ar = m.videoHeight / m.videoWidth;
+  else if (m.classList.contains('emb')) ar = 9 / 16;
+  if (ar) card.dataset.ar = ar.toFixed(4); else ar = +card.dataset.ar || (card.dataset.k === 'img' ? .75 : 9 / 16);
+  return Math.min(w * ar, MAX_AUTO_H);
+}
+// Width comes from the columns; height = rows of ROW_UNIT px. Reads every width first, then writes, so the page lays out once.
+function layoutGrid(grid) {
+  if (!grid || !grid.isConnected) return;
+  const g = gapOf(grid), cards = [...grid.querySelectorAll(':scope > .media-card')], ws = cards.map(c => c.getBoundingClientRect().width);
+  cards.forEach((card, k) => {
+    const w = ws[k]; if (!w) return;
+    const r = +card.dataset.h, h = Math.max(kindInfo(card).minH, r > 0 ? w * r : autoHeight(card, w));
+    card.style.setProperty('--rs', Math.max(2, Math.ceil((h + g) / ROW_UNIT)));
+  });
+}
+const layoutQueue = new Set(); let layoutRaf = 0;
+function queueLayout(g) {
+  if (!g) return; layoutQueue.add(g);
+  if (!layoutRaf) layoutRaf = requestAnimationFrame(() => { layoutRaf = 0; const l = [...layoutQueue]; layoutQueue.clear(); l.forEach(layoutGrid); placeCardUI(); });
+}
+function initGrids(scope) {
+  scope.querySelectorAll('.media-grid').forEach(g => { layoutGrid(g); g._mw = Math.round(g.getBoundingClientRect().width); if (gridRO) gridRO.observe(g); });
+}
+// Load events do not bubble, but a capturing listener still sees them.
+const onCardMedia = e => { const g = e.target && e.target.closest && e.target.closest('.media-grid'); if (g) queueLayout(g); };
+['load', 'loadedmetadata', 'error'].forEach(t => root.addEventListener(t, onCardMedia, true));
+
+function selectCard(card) {
+  document.querySelectorAll('.wys .sel').forEach(x => x !== card && x.classList.remove('sel'));
+  card.classList.add('sel'); selMedia = mediaOf(card) || card; placeRsz();
+}
+function pruneGrids(b) { b.querySelectorAll('.media-grid').forEach(g => { if (!g.querySelector(':scope > .media-card')) g.remove(); }); }
+function removeCard(card) {
+  const g = card.parentElement; card.remove();
+  if (g && !g.querySelector(':scope > .media-card')) g.remove(); else layoutGrid(g);
+  selMedia = null; placeRsz();
+}
+// New card: after the selected card, or into the grid at the cursor, or in a new grid where the cursor is.
+function insertCard(i, kind) {
+  const b = edBody(i); if (!b) return null;
+  const K = CARD_KINDS[kind], card = document.createElement('figure');
+  card.className = 'media-card'; card.dataset.k = kind; card.dataset.cs = K.newSpan;
+  card.innerHTML = `<div class="mph" data-ph="${kind}" data-lbl="${K.label}" contenteditable="false"></div>`;
+  const sc = selCard();
+  if (sc && b.contains(sc)) sc.after(card);
+  else {
+    let blk = null;
+    if (lastRange && b.contains(lastRange.startContainer)) {
+      const n = lastRange.startContainer;
+      if (n === b) blk = b.childNodes[Math.max(0, lastRange.startOffset - 1)] || null;
+      else { blk = n; while (blk && blk.parentNode !== b) blk = blk.parentNode; }
+    }
+    let grid = blk && blk.nodeType === 1 && blk.classList.contains('media-grid') ? blk : null, atStart = false;
+    if (!grid && blk && isBlank(blk) && blk.previousElementSibling && blk.previousElementSibling.classList.contains('media-grid')) grid = blk.previousElementSibling;
+    if (!grid && blk) {   // cursor on the line just above a grid (e.g. its heading): the card joins that grid at the front
+      let nx = blk.nextSibling; while (nx && isBlank(nx)) nx = nx.nextSibling;
+      if (nx && nx.nodeType === 1 && nx.classList.contains('media-grid')) { grid = nx; atStart = true; }
+    }
+    if (grid) { if (atStart) grid.prepend(card); else grid.append(card); }
+    else {
+      grid = makeGrid(); grid.append(card);
+      if (blk && isBlank(blk)) blk.before(grid); else if (blk) blk.after(grid); else b.append(grid);
+      if (!grid.nextElementSibling) { const p = document.createElement('p'); p.innerHTML = '<br>'; grid.after(p); }
+    }
+  }
+  const grid = card.parentElement;
+  grid.setAttribute('contenteditable', 'false'); syncCard(card); if (gridRO) gridRO.observe(grid); layoutGrid(grid);
+  selectCard(card); card.scrollIntoView({block: 'nearest'}); capture(i);
+  return card;
+}
+function stepCard(card, dir) {   // ◀ ▶ buttons: the keyboard and touch friendly way to reorder
+  const b = card.closest('.wys'); if (!b) return;
+  const list = cardsIn(b), other = list[list.indexOf(card) + dir]; if (!other) return;
+  if (dir < 0) other.before(card); else other.after(card);
+  pruneGrids(b); b.querySelectorAll('.media-grid').forEach(layoutGrid);
+  selectCard(card); card.scrollIntoView({block: 'nearest'}); capture(+b.dataset.b);
+}
+function sizeLabel(card) {
+  const grid = card.parentElement, g = gapOf(grid), colW = (grid.getBoundingClientRect().width - 11 * g) / 12, r = card.getBoundingClientRect();
+  return `Lebar ${Math.max(1, Math.round((r.width + g) / (colW + g)))}/12 kolom · tinggi ${Math.round(r.height)} px${card.dataset.h ? '' : ' (otomatis)'}`;
+}
+function showCardLabel(t, ms) {
+  if (!mcui) return; const lab = mcui.querySelector('.mc-lab');
+  lab.textContent = t; lab.hidden = false; clearTimeout(labT); if (ms) labT = setTimeout(() => { lab.hidden = true; }, ms);
+}
+
+// ----- Handles of the selected card: one overlay outside the GDD content, so nothing of it is ever saved -----
+function buildCardUI() {
+  mcui = document.createElement('div'); mcui.id = 'mcui'; mcui.hidden = true;
+  mcui.innerHTML = `<div class="mc-bar" role="toolbar" aria-label="Kartu media">
+    <button type="button" class="mc-grip" data-mc="drag" title="Tarik untuk memindahkan kartu (mouse atau layar sentuh)">✥ Geser</button>
+    <button type="button" data-mc="prev" title="Pindah ke posisi sebelumnya" aria-label="Pindah ke posisi sebelumnya">◀</button>
+    <button type="button" data-mc="next" title="Pindah ke posisi berikutnya" aria-label="Pindah ke posisi berikutnya">▶</button>
+    <button type="button" data-mc="narrow" title="Kurangi lebar satu kolom" aria-label="Kurangi lebar">−</button>
+    <button type="button" data-mc="wide" title="Tambah lebar satu kolom" aria-label="Tambah lebar">+</button>
+    <button type="button" data-mc="auto" title="Tinggi kartu kembali mengikuti bentuk media">↕ Auto</button>
+  </div><span class="mc-h e" data-mc="e" title="Tarik untuk mengubah lebar"></span><span class="mc-h s" data-mc="s" title="Tarik untuk mengubah tinggi · klik dua kali: tinggi otomatis"></span><span class="mc-h se" data-mc="se" title="Tarik untuk mengubah lebar dan tinggi"></span><span class="mc-lab" hidden></span>`;
+  document.body.append(mcui);
+  mcui.addEventListener('pointerdown', e => {
+    const h = e.target.closest('[data-mc]'), card = selCard(); if (!h || !card) return;
+    e.preventDefault();   // keeps the text cursor where it was, like the toolbar buttons
+    if (h.dataset.mc === 'drag') startCardDrag(card, e);
+    else if (['e', 's', 'se'].includes(h.dataset.mc)) startCardResize(card, h.dataset.mc, e);
+  });
+  mcui.addEventListener('click', e => {
+    const h = e.target.closest('button[data-mc]'), card = selCard(); if (!h || !card) return;
+    const k = h.dataset.mc;
+    if (k === 'prev' || k === 'next') { stepCard(card, k === 'prev' ? -1 : 1); return; }
+    if (k === 'narrow' || k === 'wide') stepSpan(card, k === 'wide' ? 1 : -1);
+    else if (k === 'auto') delete card.dataset.h;
+    else return;
+    layoutGrid(card.parentElement); placeRsz(); showCardLabel(sizeLabel(card), 1400); capture(+card.closest('.wys').dataset.b);
+  });
+  mcui.addEventListener('dblclick', e => {
+    const h = e.target.closest('.mc-h'), card = selCard(); if (!h || !card || h.dataset.mc === 'e') return;
+    delete card.dataset.h; layoutGrid(card.parentElement); placeCardUI(); showCardLabel(sizeLabel(card), 1400); capture(+card.closest('.wys').dataset.b);
+  });
+}
+function placeCardUI() {
+  if (drag) return;
+  const card = editing ? selCard() : null;
+  if (!card) { if (mcui) mcui.hidden = true; return; }
+  if (!mcui) buildCardUI();
+  const r = card.getBoundingClientRect();
+  if (!r.width) { mcui.hidden = true; return; }
+  Object.assign(mcui.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
+  mcui.hidden = false;
+  // The bar sits above the card, but never under the sticky editor toolbar or off the left edge of the screen.
+  const ed = card.closest('.wrap') && card.closest('.wrap').querySelector('.ed'), top = Math.max(4, ed ? ed.getBoundingClientRect().bottom + 6 : 4);
+  const bar = mcui.firstElementChild; bar.style.right = ''; bar.style.top = '';
+  const above = r.top - bar.offsetHeight - 8 >= top;
+  mcui.classList.toggle('bar-in', !above);
+  if (!above) bar.style.top = Math.max(8, top - r.top) + 'px';
+  const br = bar.getBoundingClientRect(); if (br.left < 4) bar.style.right = (parseFloat(getComputedStyle(bar).right) + br.left - 4) + 'px';
+  const list = cardsIn(card.closest('.wys') || document), k = list.indexOf(card), K = kindInfo(card), cs = +card.dataset.cs;
+  const steps = spanSteps(card.parentElement, card), shown = steps && shownSpan(card);
+  mcui.querySelector('[data-mc="prev"]').disabled = k <= 0;
+  mcui.querySelector('[data-mc="next"]').disabled = k < 0 || k >= list.length - 1;
+  mcui.querySelector('[data-mc="narrow"]').disabled = steps ? shown <= steps[0][0] : cs <= K.minSpan;
+  mcui.querySelector('[data-mc="wide"]').disabled = steps ? shown >= 12 : cs >= 12;
+  mcui.querySelector('[data-mc="auto"]').disabled = !card.dataset.h;
+}
+
+// ----- Moving a card: mouse drags the card itself; touch and pen drag the ✥ Geser handle so the page still scrolls -----
+root.addEventListener('pointerdown', e => {
+  if (!editing || drag) return;
+  const card = e.target.closest('.wys .media-card'); if (!card) return;
+  selectCard(card);
+  if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('video, audio')) return;   // player controls keep working
+  e.preventDefault(); armCardDrag(card, e);
+});
+root.addEventListener('click', e => { if (Date.now() < swallowUntil) { e.preventDefault(); e.stopPropagation(); } }, true);   // no click after a drop
+function armCardDrag(card, e0) {   // a press only becomes a drag after 6 px, so a plain click still opens the file picker
+  const id = e0.pointerId;
+  const mv = ev => { if (ev.pointerId !== id || Math.abs(ev.clientX - e0.clientX) + Math.abs(ev.clientY - e0.clientY) < 6) return; off(); startCardDrag(card, e0, ev); };
+  const off = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', off); removeEventListener('pointercancel', off); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', off); addEventListener('pointercancel', off);
+}
+function startCardDrag(card, e0, ev) {
+  const b = card.closest('.wys'); if (!b || drag) return;
+  const r = card.getBoundingClientRect(), sc = Math.min(1, 240 / r.width), m = mediaOf(card);
+  // The slot is the drop indicator: same columns and rows as the card, so the grid shows exactly where it will land.
+  const slot = document.createElement('div'); slot.className = 'media-slot'; slot.textContent = 'Lepas di sini';
+  ['k', 'cs', 'cx'].forEach(k => { if (card.dataset[k]) slot.dataset[k] = card.dataset[k]; });
+  ['--cs', '--cx', '--rs'].forEach(p => { const v = card.style.getPropertyValue(p); if (v) slot.style.setProperty(p, v); });
+  const gh = document.createElement('div'); gh.className = 'media-ghost';
+  if (m && m.tagName === 'IMG' && m.currentSrc) { const im = new Image(); im.alt = ''; im.src = m.currentSrc; gh.append(im); } else gh.textContent = kindInfo(card).icon;
+  gh.style.width = r.width * sc + 'px'; gh.style.height = Math.max(44, r.height * sc) + 'px';
+  card.before(slot); card.classList.add('is-drag-src'); document.body.append(gh);
+  if (swapb) swapb.hidden = true; if (mcui) mcui.classList.add('ghosting');
+  drag = {card, slot, gh, b, id: e0.pointerId, ox: (e0.clientX - r.left) * sc, oy: (e0.clientY - r.top) * sc};
+  document.body.classList.add('mving'); b.querySelectorAll('.media-grid').forEach(g => g.classList.add('show-cols'));
+  addEventListener('pointermove', onCardDragMove, {passive: false}); addEventListener('pointerup', onCardDragUp);
+  addEventListener('pointercancel', onCardDragCancel); addEventListener('keydown', onCardDragKey);
+  onCardDragMove(ev || e0);
+}
+function nextCardEl(el, d) { let n = el.nextElementSibling; while (n && (n === d.card || n === d.slot)) n = n.nextElementSibling; return n; }
+// The slot only moves when the pointer is over another card (left half = before it, right half = after it), or past the
+// last card of a grid (below it, or to its right) = at the end. Other empty gaps and the slot itself never move it, so
+// cards of different sizes cannot make it jump back and forth as the grid reflows around it.
+const inside = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+function cardDropTarget(d, x, y) {
+  const grid = [...d.b.querySelectorAll('.media-grid')].find(g => { const r = g.getBoundingClientRect(); return x >= r.left - 24 && x <= r.right + 24 && y >= r.top - 24 && y <= r.bottom + 40; });
+  if (!grid) return null;
+  if (d.slot.parentElement === grid && inside(d.slot.getBoundingClientRect(), x, y)) return null;
+  const cards = [...grid.children].filter(c => c.classList.contains('media-card') && c !== d.card);
+  if (!cards.length) return {grid, before: null};
+  for (const c of cards) {
+    const r = c.getBoundingClientRect();
+    if (inside(r, x, y)) return {grid, before: x > r.left + r.width / 2 ? nextCardEl(c, d) : c};
+  }
+  const last = cards[cards.length - 1].getBoundingClientRect();
+  return y > last.bottom || (y >= last.top && x > last.right) ? {grid, before: null} : null;
+}
+function onCardDragMove(ev) {
+  const d = drag; if (!d || ev.pointerId !== d.id) return;
+  if (ev.cancelable) ev.preventDefault();
+  d.gh.style.left = ev.clientX - d.ox + 'px'; d.gh.style.top = ev.clientY - d.oy + 'px';
+  if (ev.clientY < 60) scrollBy(0, -14); else if (ev.clientY > innerHeight - 60) scrollBy(0, 14);
+  if (d.lx != null && Math.abs(ev.clientX - d.lx) + Math.abs(ev.clientY - d.ly) < 8) return;   // settle after each move
+  const t = cardDropTarget(d, ev.clientX, ev.clientY); if (!t) return;
+  if (d.slot.parentElement === t.grid && nextCardEl(d.slot, d) === t.before) return;
+  if (t.before) t.before.before(d.slot); else t.grid.append(d.slot);
+  d.lx = ev.clientX; d.ly = ev.clientY;
+}
+function onCardDragUp(ev) { if (drag && ev.pointerId === drag.id) finishDrag(true); }
+function onCardDragCancel(ev) { if (drag && ev.pointerId === drag.id) finishDrag(false); }
+function onCardDragKey(ev) { if (ev.key === 'Escape' && drag) { ev.preventDefault(); finishDrag(false); } }
+function finishDrag(commit) {
+  const d = drag; if (!d) return; drag = null;
+  removeEventListener('pointermove', onCardDragMove); removeEventListener('pointerup', onCardDragUp);
+  removeEventListener('pointercancel', onCardDragCancel); removeEventListener('keydown', onCardDragKey);
+  d.gh.remove(); document.body.classList.remove('mving'); if (mcui) mcui.classList.remove('ghosting');
+  d.b.querySelectorAll('.media-grid.show-cols').forEach(g => g.classList.remove('show-cols'));
+  const moved = commit && d.slot.isConnected && d.slot.nextElementSibling !== d.card;
+  if (moved) d.slot.replaceWith(d.card); else d.slot.remove();
+  d.card.classList.remove('is-drag-src');
+  pruneGrids(d.b); d.b.querySelectorAll('.media-grid').forEach(layoutGrid);
+  swallowUntil = Date.now() + 350;
+  selectCard(d.card);
+  if (moved) { capture(+d.b.dataset.b); toast('Kartu dipindahkan. Jangan lupa tekan Simpan.'); }
+}
+
+// ----- Resizing a card by its right edge, bottom edge or corner (snaps to columns and 8 px rows) -----
+function startCardResize(card, dir, e0) {
+  const grid = card.parentElement, b = card.closest('.wys'); if (!grid || !b) return;
+  const g = gapOf(grid), colW = (grid.getBoundingClientRect().width - 11 * g) / 12, r0 = card.getBoundingClientRect();
+  const K = kindInfo(card), hadH = +card.dataset.h > 0, id = e0.pointerId, cs0 = card.dataset.cs, h0 = card.dataset.h;
+  card.classList.add('is-resizing'); grid.classList.add('show-cols'); document.body.classList.add('mc-sizing', 'dir-' + dir);
+  if (swapb) swapb.hidden = true;
+  const mv = ev => {
+    if (ev.pointerId !== id) return; if (ev.cancelable) ev.preventDefault();
+    if (dir !== 's') {
+      const want = (r0.width + ev.clientX - e0.clientX + g) / (colW + g), steps = spanSteps(grid, card);
+      if (!steps) { const cs = Math.round(want); if (cs !== +card.dataset.cs) setSpan(card, cs); }
+      else { const s = steps.reduce((a, b) => Math.abs(b[0] - want) < Math.abs(a[0] - want) ? b : a); if (s[0] !== shownSpan(card)) setSpan(card, s[1]); }
+    }
+    const w = card.getBoundingClientRect().width || r0.width;
+    if (dir !== 'e') card.dataset.h = (Math.max(K.minH, r0.height + ev.clientY - e0.clientY) / w).toFixed(4);
+    else if (hadH) card.dataset.h = (r0.height / w).toFixed(4);   // only the width changes: keep the height the user chose
+    layoutGrid(grid); placeCardUI(); showCardLabel(sizeLabel(card));
+  };
+  const end = ev => {
+    if (ev.pointerId !== id) return;
+    removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+    card.classList.remove('is-resizing'); grid.classList.remove('show-cols'); document.body.classList.remove('mc-sizing', 'dir-' + dir);
+    swallowUntil = Date.now() + 350;
+    layoutGrid(grid); placeCardUI(); showCardLabel(sizeLabel(card), 1400);
+    if (card.dataset.cs !== cs0 || card.dataset.h !== h0) { capture(+b.dataset.b); toast('Ukuran kartu diubah. Jangan lupa tekan Simpan.'); }
+  };
+  addEventListener('pointermove', mv, {passive: false}); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+}
+
 // ===== Video: upload a file or paste a link =====
 function videoEmbed(u) {
   let x; try { x = new URL(u); } catch (e) { return ''; }
@@ -1035,7 +1498,7 @@ function videoEmbed(u) {
   if (/\.(mp4|webm|mov|m4v|ogv)$/i.test(x.pathname)) return `<video controls preload="metadata" playsinline class="sz-l" src="${escA(x.href)}"></video>`;
   return '';
 }
-function videoDialog(put) {
+function videoDialog(put, busy) {
   const old = document.getElementById('vdlg'); if (old) old.remove();
   const ov = document.createElement('div'); ov.className = 'auth-ov'; ov.id = 'vdlg';
   ov.innerHTML = `<div class="auth-box" role="dialog" aria-modal="true" aria-labelledby="vd-h"><h2 id="vd-h">Tambah video</h2>
@@ -1060,9 +1523,10 @@ function videoDialog(put) {
     else if (v.dataset.v === 'link') useLink();
     else pickFile('video/*', async f => {
       if (f.size > MAX_UPLOAD) { m.textContent = 'File ini ' + Math.round(f.size / 1048576) + ' MB, lebih dari batas 50 MB. Unggah ke YouTube atau Google Drive dulu, lalu tempel link-nya di bawah.'; return; }
-      shut(); say('Mengunggah video ' + Math.round(f.size / 1048576) + ' MB… tunggu sampai selesai.');
+      shut(); say('Mengunggah video ' + Math.round(f.size / 1048576) + ' MB… tunggu sampai selesai.'); if (busy) busy(true);
       try { const r = await uploadFile(f, 'vid'); put(`<video controls preload="metadata" playsinline class="sz-l" src="${escA(r.url)}"></video>`); say('Video ditambahkan. Jangan lupa tekan Simpan.'); }
       catch (err) {
+        if (busy) busy(false);
         const t = errText(err);
         say('Gagal mengunggah video: ' + t + (/mime|not supported|invalid_mime/i.test(t) ? ' → Di Supabase, buka Storage › gdd-assets › Edit bucket, lalu tambahkan video/* ke "Allowed MIME types" (atau kosongkan).' : /maximum|too large|exceed|413/i.test(t) ? ' → File melebihi batas ukuran bucket. Pakai link YouTube/Google Drive.' : ''), true);
       }
@@ -1078,7 +1542,7 @@ function placeSwap() {
   const r = swapT.getBoundingClientRect(); swapb.style.left = (r.left + 8) + 'px'; swapb.style.top = (r.top + 8) + 'px';
 }
 root.addEventListener('mouseover', e => {
-  const im = editing && e.target.closest('.wys img');
+  const im = editing && !drag && !document.body.classList.contains('mc-sizing') && e.target.closest('.wys img');
   if (!im) return;
   if (!swapb) {
     swapb = document.createElement('button'); swapb.id = 'swapb'; swapb.type = 'button'; swapb.textContent = '🔄 Ganti foto'; swapb.title = 'Ganti foto ini';
@@ -1089,8 +1553,8 @@ root.addEventListener('mouseover', e => {
   swapT = im; swapb.hidden = false; placeSwap();
 });
 document.addEventListener('mouseover', e => { if (swapb && !swapb.hidden && e.target !== swapb && !e.target.closest('.wys img')) swapb.hidden = true; });
-addEventListener('scroll', () => { placeSwap(); if (rsz && !rsz.hidden) placeRsz(); }, true);
-addEventListener('resize', () => rsz && !rsz.hidden && placeRsz());
+addEventListener('scroll', () => { placeSwap(); if (rsz && !rsz.hidden) placeRsz(); if (mcui && !mcui.hidden) placeCardUI(); }, true);
+addEventListener('resize', () => { if (rsz && !rsz.hidden) placeRsz(); if (!gridRO) document.querySelectorAll('.media-grid').forEach(queueLayout); placeCardUI(); });
 root.addEventListener('change', e => {
   if (e.target.classList && e.target.classList.contains('tbc')) { exec(+e.target.closest('.tbar').dataset.i, 'foreColor', e.target.value); return; }
   const s = e.target.closest('.tbs'); if (!s || !s.value) return;
