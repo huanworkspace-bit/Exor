@@ -329,6 +329,8 @@ const ROW = 'main';                 // the whole GDD is stored as one row: gdd_c
 const BLOB_BASE = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET + '/_blob/';
 const IMG_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
 const MAX_UPLOAD = 50 * 1024 * 1024;
+const DRIVE_FN_URL = SUPABASE_URL + '/functions/v1/google-drive';
+let driveConnected = null, driveEmail = '';
 // Where the password-reset email sends you back to: this same page (GitHub Pages or localhost).
 const REDIRECT_URL = location.origin + location.pathname.replace(/index\.html$/, '');
 
@@ -340,6 +342,8 @@ const AUTH_ERR_DESC = urlP('error_description');
 const IS_RECOVERY = urlP('type') === 'recovery';
 function cleanUrl() { try { history.replaceState(null, document.title, location.pathname); } catch (e) {} }
 if (AUTH_ERR) cleanUrl();   // e.g. #error=access_denied&error_code=otp_expired
+const DRIVE_RESULT = urlQ.get('drive') || '';
+const DRIVE_MSG = urlQ.get('drive_msg') || '';
 
 let db = null;
 try {
@@ -564,6 +568,10 @@ function barHTML() {
     </div>
     ${editing ? `<div class="editbar"><span id="st">${dirty ? 'Ada perubahan yang belum disimpan' : remoteEmpty ? 'Belum ada salinan di Supabase. Tekan Simpan untuk membuat salinan pertama.' : 'Belum ada perubahan'}</span>
       <button id="save" class="red" ${dirty || remoteEmpty ? '' : 'disabled'}>Simpan</button>
+      <span id="drive-st" class="help">Google Drive: ${driveConnected === true ? 'Terhubung' + (driveEmail ? ' (' + esc(driveEmail) + ')' : '') : driveConnected === false ? 'Belum terhubung' : 'Status belum diperiksa'}</span>
+      <button id="drive-connect" class="ghost">Hubungkan Google Drive</button>
+      <button id="drive-refresh" class="ghost">Periksa koneksi Drive</button>
+      <button id="drive-disconnect" class="ghost" ${driveConnected === true ? '' : 'disabled'}>Putuskan Google Drive</button>
       <button id="undo" class="ghost" ${dirty ? '' : 'disabled'}>Batalkan perubahan</button>
       ${draft ? '<button id="restore" class="ghost">Pulihkan draf yang belum disimpan</button>' : ''}
       <button id="add2" class="ghost">+ Tambah tab menu</button>
@@ -896,17 +904,56 @@ function tableOp(i, op) {
   else if (op === 'deltab') { const w = tbl.closest('.tw'); (w || tbl).remove(); }
   scheduleCapture(i);
 }
+async function driveRequest(action, options = {}) {
+  if (!db || !ownerSession) throw new Error('Login sebagai pemilik terlebih dahulu.');
+  const { data, error } = await db.auth.getSession();
+  if (error) throw error;
+  const token = data && data.session && data.session.access_token;
+  if (!token) throw new Error('Sesi login tidak ditemukan. Silakan login ulang.');
+  const response = await fetch(DRIVE_FN_URL + '?action=' + encodeURIComponent(action), {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + token,
+      'apikey': SUPABASE_KEY,
+      ...(options.headers || {})
+    },
+    body: options.body
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || ('Permintaan Google Drive gagal (HTTP ' + response.status + ').'));
+  return result;
+}
+async function refreshDriveStatus() {
+  const label = document.getElementById('drive-st');
+  if (label) label.textContent = 'Google Drive: memeriksa…';
+  try {
+    const r = await driveRequest('status');
+    driveConnected = !!r.connected; driveEmail = r.email || '';
+    if (label) label.textContent = 'Google Drive: ' + (driveConnected ? 'Terhubung' + (driveEmail ? ' (' + driveEmail + ')' : '') : 'Belum terhubung');
+    const d = document.getElementById('drive-disconnect'); if (d) d.disabled = !driveConnected;
+  } catch (e) {
+    driveConnected = null;
+    if (label) label.textContent = 'Google Drive: gagal diperiksa — ' + errText(e);
+  }
+}
 async function uploadFile(f, kind) {
   if (!db || !isOwner()) throw new Error('Login sebagai pemilik terlebih dahulu.');
-  if (f.size > MAX_UPLOAD) throw new Error('Ukuran file lebih dari 50 MB.' + (kind === 'vid' ? ' Untuk video besar, unggah ke YouTube atau Google Drive lalu tempel link-nya.' : ''));
-  if (kind === 'img' && f.type && !IMG_TYPES.includes(f.type)) throw new Error('Format gambar harus JPEG, PNG, WebP, GIF, atau SVG.');
-  if (kind === 'vid' && f.type && !f.type.startsWith('video/')) throw new Error('File ini bukan video.');
-  const m = f.name.match(/\.([a-z0-9]{1,8})$/i), ext = m ? m[1].toLowerCase() : (kind === 'vid' ? 'mp4' : 'jpg');
-  const path = 'uploads/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-  const { error } = await db.storage.from(BUCKET).upload(path, f, { upsert: false, cacheControl: '31536000', contentType: f.type || undefined });
-  if (error) throw error;
-  sessionUploads.add(path);
-  return { url: db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl };
+  if (f.size > MAX_UPLOAD) throw new Error('Ukuran file lebih dari 50 MB.');
+  const extMatch = f.name.match(/\.([a-z0-9]{1,8})$/i);
+  const ext = extMatch ? extMatch[1].toLowerCase() : (kind === 'vid' ? 'mp4' : kind === 'aud' ? 'mp3' : 'jpg');
+  const mimeByExt = { jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', gif:'image/gif', svg:'image/svg+xml', mp4:'video/mp4', webm:'video/webm', mov:'video/quicktime', m4v:'video/x-m4v', mp3:'audio/mpeg', wav:'audio/wav', ogg:'audio/ogg', m4a:'audio/mp4', aac:'audio/aac', flac:'audio/flac' };
+  const type = (f.type || mimeByExt[ext] || '').toLowerCase();
+  if (!/^(image|video|audio)\/[a-z0-9.+-]+$/.test(type)) throw new Error('Jenis file tidak dikenali. Coba gunakan format gambar, video, atau audio umum.');
+  if (kind === 'img' && !IMG_TYPES.includes(type)) throw new Error('Format gambar harus JPEG, PNG, WebP, GIF, atau SVG.');
+  if (kind === 'vid' && !type.startsWith('video/')) throw new Error('File ini bukan video.');
+  if (kind === 'aud' && !type.startsWith('audio/')) throw new Error('File ini bukan audio.');
+  const r = await driveRequest('upload', {
+    headers: { 'Content-Type': type, 'X-File-Name': encodeURIComponent(f.name) },
+    body: f
+  });
+  if (!r.url || !r.id) throw new Error('Google Drive menerima file, tetapi tidak mengirim alamat media yang diperlukan.');
+  driveConnected = true;
+  return { url: r.url, name: r.name, size: r.size };
 }
 function uploadImg(f) { return uploadFile(f, 'img'); }
 function setImg(el, r) { el.src = r.url; if (r.media) el.setAttribute('data-media', r.media); else el.removeAttribute('data-media'); }
@@ -936,12 +983,11 @@ function fillPh(ph) {
     catch (e) { busy(false); say('Gagal mengunggah gambar: ' + errText(e), true); }
   });
   if (op === 'vid') return videoDialog(put, busy);
-  if (op === 'aud') return pickFile('audio/*', f => {
-    if (f.size > 4 * 1024 * 1024) { status('Audio terlalu besar. Maksimal 4 MB per file.'); return; }
-    const rd = new FileReader();
-    rd.onload = () => { S.media = S.media || {}; const id = 'a' + Date.now().toString(36); S.media[id] = rd.result; put(`<audio controls class="sz-m" data-media="${id}" src="${rd.result}"></audio>`); status('Audio ditambahkan.'); };
-    rd.onerror = () => status('Gagal membaca file audio.');
-    rd.readAsDataURL(f);
+  if (op === 'aud') return pickFile('audio/*', async f => {
+    if (f.size > MAX_UPLOAD) { status('Audio terlalu besar. Maksimal 50 MB per file.'); return; }
+    say('Mengunggah audio…'); busy(true);
+    try { const r = await uploadFile(f, 'aud'); put(`<audio controls preload="metadata" class="sz-m" src="${escA(r.url)}"></audio>`); say('Audio ditambahkan. Jangan lupa tekan Simpan.'); }
+    catch (e) { busy(false); say('Gagal mengunggah audio: ' + errText(e), true); }
   });
 }
 function mediaOp(i, op, btn) {
@@ -1528,7 +1574,7 @@ function videoDialog(put, busy) {
       catch (err) {
         if (busy) busy(false);
         const t = errText(err);
-        say('Gagal mengunggah video: ' + t + (/mime|not supported|invalid_mime/i.test(t) ? ' → Di Supabase, buka Storage › gdd-assets › Edit bucket, lalu tambahkan video/* ke "Allowed MIME types" (atau kosongkan).' : /maximum|too large|exceed|413/i.test(t) ? ' → File melebihi batas ukuran bucket. Pakai link YouTube/Google Drive.' : ''), true);
+        say('Gagal mengunggah video: ' + t + (/mime|not supported|invalid_mime/i.test(t) ? ' → Periksa format video yang didukung, lalu coba lagi.' : /maximum|too large|exceed|413/i.test(t) ? ' → File melebihi batas 50 MB. Pakai link YouTube/Google Drive.' : ''), true);
       }
     });
   });
@@ -1711,7 +1757,24 @@ root.addEventListener('click', async e => {
     }
     openAuth('login'); return;
   }
-  if (b.id === 'edit') { if (!isOwner()) { openAuth('login'); return; } editing = !editing; if (editing) checkDraft(); render(); return; }
+  if (b.id === 'edit') { if (!isOwner()) { openAuth('login'); return; } editing = !editing; if (editing) { checkDraft(); setTimeout(refreshDriveStatus, 0); } render(); return; }
+  if (b.id === 'drive-connect') {
+    b.disabled = true; b.textContent = 'Membuka Google…';
+    try {
+      const r = await driveRequest('start');
+      if (!r.url) throw new Error('Supabase tidak mengirim tautan persetujuan Google.');
+      location.href = r.url;
+    } catch (err) { alert('Tidak bisa menghubungkan Google Drive: ' + errText(err)); b.disabled = false; b.textContent = 'Hubungkan Google Drive'; }
+    return;
+  }
+  if (b.id === 'drive-refresh') { await refreshDriveStatus(); return; }
+  if (b.id === 'drive-disconnect') {
+    if (!confirm('Putuskan koneksi Google Drive? Media yang sudah diunggah tidak akan dihapus.')) return;
+    b.disabled = true;
+    try { await driveRequest('disconnect'); driveConnected = false; driveEmail = ''; const label = document.getElementById('drive-st'); if (label) label.textContent = 'Google Drive: Belum terhubung'; say('Koneksi Google Drive diputuskan.'); }
+    catch (err) { alert('Gagal memutuskan Google Drive: ' + errText(err)); b.disabled = false; }
+    return;
+  }
   if (b.id === 'save') return save();
   if (b.id === 'undo') { S = JSON.parse(saved); render(); touch(); return; }
   if (b.id === 'restore' && draft) { S = draft; draft = null; render(); touch(); return; }
@@ -1801,6 +1864,8 @@ checkDraft();
 render();
 booted = true;
 if (AUTH_ERR) openAuth('forgot', authUrlErrorText());
+if (DRIVE_RESULT === 'connected') { driveConnected = true; toast('Google Drive berhasil terhubung.'); try { history.replaceState(null, document.title, location.pathname); } catch (e) {} }
+else if (DRIVE_RESULT === 'error') { toast('Google Drive: ' + (DRIVE_MSG || 'koneksi gagal'), true); try { history.replaceState(null, document.title, location.pathname); } catch (e) {} }
 (async () => {
   if (!db) { console.warn('Supabase tidak termuat; menampilkan salinan bawaan di file ini.'); return; }
   try {
